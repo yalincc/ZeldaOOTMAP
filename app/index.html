@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18110b">
 <title>塞尔达传说：时之笛 全能互动地图 · Zelda OoT Interactive Map</title>
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body>
 
@@ -184,7 +184,7 @@
         <button type="button" class="side-link-btn" id="changelogBtn" title="查看最近版本更新内容">📢 更新公告</button>
       </div>
       <div class="side-meta">
-        <div class="side-meta-copy" id="verBadge">OOTMAP V1.0.0 © 2026 yalincc</div>
+        <div class="side-meta-copy" id="verBadge">OOTMAP V1.1.0 © 2026 yalincc</div>
         <div class="side-meta-repo">GitHub <a href="https://github.com/yalincc/ZeldaOOTMAP" target="_blank" rel="noopener">https://github.com/yalincc/ZeldaOOTMAP</a></div>
       </div>
     </div>
@@ -317,7 +317,8 @@
           </div>
         </div>
       </div>
-      <div class="dc-footer">
+      <div class="dc-footer dc-footer-split">
+        <button type="button" class="dc-nav-btn" id="cardNavBtn" title="导航到此点位">🧭 导航</button>
         <button type="button" class="dc-done-btn" id="cardDoneBtn">标记已完成</button>
       </div>
     </div>
@@ -360,7 +361,8 @@
           <div class="dc-slot-v" id="qslotTipV"></div>
         </div>
       </div>
-      <div class="dc-footer">
+      <div class="dc-footer dc-footer-split">
+        <button type="button" class="dc-nav-btn" id="questNavBtn" title="导航到当前步骤">🧭 导航</button>
         <button type="button" class="dc-done-btn" id="questDoneBtn">标记已完成</button>
       </div>
     </div>
@@ -388,6 +390,24 @@
         <button class="setting-row setting-danger" id="clearDoneBtn">
           <span>清空收集记录</span><em>重置</em>
         </button>
+        <div class="settings-subhead">
+          <span id="saveSyncSubhead">存档自动同步</span>
+        </div>
+        <label class="setting-row">
+          <span>加载后自动监听存档</span>
+          <input type="checkbox" id="saveAutoWatchChk" checked>
+        </label>
+        <label class="setting-row">
+          <span>接收本地助手同步</span>
+          <input type="checkbox" id="saveAutoHelperChk" checked>
+        </label>
+        <div class="save-watch-row" id="saveWatchRow">
+          <span class="save-watch-status" id="saveWatchStatus">未绑定本地存档</span>
+          <div class="save-watch-acts">
+            <button type="button" class="save-watch-btn" id="saveWatchResumeBtn" hidden>恢复</button>
+            <button type="button" class="save-watch-btn" id="saveWatchClearBtn" hidden>解除</button>
+          </div>
+        </div>
         <div class="settings-subhead">
           <span>三层缩放换层阈值 (%)</span>
           <button type="button" class="th-reset" id="thReset">默认</button>
@@ -419,6 +439,7 @@
       </div>
       <div class="panel-body">
         <div class="navi-badge off" id="naviStatusBadge">未开启</div>
+        <div class="navi-compat-note" id="naviCompatNote">实时定位当前仅兼容 Longshot；存档同步已独立运行。</div>
         <div class="navi-coords" id="naviCoords">—</div>
         <label class="navi-row"><span>开启定位</span><input type="checkbox" id="naviEnableChk"></label>
         <label class="navi-row"><span>自动切区</span><input type="checkbox" id="naviAutoSwitchChk" checked></label>
@@ -427,6 +448,29 @@
           <input id="naviLanInput" readonly placeholder="启动 ootnavi-pc 后生成局域网链接">
           <button type="button" id="naviCopyLanBtn">复制</button>
         </div>
+        <div class="navi-qr-wrap" id="naviQrWrap" hidden>
+          <canvas id="naviQrCanvas" width="132" height="132"></canvas>
+          <div class="navi-qr-tip">手机扫码同屏跟随（局域网）</div>
+        </div>
+      </div>
+    </div>
+    <!-- 浮动目标导航栏 -->
+    <div class="navi-hud" id="naviHud" hidden>
+      <div class="navi-hud-main">
+        <span class="navi-hud-badge">🧭 导航中</span>
+        <span class="navi-hud-target" id="naviHudTarget">—</span>
+        <span class="navi-hud-dist" id="naviHudDist"></span>
+      </div>
+      <div class="navi-hud-route" id="naviHudRoute"></div>
+      <div class="navi-hud-warp" id="naviHudWarp" hidden></div>
+      <div class="navi-hud-actions">
+        <label class="navi-hud-start" id="naviHudStartWrap" hidden>
+          <span>起点</span>
+          <select id="naviHudStartSel"></select>
+        </label>
+        <button type="button" class="navi-hud-btn" id="naviHudFocusTarget">定位目标</button>
+        <button type="button" class="navi-hud-btn" id="naviHudFocusLink" hidden>定位林克</button>
+        <button type="button" class="navi-hud-btn cancel" id="naviHudCancel">结束</button>
       </div>
     </div>
     <!-- 重叠点位选择气泡 -->
@@ -452,13 +496,14 @@
             <h4>① 存档文件在哪</h4>
             <p>文件名为 <code>progress.sav</code>，<code>slot_00</code> ~ <code>slot_02</code> 对应游戏内的存档槽：</p>
             <p>PC 移植版（Longshot）：游戏目录下 <code>LongshotLauncher-data\user\save\*\slot_00\progress.sav</code></p>
-            <p>启动 <b class="hl">ootnavi-pc</b> 后无需手动找路径——程序会自动扫描最新存档槽并推送给地图。</p>
+            <p>运行独立小工具 <b class="hl">OOTSave</b>（或 <b class="hl">OOTNavi</b>）后无需手动找路径——程序会自动扫描最新存档槽并推送给电脑和手机。</p>
           </div>
           <div class="hq">
-            <h4>② 两种加载方式</h4>
+            <h4>② 三种加载方式</h4>
             <ul>
-              <li><b class="hl">自动（推荐）</b>：运行 <code>tools/ootnavi-pc/serve.bat</code> 后，游戏内一存档，地图自动静默同步，无需手动选文件。</li>
-              <li><b class="hl">手动</b>：点击「加载存档」直接选中 <code>progress.sav</code>，或直接把文件拖入地图窗口。</li>
+              <li><b class="hl">网页自动监听（免安装）</b>：桌面 Chrome / Edge 点击「加载存档」选一次 <code>progress.sav</code> 后，游戏内一存档即自动静默刷新（可在「⚙ 地图设置」中开关或解除）。</li>
+              <li><b class="hl">独立同步助手（PC + 手机扫码）</b>：运行 <code>OOTSave.exe</code> 或 <code>OOTNavi.exe</code>，自动推送最新存档进度；手机扫码打开地图也能自动同步（与实时定位完全独立）。</li>
+              <li><b class="hl">手动拖入</b>：直接把 <code>progress.sav</code> 拖入地图窗口即可同步。</li>
             </ul>
           </div>
           <div class="hq">
@@ -505,15 +550,16 @@
 <script src="js/cat_tree.js?v=1"></script>
 <script src="data/topology_data.js?v=2"></script>
 <script src="data/regions.js?v=3"></script>
-<script src="data/projections.js?v=1"></script>
+<script src="data/projections.js?v=2"></script>
 <script src="data/world_data.js?v=2"></script>
 <script src="data/pins_data.js?v=7"></script>
 <script src="data/save_flags.js?v=2"></script>
 <script src="data/quests_data.js?v=3"></script>
-<script src="data/changelog.js?v=1"></script>
-<script src="js/app.js?v=29"></script>
-<script src="js/navi.js?v=9"></script>
-<script src="js/save_sync.js?v=2"></script>
-<script src="js/quests.js?v=7"></script>
+<script src="data/changelog.js?v=2"></script>
+<script src="js/qrcode.js?v=1"></script>
+<script src="js/app.js?v=32"></script>
+<script src="js/navi.js?v=11"></script>
+<script src="js/save_sync.js?v=4"></script>
+<script src="js/quests.js?v=8"></script>
 </body>
 </html>

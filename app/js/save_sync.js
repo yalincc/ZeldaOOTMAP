@@ -1,16 +1,59 @@
 /* ==========================================================================
- * 存档只读同步（直选 progress.sav / 拖入页面 / ootnavi-pc /save 自动同步）
+ * 存档只读同步（直选 progress.sav 自动监听 / 拖入页面 / OOTSave & OOTNavi /save 自动同步）
  * ========================================================================== */
 (function () {
   "use strict";
 
   var HASH_ACTOR_SET = 0xa3db7114;
   var MAGIC_SAVE = 0x01020304;
-  var POLL_SAVE_MS = 5000;
+  var POLL_HELPER_MS = 5000;
+  var POLL_FILE_MS = 3000;
+  var CFG_STORAGE_KEY = "oot_map_save_sync_cfg_v1";
+  var IDB_NAME = "oot_save_watch_db";
+  var IDB_STORE = "handles";
+  var IDB_KEY = "progress_sav";
+
+  var cfg = loadConfig();
   var lastAutoMtime = "";
+  var lastFileMtime = 0;
+  var watchedHandle = null;
+  var watchState = "none"; // "none" | "watching" | "paused" | "prompt" | "unsupported"
+  var filePollBusy = false;
   var toastTimer = 0;
 
   function $(id) { return document.getElementById(id); }
+
+  function isZh() {
+    var btn = $("langBtn");
+    if (btn && btn.dataset && btn.dataset.lang) return btn.dataset.lang !== "en";
+    var setHead = document.querySelector("#settingsPanel .settings-head span");
+    return !setHead || setHead.textContent !== "Map Settings";
+  }
+
+  function loadConfig() {
+    var def = { autoWatchFile: true, autoPollHelper: true };
+    try {
+      var raw = localStorage.getItem(CFG_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (typeof parsed.autoWatchFile === "boolean") def.autoWatchFile = parsed.autoWatchFile;
+          if (typeof parsed.autoPollHelper === "boolean") def.autoPollHelper = parsed.autoPollHelper;
+        }
+      }
+    } catch (e) {}
+    return def;
+  }
+
+  function saveConfig() {
+    try {
+      localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(cfg));
+    } catch (e) {}
+  }
+
+  function supportsFileHandleWatch() {
+    return typeof window.showOpenFilePicker === "function" && location.protocol !== "file:";
+  }
 
   function showToast(msg, isErr) {
     var el = $("saveToast");
@@ -101,7 +144,7 @@
     btn.textContent = label;
     clearTimeout(btn.__flashTimer);
     btn.__flashTimer = setTimeout(function () {
-      btn.textContent = btn.dataset.origTxt || "加载存档";
+      updateWatchUI();
     }, 2200);
   }
 
@@ -110,13 +153,13 @@
     if (!api || typeof api.mergeDonePins !== "function") return;
     var res = api.mergeDonePins(ids);
     if (silentIfEmpty && res.added === 0) return;
-    flashSyncBtn("存档已同步 ✓");
+    flashSyncBtn(isZh() ? "存档已同步 ✓" : "Save Synced ✓");
     showToast(
       sourceLabel + "：新增 " + res.added + " 项（存档命中 " + ids.length + " 项：" + buildSummary(ids) + "）"
     );
   }
 
-  function handleFile(file) {
+  function handleFile(file, sourceLabel, silentIfEmpty) {
     if (!file) return;
     if (file.name && file.name.toLowerCase().indexOf(".sav") === -1) {
       showToast("请选择 progress.sav 文件", true);
@@ -126,17 +169,237 @@
     reader.onload = function () {
       try {
         var ids = parseProgressSav(reader.result);
-        applySyncedIds(ids, "已同步存档", false);
+        applySyncedIds(ids, sourceLabel || "已同步存档", !!silentIfEmpty);
       } catch (err) {
-        showToast(err && err.message ? err.message : "存档解析失败", true);
+        if (!silentIfEmpty) {
+          showToast(err && err.message ? err.message : "存档解析失败", true);
+        }
       }
     };
     reader.onerror = function () {
-      showToast("读取文件失败", true);
+      if (!silentIfEmpty) showToast("读取文件失败", true);
     };
     reader.readAsArrayBuffer(file);
   }
 
+  // ---- IndexedDB 持久化 FileSystemFileHandle ----
+  function openHandleDB() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) return reject(new Error("no idb"));
+      var req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+
+  function idbSaveHandle(handle) {
+    return openHandleDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      });
+    }).catch(function () {});
+  }
+
+  function idbLoadHandle() {
+    return openHandleDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(IDB_STORE, "readonly");
+        var req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = function () { db.close(); resolve(req.result || null); };
+        req.onerror = function () { db.close(); reject(req.error); };
+      });
+    }).catch(function () { return null; });
+  }
+
+  function idbClearHandle() {
+    return openHandleDB().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); resolve(); };
+      });
+    }).catch(function () {});
+  }
+
+  function updateWatchUI() {
+    var zh = isZh();
+    var btn = $("saveSyncBtn");
+    if (btn) {
+      var activeWatch = watchedHandle && watchState === "watching" && cfg.autoWatchFile;
+      btn.classList.toggle("watching", !!activeWatch);
+      btn.textContent = activeWatch
+        ? (zh ? "加载存档 · 监听中" : "Load Save · Watching")
+        : (zh ? "加载存档" : "Load Save");
+    }
+
+    var statusEl = $("saveWatchStatus");
+    var resumeBtn = $("saveWatchResumeBtn");
+    var clearBtn = $("saveWatchClearBtn");
+    if (!statusEl) return;
+
+    var fname = watchedHandle && watchedHandle.name ? watchedHandle.name : "progress.sav";
+    if (!supportsFileHandleWatch()) {
+      statusEl.textContent = zh ? "当前环境不支持文件自动监听（可用手动/助手）" : "File auto-watch unsupported here";
+      statusEl.className = "save-watch-status";
+      if (resumeBtn) resumeBtn.hidden = true;
+      if (clearBtn) clearBtn.hidden = true;
+      return;
+    }
+
+    if (!watchedHandle) {
+      statusEl.textContent = zh ? "未绑定本地存档（点「加载存档」选择）" : "No local save bound";
+      statusEl.className = "save-watch-status";
+      if (resumeBtn) resumeBtn.hidden = true;
+      if (clearBtn) clearBtn.hidden = true;
+    } else if (watchState === "prompt") {
+      statusEl.textContent = (zh ? "待恢复监听：" : "Resume watch: ") + fname;
+      statusEl.className = "save-watch-status warn";
+      if (resumeBtn) {
+        resumeBtn.textContent = zh ? "恢复" : "Resume";
+        resumeBtn.hidden = false;
+      }
+      if (clearBtn) {
+        clearBtn.textContent = zh ? "解除" : "Unbind";
+        clearBtn.hidden = false;
+      }
+    } else if (!cfg.autoWatchFile) {
+      statusEl.textContent = (zh ? "已绑定（监听已关闭）：" : "Bound (paused): ") + fname;
+      statusEl.className = "save-watch-status";
+      if (resumeBtn) resumeBtn.hidden = true;
+      if (clearBtn) {
+        clearBtn.textContent = zh ? "解除" : "Unbind";
+        clearBtn.hidden = false;
+      }
+    } else {
+      statusEl.textContent = (zh ? "自动监听中：" : "Watching: ") + fname;
+      statusEl.className = "save-watch-status ok";
+      if (resumeBtn) resumeBtn.hidden = true;
+      if (clearBtn) {
+        clearBtn.textContent = zh ? "解除" : "Unbind";
+        clearBtn.hidden = false;
+      }
+    }
+  }
+
+  function pollWatchedFile(force) {
+    if (!watchedHandle || filePollBusy) return;
+    if (!force && (!cfg.autoWatchFile || watchState !== "watching")) return;
+    filePollBusy = true;
+    watchedHandle.getFile().then(function (file) {
+      filePollBusy = false;
+      if (!file) return;
+      var mt = file.lastModified || 0;
+      if (!force && mt && mt === lastFileMtime) return;
+      lastFileMtime = mt;
+      handleFile(file, force ? "已同步存档" : "本地存档自动同步", !force);
+    }).catch(function (err) {
+      filePollBusy = false;
+      if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+        watchState = "prompt";
+        updateWatchUI();
+      }
+    });
+  }
+
+  function pickSaveWithPicker(fallbackInput) {
+    if (!supportsFileHandleWatch()) {
+      if (fallbackInput) fallbackInput.click();
+      return;
+    }
+    window.showOpenFilePicker({
+      multiple: false,
+      excludeAcceptAllOption: false,
+      types: [{
+        description: "Switch 2 / Longshot 存档 (progress.sav)",
+        accept: { "application/octet-stream": [".sav"] }
+      }]
+    }).then(function (handles) {
+      var h = handles && handles[0];
+      if (!h) return;
+      watchedHandle = h;
+      lastFileMtime = 0;
+      watchState = cfg.autoWatchFile ? "watching" : "paused";
+      idbSaveHandle(h);
+      updateWatchUI();
+      pollWatchedFile(true);
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      if (fallbackInput) fallbackInput.click();
+    });
+  }
+
+  function restoreSavedHandle() {
+    if (!supportsFileHandleWatch()) {
+      watchState = "unsupported";
+      updateWatchUI();
+      return;
+    }
+    idbLoadHandle().then(function (h) {
+      if (!h) {
+        updateWatchUI();
+        return;
+      }
+      watchedHandle = h;
+      if (typeof h.queryPermission !== "function") {
+        watchState = "prompt";
+        updateWatchUI();
+        return;
+      }
+      return h.queryPermission({ mode: "read" }).then(function (perm) {
+        if (perm === "granted") {
+          watchState = cfg.autoWatchFile ? "watching" : "paused";
+          updateWatchUI();
+          if (cfg.autoWatchFile) pollWatchedFile(false);
+        } else {
+          watchState = "prompt";
+          updateWatchUI();
+        }
+      });
+    }).catch(function () {
+      updateWatchUI();
+    });
+  }
+
+  function resumeHandlePermission() {
+    if (!watchedHandle || typeof watchedHandle.requestPermission !== "function") return;
+    watchedHandle.requestPermission({ mode: "read" }).then(function (perm) {
+      if (perm === "granted") {
+        cfg.autoWatchFile = true;
+        saveConfig();
+        var watchChk = $("saveAutoWatchChk");
+        if (watchChk) watchChk.checked = true;
+        watchState = "watching";
+        lastFileMtime = 0;
+        updateWatchUI();
+        pollWatchedFile(true);
+      } else {
+        showToast("未授予读取权限，无法自动监听该存档", true);
+      }
+    }).catch(function () {
+      showToast("恢复监听失败，请重新点击「加载存档」选择文件", true);
+    });
+  }
+
+  function unbindWatchedHandle() {
+    watchedHandle = null;
+    lastFileMtime = 0;
+    watchState = supportsFileHandleWatch() ? "none" : "unsupported";
+    idbClearHandle();
+    updateWatchUI();
+    showToast(isZh() ? "已解除本地存档监听" : "Local save watch unbound", false);
+  }
+
+  // ---- 本地 / 局域网助手 /save 轮询（兼容 OOTSave / OOTNavi） ----
   function saveEndpoint() {
     if (location.protocol.indexOf("http") === 0 && location.pathname.indexOf("/oot") === 0) {
       return "/save";
@@ -145,7 +408,7 @@
   }
 
   function pollAutoSave(force) {
-    if (location.protocol === "file:") return;
+    if (!force && !cfg.autoPollHelper) return;
     fetch(saveEndpoint(), { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) return null;
@@ -171,7 +434,7 @@
             for (var b = 0; b < pids64.length; b++) matched[pids64[b]] = true;
           }
         }
-        applySyncedIds(Object.keys(matched), "ootnavi 自动同步存档", !force);
+        applySyncedIds(Object.keys(matched), "助手自动同步存档", !force);
       })
       .catch(function () {});
   }
@@ -193,12 +456,17 @@
     var modal = $("saveHelpModal");
     var closeBtn = $("saveHelpClose");
     var doneBtn = $("saveHelpDoneBtn");
+    var watchChk = $("saveAutoWatchChk");
+    var helperChk = $("saveAutoHelperChk");
+    var resumeBtn = $("saveWatchResumeBtn");
+    var clearBtn = $("saveWatchClearBtn");
 
-    // 点击「加载存档」直接唤起文件选择器，不再弹出中间窗口
-    if (btn && inp) {
-      btn.addEventListener("click", function () { inp.click(); });
+    // 点击「加载存档」：桌面现代浏览器优先 File System Access API 拿句柄并自动监听，其他回退文件选择器
+    if (btn) {
+      btn.addEventListener("click", function () {
+        pickSaveWithPicker(inp);
+      });
     }
-    // 点击「?」打开「同步存档 · 帮助」纯说明弹窗
     if (helpBtn) {
       helpBtn.addEventListener("click", openHelpModal);
     }
@@ -206,10 +474,39 @@
     if (inp) {
       inp.addEventListener("change", function () {
         var f = inp.files && inp.files[0];
-        if (f) handleFile(f);
+        if (f) handleFile(f, "已同步存档", false);
         inp.value = "";
       });
     }
+
+    if (watchChk) {
+      watchChk.checked = cfg.autoWatchFile;
+      watchChk.addEventListener("change", function () {
+        cfg.autoWatchFile = watchChk.checked;
+        saveConfig();
+        if (watchedHandle) {
+          if (cfg.autoWatchFile && watchState === "paused") {
+            watchState = "watching";
+            pollWatchedFile(false);
+          } else if (!cfg.autoWatchFile && watchState === "watching") {
+            watchState = "paused";
+          }
+        }
+        updateWatchUI();
+      });
+    }
+
+    if (helperChk) {
+      helperChk.checked = cfg.autoPollHelper;
+      helperChk.addEventListener("change", function () {
+        cfg.autoPollHelper = helperChk.checked;
+        saveConfig();
+        if (cfg.autoPollHelper) pollAutoSave(false);
+      });
+    }
+
+    if (resumeBtn) resumeBtn.addEventListener("click", resumeHandlePermission);
+    if (clearBtn) clearBtn.addEventListener("click", unbindWatchedHandle);
 
     // 拖拽 progress.sav 到页面任意处直接导入
     var overlay = $("saveDropOverlay");
@@ -234,7 +531,7 @@
       var files = e.dataTransfer && e.dataTransfer.files;
       if (files && files.length > 0) {
         e.preventDefault();
-        handleFile(files[0]);
+        handleFile(files[0], "已同步存档", false);
       }
     });
 
@@ -246,14 +543,20 @@
       });
     }
 
-    // 供外部清空收集记录时重置自动同步时间戳，方便下次推送重新合并
     window.OOT_SAVE_SYNC = {
-      resetAutoMtime: function () { lastAutoMtime = ""; },
-      closeHelp: closeHelpModal
+      resetAutoMtime: function () {
+        lastAutoMtime = "";
+        lastFileMtime = 0;
+      },
+      closeHelp: closeHelpModal,
+      refreshUI: updateWatchUI,
+      getConfig: function () { return { autoWatchFile: cfg.autoWatchFile, autoPollHelper: cfg.autoPollHelper }; }
     };
 
+    restoreSavedHandle();
     pollAutoSave(false);
-    setInterval(function () { pollAutoSave(false); }, POLL_SAVE_MS);
+    setInterval(function () { pollAutoSave(false); }, POLL_HELPER_MS);
+    setInterval(function () { pollWatchedFile(false); }, POLL_FILE_MS);
   }
 
   window.addEventListener("DOMContentLoaded", bindUI);

@@ -7,7 +7,7 @@
   "use strict";
 
   // 版本号单一真源：页脚徽章与更新公告由此驱动，不在 index.html 另写一处
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.1.0";
 
   var TOPOLOGY = window.OOT_TOPOLOGY;
   var NODES = TOPOLOGY.nodes;
@@ -1003,6 +1003,7 @@
         layoutWorldBase();
         enterWorldDefault();
         renderWorldPins();
+        if (window.OOT_NAVI && window.OOT_NAVI.onViewChanged) window.OOT_NAVI.onViewChanged();
       };
       if (wi && !wi.getAttribute("src")) {
         if (wl) wl.hidden = false;
@@ -1042,6 +1043,7 @@
       focusNode("HyruleField", 0.52);
     }
     updateUrl();
+    if (window.OOT_NAVI && window.OOT_NAVI.onViewChanged) window.OOT_NAVI.onViewChanged();
   }
 
   function updateUrl(pinId) {
@@ -2605,7 +2607,16 @@
       }
     });
 
-    // 底部 40px 金色主操作按钮
+    // 底部 40px 金色主操作按钮 + 导航按钮
+    var navBtn = $("cardNavBtn");
+    if (navBtn) {
+      navBtn.textContent = isZh ? "🧭 导航" : "🧭 Guide";
+      navBtn.onclick = function () {
+        if (window.OOT_NAVI && window.OOT_NAVI.navigateToPin) {
+          window.OOT_NAVI.navigateToPin(pin);
+        }
+      };
+    }
     updateCardDoneBtn(pin);
     var doneBtn = $("cardDoneBtn");
     if (doneBtn) {
@@ -3735,13 +3746,22 @@
     if (setHead) setHead.textContent = isZh ? "地图设置" : "Map Settings";
     var setRowTexts = [
       ["hideDoneChk", isZh ? "隐藏已收集" : "Hide Collected"],
-      ["autoLevelChk", isZh ? "缩放自动换层" : "Auto Zoom Level"]
+      ["autoLevelChk", isZh ? "缩放自动换层" : "Auto Zoom Level"],
+      ["saveAutoWatchChk", isZh ? "加载后自动监听存档" : "Auto-Watch Loaded Save"],
+      ["saveAutoHelperChk", isZh ? "接收本地助手同步" : "Local Helper Auto-Sync"]
     ];
     setRowTexts.forEach(function (pair) {
       var inp = $(pair[0]);
       var sp = inp && inp.parentElement && inp.parentElement.querySelector("span");
       if (sp) sp.textContent = pair[1];
     });
+    var saveSubhead = $("saveSyncSubhead");
+    if (saveSubhead) saveSubhead.textContent = isZh ? "存档自动同步" : "Save Auto-Sync";
+    var naviCompat = $("naviCompatNote");
+    if (naviCompat) naviCompat.textContent = isZh ? "实时定位当前仅兼容 Longshot；存档同步已独立运行。" : "Live position currently supports Longshot only; save sync runs independently.";
+    if (window.OOT_SAVE_SYNC && window.OOT_SAVE_SYNC.refreshUI) {
+      window.OOT_SAVE_SYNC.refreshUI();
+    }
     var langSp = $("langBtn") && $("langBtn").querySelector("span");
     if (langSp) langSp.textContent = isZh ? "语言" : "Language";
     var editSp = $("btnEditMode") && $("btnEditMode").querySelector("span");
@@ -4014,6 +4034,16 @@
     prefetchWorldImage();
     window.OOT_MAP_API = {
       openRegion: openRegion,
+      setFloor: function (floorLabel) {
+        var r = currentRegion();
+        if (!r || r.kind !== "dungeon") return;
+        if (state.floor === floorLabel) return;
+        state.floor = floorLabel;
+        buildRegionFloorBar(r);
+        updateRegionHead(r);
+        loadRegionMap(r, true);
+        if (window.OOT_NAVI && window.OOT_NAVI.onViewChanged) window.OOT_NAVI.onViewChanged();
+      },
       jumpToPin: jumpToPinById,
       selectPin: selectPin,
       setMode: setMode,
@@ -4031,6 +4061,7 @@
         syncRegionForEra();
         updateUrl();
         window.dispatchEvent(new CustomEvent("oot:stateChanged", { detail: { area: state.area, era: state.era, mode: state.mode } }));
+        if (window.OOT_NAVI && window.OOT_NAVI.onViewChanged) window.OOT_NAVI.onViewChanged();
       },
       closeDetailCard: closeDetailCard,
       setCatPanelOpen: setAreaDrawerOpen,

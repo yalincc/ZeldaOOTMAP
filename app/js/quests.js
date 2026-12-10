@@ -465,6 +465,24 @@
     if (slotOrder.length) slotOrder[0].classList.add("is-first");
 
     // Footer button
+    var navBtn = $("questNavBtn");
+    if (navBtn) {
+      var targetSt = null;
+      var flow = q.flow || [];
+      if (state.focusedStepNo) {
+        for (var fi = 0; fi < flow.length; fi++) {
+          if (flow[fi].no === state.focusedStepNo) { targetSt = flow[fi]; break; }
+        }
+      }
+      if (!targetSt && flow.length) targetSt = flow[0];
+      navBtn.hidden = !targetSt;
+      navBtn.textContent = isZh ? "🧭 导航" : "🧭 Guide";
+      navBtn.onclick = function () {
+        if (targetSt && window.OOT_NAVI && window.OOT_NAVI.navigateToQuestStep) {
+          window.OOT_NAVI.navigateToQuestStep(q, targetSt);
+        }
+      };
+    }
     var doneBtn = $("questDoneBtn");
     if (doneBtn) {
       var done = !!state.done[q.key];
