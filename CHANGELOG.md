@@ -1,7 +1,24 @@
 # CHANGELOG
 
 > 只追加，不散落成新文件。版本号语义见 `开发手册.md` §3.2。
-> 当前状态：**正式版 V1.0.0 · 已上线**（`https://oot.yalin.site`）。
+> 当前状态：**正式版 V1.1.0 & OOTNavi v1.1.0 · 已上线**（`https://oot.yalin.site`）。
+
+## [V1.1.0 & OOTNavi v1.1.0] · 2026-12-11 · 存档自动同步 + 适配新版 Longshot + 内置增量更新系统
+
+**网页地图 V1.1.0**
+- **网页免安装自动同步**（`app/js/save_sync.js`、`app/index.html`、`app/js/app.js`、`app/css/style.css`）：桌面 Chrome / Edge 点击「加载存档」通过 `File System Access API` 绑定一次 `progress.sav`（IndexedDB 持久化），游戏内每次保存自动静默同步；「⚙ 地图设置」新增独立开关与恢复/解除控制。
+- **跨区点位与任务引导优化**（`app/js/navi.js`、`app/data/projections.js`、`app/js/quests.js`）：支持迷宫自动切层、时代同步与区域/拓扑/全图三层联动显示。
+
+**导航程序 OOTNavi v1.1.0**
+- **适配最新版 Longshot**（`ootnavi-gui/`、`tools/ootnavi-pc/`）：支持新版拆分进程 `longshot-game.exe` 实时定位，并自动识别新版 `profiles/.../saves/save-work/` 存档目录；拆分为「存档同步（默认开）」与「实时定位（默认关）」双独立开关。
+- **内置增量更新系统与发布管线**（`ootnavi-gui/updater.go`、`tools/gen_manifest.py`、`tools/release.ps1`、`tools/release-finish.ps1`、`app/update/manifest.json`）：支持在程序内一键增量更新离线地图与导航程序本体（`sha256` 校验 + `.old` 热替换 + 失败回滚）。
+
+## [未发布] · 2026-11-29 · 导航完善与 OOTNavi v1.0.0 桌面端
+
+**新增与增强**
+- **实时定位增强**（`app/js/navi.js`、`app/js/qrcode.js`、`tools/export_projections_js.py`）：导出 10 座迷宫楼层高度并支持 `gy` 自动切层；同步时代切换；三层地图（区域/拓扑/全图）全显林克位置；内置离线二维码扫码；静止时可自由拖动/切图，再次移动自动恢复跟随；`save_sync.js` 支持 `file://` 自动同步 `progress.sav`。
+- **点位与任务引导**（`app/js/navi.js`、`app/js/app.js`、`app/js/quests.js`、`app/css/style.css`）：详情卡/任务卡新增「🧭 导航」，支持按时代过滤的跨区 BFS 寻路、传送歌捷径提示、区域图动态引导线与脉冲圈、拓扑图路线高亮、浮动导航条与到达 5m 自动结束。
+- **OOTNavi v1.0.0 桌面端**（`ootnavi-gui/`、`tools/ootnavi-pc/`）：新增 Wails v2 无边框暗色新 UI 桌面端，修复僵尸进程导致的退出/重连日志刷屏。
 
 ## [V1.0.0] · 2026-11-28 · 正式版上线（含更新公告机制 + 移动端手势重写 + 存档直选/帮助 + 搜索升级）
 

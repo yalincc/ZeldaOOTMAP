@@ -205,10 +205,14 @@ func readLatestSaveAnchor(exePath string) (x, y, z float32, scene string, ok boo
 	// Hookshot: .../hookshot.exe -> .../user/save*/*/slot_*/caption.sav
 	dir := filepath.Dir(exePath)
 	var candidates []string
-	for up := 0; up < 5; up++ {
-		for _, sub := range []string{"user/save", "user/save-work"} {
-			pattern := filepath.Join(dir, sub, "*", "slot_*", "caption.sav")
-			if matches, err := filepath.Glob(pattern); err == nil {
+	for up := 0; up < 6; up++ {
+		for _, pat := range []string{
+			filepath.Join(dir, "profiles", "*", "saves", "save-work", "*", "slot_*", "caption.sav"),
+			filepath.Join(dir, "profiles", "*", "saves", "save", "*", "slot_*", "caption.sav"),
+			filepath.Join(dir, "user", "save-work", "*", "slot_*", "caption.sav"),
+			filepath.Join(dir, "user", "save", "*", "slot_*", "caption.sav"),
+		} {
+			if matches, err := filepath.Glob(pat); err == nil {
 				candidates = append(candidates, matches...)
 			}
 		}
@@ -245,48 +249,56 @@ func readLatestSaveAnchor(exePath string) (x, y, z float32, scene string, ok boo
 	return 0, 0, 0, "", false
 }
 
-// discoverStaticChainsL1 scans the static .bss/.data region (0x84D00000..0x85000000)
+// discoverStaticChainsL1 scans the static .bss/.data region
 // for 1-hop pointers whose structs contain coordinates within 15m of the save anchor.
 func discoverStaticChainsL1(h syscall.Handle, guestBase uintptr, ax, ay, az float32) []staticChainSpec {
-	const bssStart uint64 = 0x84D00000
-	const bssSize = 0x300000 // 3MB
-	buf := make([]byte, bssSize)
-	if !readMem(h, guestBase+uintptr(bssStart), buf) {
-		return nil
+	ranges := [][2]uint64{
+		{0x84D00000, 0x300000}, // primary .bss window (3MB)
+		{0x84800000, 0x500000}, // fallback lower window (5MB)
+		{0x85000000, 0x400000}, // fallback upper window (4MB)
 	}
-
 	var found []staticChainSpec
 	seenTarget := make(map[uint64]bool)
 	obj := make([]byte, 0x200)
 
-	for off := 0; off+8 <= len(buf); off += 8 {
-		ptr := binary.LittleEndian.Uint64(buf[off : off+8])
-		if ptr < guestHeapLo || ptr >= guestHeapHi || (ptr&3) != 0 {
+	for _, rg := range ranges {
+		bssStart, bssSize := rg[0], int(rg[1])
+		buf := make([]byte, bssSize)
+		if !readMem(h, guestBase+uintptr(bssStart), buf) {
 			continue
 		}
-		if seenTarget[ptr] {
-			continue
-		}
-		seenTarget[ptr] = true
-		if !readMem(h, guestBase+uintptr(ptr), obj) {
-			continue
-		}
-		for posOff := 0; posOff+12 <= len(obj); posOff += 4 {
-			x := math.Float32frombits(binary.LittleEndian.Uint32(obj[posOff : posOff+4]))
-			y := math.Float32frombits(binary.LittleEndian.Uint32(obj[posOff+4 : posOff+8]))
-			z := math.Float32frombits(binary.LittleEndian.Uint32(obj[posOff+8 : posOff+12]))
-			dx, dy, dz := float64(x-ax), float64(y-ay), float64(z-az)
-			if dx*dx+dy*dy+dz*dz < 15.0*15.0 && validCoord(x, y, z) {
-				found = append(found, staticChainSpec{
-					Name:       "l1-discovered",
-					PtrGuestVA: bssStart + uint64(off),
-					PosOffset:  uint64(posOff),
-				})
-				if len(found) >= 6 {
-					return found
-				}
-				break
+		for off := 0; off+8 <= len(buf); off += 8 {
+			ptr := binary.LittleEndian.Uint64(buf[off : off+8])
+			if ptr < guestHeapLo || ptr >= guestHeapHi || (ptr&3) != 0 {
+				continue
 			}
+			if seenTarget[ptr] {
+				continue
+			}
+			seenTarget[ptr] = true
+			if !readMem(h, guestBase+uintptr(ptr), obj) {
+				continue
+			}
+			for posOff := 0; posOff+12 <= len(obj); posOff += 4 {
+				x := math.Float32frombits(binary.LittleEndian.Uint32(obj[posOff : posOff+4]))
+				y := math.Float32frombits(binary.LittleEndian.Uint32(obj[posOff+4 : posOff+8]))
+				z := math.Float32frombits(binary.LittleEndian.Uint32(obj[posOff+8 : posOff+12]))
+				dx, dy, dz := float64(x-ax), float64(y-ay), float64(z-az)
+				if dx*dx+dy*dy+dz*dz < 15.0*15.0 && validCoord(x, y, z) {
+					found = append(found, staticChainSpec{
+						Name:       "l1-discovered",
+						PtrGuestVA: bssStart + uint64(off),
+						PosOffset:  uint64(posOff),
+					})
+					if len(found) >= 6 {
+						return found
+					}
+					break
+				}
+			}
+		}
+		if len(found) > 0 {
+			return found
 		}
 	}
 	return found

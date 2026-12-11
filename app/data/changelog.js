@@ -11,19 +11,15 @@
     {
       version: "V1.1.0",
       date: "2026-12-10",
-      title: "存档同步独立升级 · 网页免安装自动监听 & 跨区导航引导",
-      titleEn: "V1.1.0 · Auto-Watch Save Sync & Cross-Area Wayfinding",
+      title: "网页免安装自动同步 & 跨区导航引导优化",
+      titleEn: "V1.1.0 · Auto-Watch Save Sync & Wayfinding Polish",
       items: [
-        "网页免安装自动监听存档：使用桌面 Chrome / Edge 点击「加载存档」选择一次 progress.sav 后，游戏内每次保存会自动静默刷新收集进度，无需下载额外程序。",
-        "地图设置独立控制：在「⚙ 地图设置」新增「存档自动同步」开关，可分别控制本地存档自动监听与本地助手同步，并支持一键恢复或解除绑定。",
-        "存档同步与定位解耦：存档同步全面独立运行，不受游戏版本更新影响；配套新增轻量无界面同步助手 OOTSave，支持电脑与手机局域网扫码自动同步。",
-        "跨区点位与任务引导：详情卡与任务卡新增「🧭 导航」，自动规划跨区路线与传送歌提示，支持迷宫自动切层与三层地图联动显示。"
+        "网页免安装自动同步，「加载存档」一次，游戏内每次保存自动同步进度。",
+        "跨区点位与任务引导优化，支持迷宫自动切层与三层地图联动显示。"
       ],
       itemsEn: [
-        "Zero-Install Auto-Watch Save Sync: pick progress.sav once in desktop Chrome/Edge and the map silently syncs new progress whenever you save in-game.",
-        "Dedicated Sync Controls: toggle local file auto-watching and local helper polling independently in Map Settings, with one-click resume or unbind.",
-        "Decoupled Save Sync & Navigation: save syncing now runs independently from live position tracking and game updates, alongside the new lightweight OOTSave helper.",
-        "Cross-Area Wayfinding: click Navigate on any pin or quest step for shortest-path routing, warp song hints, and automatic dungeon floor switching."
+        "Zero-install auto-sync: select progress.sav once and the map automatically syncs every time you save in-game.",
+        "Enhanced cross-area pin & quest wayfinding with automatic dungeon floor switching and 3-layer map sync."
       ]
     },
     {

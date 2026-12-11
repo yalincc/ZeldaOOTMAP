@@ -32,19 +32,21 @@ type vec3 struct {
 }
 
 type Tracker struct {
-	mu          sync.RWMutex
-	h           syscall.Handle
-	proc        *procInfo
-	guestBase   uintptr
-	chains      []staticChainSpec
-	debug       bool
-	lastScene   string
-	lastEra     string
-	snap        PosSnapshot
-	hist        []vec3
-	pingPongCnt int
-	missCnt     int
-	lastL1Try   time.Time
+	mu              sync.RWMutex
+	h               syscall.Handle
+	proc            *procInfo
+	guestBase       uintptr
+	chains          []staticChainSpec
+	debug           bool
+	lastScene       string
+	lastEra         string
+	snap            PosSnapshot
+	hist            []vec3
+	pingPongCnt     int
+	missCnt         int
+	lastL1Try       time.Time
+	lastScanTry     time.Time
+	loggedFirstLock bool
 }
 
 func NewTracker(debug bool) *Tracker {
@@ -88,12 +90,20 @@ func (t *Tracker) ensureAttached() bool {
 		t.proc = nil
 		t.chains = nil
 		t.hist = nil
+		t.loggedFirstLock = false
 		t.snap.OK = false
 		t.snap.Verified = false
 		t.snap.Source = "waiting"
+		t.lastScanTry = time.Now()
+		return false
 	}
 
-	pi, err := findTargetProcess([]string{"longshot.exe", "hookshot.exe"})
+	if time.Since(t.lastScanTry) < 1500*time.Millisecond {
+		return false
+	}
+	t.lastScanTry = time.Now()
+
+	pi, err := findTargetProcess([]string{"longshot-game.exe", "longshot.exe", "hookshot.exe"})
 	if err != nil {
 		return false
 	}
@@ -248,6 +258,11 @@ func (t *Tracker) Tick() {
 		} else if len(t.hist) >= 2 && dist3(t.hist[0], best.pos) > 1.0 {
 			verified = true
 		}
+	}
+
+	if !t.loggedFirstLock {
+		t.loggedFirstLock = true
+		log.Printf("[ootnavi] 坐标已锁定: %s (%s)", t.lastScene, best.chain.Name)
 	}
 
 	now := float64(time.Now().UnixNano()) / 1e9

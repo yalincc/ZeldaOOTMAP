@@ -1,0 +1,1433 @@
+{
+  "schema": 1,
+  "generated": "2026-12-11T21:47:56+0800",
+  "filesUrl": "https://oot.yalin.site/update/files/",
+  "nav": {
+    "version": "v1.1.0",
+    "build": "4c61a2b9",
+    "notes": [
+      "适配最新版 Longshot，并自动识别新版 profiles/.../saves/save-work/ 存档目录。",
+      "新增更新系统，可一键增量更新离线地图与导航程序本体，后续更新无需重新下载整包。"
+    ],
+    "urlMode": "hash",
+    "filesUrl": "https://oot.yalin.site/update/files/",
+    "files": [
+      {
+        "p": "OOTNavi.exe",
+        "h": "943c0c3d49b9f883c02a6afed5b1b40c000bb3c93e1e21693adf29c138343cc7",
+        "s": 12959232
+      },
+      {
+        "p": "README.txt",
+        "h": "c895024571fb3eb1688a5752cefc94fb743720f52d854a46af6a689e3eb6dbf4",
+        "s": 2486
+      }
+    ],
+    "count": 2,
+    "bytes": 12961718
+  },
+  "map": {
+    "version": "V1.1.0",
+    "build": "b2d84c67",
+    "notes": [
+      "网页免安装自动同步，「加载存档」一次，游戏内每次保存自动同步进度。",
+      "跨区点位与任务引导优化，支持迷宫自动切层与三层地图联动显示。"
+    ],
+    "urlMode": "path",
+    "filesUrl": "https://oot.yalin.site/",
+    "files": [
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_All.webp",
+        "h": "1950f84b867f467eb12a8c68fcb34f00496391ab124f0d9f26ccea038602d03d",
+        "s": 87412
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B1_Back.webp",
+        "h": "978a1a0aa5be1339484a614fab4e4c9558f59b1e5c76aea3aad74245b2df569c",
+        "s": 47354
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B1_Grad.webp",
+        "h": "6e76c6cfce2ace5c4a54bfb018bf21d6916d42be604b8fd57d73d143ee6989b4",
+        "s": 284002
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B1_State00_Main.webp",
+        "h": "6eacd6132d9d190246e11e82803eb6dc19c0806f995c653027889a3083d1a8e4",
+        "s": 77758
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B1_State01_Main.webp",
+        "h": "a87c623f2c4b741075c3a158be9aa5a9d922e97284083979c01554dc9440ff06",
+        "s": 77492
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B2_Back.webp",
+        "h": "88aa59780497170c34d853635c7f10a28faefc2604d3d482562c2c53a539488e",
+        "s": 24882
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B2_Grad.webp",
+        "h": "50f2e5e62791ccfcf02b404ccd7989631cc219caf9200628803eae141813fc60",
+        "s": 273740
+      },
+      {
+        "p": "assets/maps/dungeon/BottomOfTheWell_B2_Main.webp",
+        "h": "68ab4c8137da5b20c56dd26302accb1cf48bea5320daba970f7571a2cef6ed13",
+        "s": 41676
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_1F_Back.webp",
+        "h": "169f9f8dd7945254bb83c05d2b5154df11e9bb5878e91da07b875f5e274950b2",
+        "s": 73432
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_1F_Grad.webp",
+        "h": "165b49ce306bc25ea9a187b0fcca2f1ea1ef10b093473127374cb433f5c89ad1",
+        "s": 286944
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_1F_Main.webp",
+        "h": "2838f12c33e58ac28a35a1749b4261cf77b8d46a76936363c4dfa749d77072e0",
+        "s": 141736
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_2F_Back.webp",
+        "h": "81d5d0244c82d91b1dc0a7e2e86c5dd28cc7fa33d49f7a72f92b1364ced05972",
+        "s": 48360
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_2F_Grad.webp",
+        "h": "0e2f249584a4ae6ddd554e0ac21016ab8c9b9ed1d68b40a434c96d3fbfd2b8dd",
+        "s": 286910
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_2F_Main.webp",
+        "h": "48a36897556ac02c64ba5816072e5c2233fbf24b5bdaf53d76940493658aedbc",
+        "s": 104248
+      },
+      {
+        "p": "assets/maps/dungeon/DodongoCavern_All.webp",
+        "h": "f62a8ba9f3a79fb2ce3923d517dd447f033f53f3607e83b6e4eddd2865f7372a",
+        "s": 176718
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_1F_Back.webp",
+        "h": "4c4eeaf4bc90871546b438b7c4e843ec17fc1eb1da5e330d024361fc3a4f17f3",
+        "s": 50624
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_1F_State00_Grad.webp",
+        "h": "e9671098e25961a9d701a8d844977239389cc5b4b26ef8e76e6c871e1acc1ae5",
+        "s": 286852
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_1F_State00_Main.webp",
+        "h": "5ba2c2aeb771e03bb707a86c7a0d9ad726beb4b2db5e6ddaede900542a9b440b",
+        "s": 116128
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_1F_State01_Grad.webp",
+        "h": "52cffae791757c8f77196782c6e7ff62d1bb48f4a57b8cfb05db40f96174e4c6",
+        "s": 282950
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_1F_State01_Main.webp",
+        "h": "530336979b09e76db96e4166a323db47b52ddc7ca319d8b5aa5e4e32f7d596d6",
+        "s": 116168
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_2F_Back.webp",
+        "h": "0129ccb1d807a263bff26d33a447246d1984a59371c05579f7a76be77c8ecd1f",
+        "s": 15820
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_2F_State00_Main.webp",
+        "h": "14b8f64afe4b487032e1c1e85bbb8b1aba218d3e631a7d8ab4eec1cedbca8225",
+        "s": 30710
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_2F_State01_Main.webp",
+        "h": "e9ba52eacb4cffc74d8a38371390a1ae1d0162c5b119053cbbd366bc86f8f2e6",
+        "s": 30716
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_3F_Back.webp",
+        "h": "d0b051657e674a5a836289c29bd20a4d96e5065778d3dbd10bb3465c8f8ad72f",
+        "s": 50488
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_3F_Grad.webp",
+        "h": "c14e85e43bb13de893b9f2b0e40ea7157a95ea10f919e84ae1fee17f70e958ea",
+        "s": 285776
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_3F_Main.webp",
+        "h": "8f9724983ced6439d6e9097681b6c07231c51543fd7dd1076e8d06de1a6381cf",
+        "s": 116208
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_4F_Back.webp",
+        "h": "3a5909a308579ed1339703b5f8c5c0ae57ba4f1a3d647b3b40a610ca155646a8",
+        "s": 19532
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_4F_Grad.webp",
+        "h": "672ec12018b7cedbe3ed1c404a155d4a0ccdc87b031d1c44acbd765e015cdd48",
+        "s": 279400
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_4F_Main.webp",
+        "h": "a37cd4eb3889d9be3db3f2b5026152a455cff10239711defd373c9b1d1fb1c5c",
+        "s": 29948
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_5F_Back.webp",
+        "h": "dda1e395a428290657793d63b7f3d42f59346918ad177ceaf2cf3a34630e7b2d",
+        "s": 20068
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_5F_Grad.webp",
+        "h": "028040ccad20caf53e5ee8cfb7b78ad029e5f5e2d90dd182d5d9daa8f80a5789",
+        "s": 269434
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_5F_State00_Main.webp",
+        "h": "23891f72be0504d3b39f05968e7c07cdce5027c74bf95eb89e734de1185aace9",
+        "s": 54776
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_5F_State01_Main.webp",
+        "h": "b0d27a39915e9f2b0631d42ca07e136c00c747f16caea7a9f52733857e198bc5",
+        "s": 54706
+      },
+      {
+        "p": "assets/maps/dungeon/FireTemple_All.webp",
+        "h": "3e410da2f3db0f073ec0ff4acf3fbb8d530a1914aa57d84527b823ebbadfebcb",
+        "s": 165342
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_1F_Back.webp",
+        "h": "bbaa317a31f6c8fcc46cee45ea4e92b521c12e5181f6337ca42d9b3a437cefbf",
+        "s": 61158
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_1F_Grad.webp",
+        "h": "9fbda1c6fd4148aca2fef053a81e2cc46bcaf325232b6b86fd578d2dd94161e7",
+        "s": 286840
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_1F_Main.webp",
+        "h": "080d3e79eba3c6313804abf4a1ff836f4abf4ee89608d4797bbb3eee81a23977",
+        "s": 128976
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_2F_Back.webp",
+        "h": "725b320bb33660a22feb9f638e75d90a819a598ae5f990a49546dd16a54abc93",
+        "s": 46704
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_2F_Grad.webp",
+        "h": "7585d0829a96843928f1c7a1d8595142a78aadc324857169c50da46803e86c0b",
+        "s": 273810
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_2F_State00_Main.webp",
+        "h": "746373f263709d53e61903872321f94c6ba62a7a1ba2c1c8c4e4cad3b7371fdc",
+        "s": 88568
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_2F_State01_Main.webp",
+        "h": "746373f263709d53e61903872321f94c6ba62a7a1ba2c1c8c4e4cad3b7371fdc",
+        "s": 88568
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_2F_State02_Main.webp",
+        "h": "746373f263709d53e61903872321f94c6ba62a7a1ba2c1c8c4e4cad3b7371fdc",
+        "s": 88568
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_2F_State03_Main.webp",
+        "h": "746373f263709d53e61903872321f94c6ba62a7a1ba2c1c8c4e4cad3b7371fdc",
+        "s": 88568
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_3F_Back.webp",
+        "h": "adfd83b3883247d3ad2167d0a7519fa70b42ddf6caacd3d80b85e07408f28831",
+        "s": 26694
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_3F_Grad.webp",
+        "h": "0b6089e5656bcd281728053d981a24fa34a046b7ed5be9f6be25ed32045c2996",
+        "s": 278238
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_3F_State00_Main.webp",
+        "h": "caaf437abd74ec017d5ba28c82a8cea3c5f18c8d9041679855ec7a27db95c995",
+        "s": 46862
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_3F_State01_Main.webp",
+        "h": "c780e5eca89d8e3a012a9d5c9895dade723f81896e05760f1d4c38e77184902d",
+        "s": 46382
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_3F_State02_Main.webp",
+        "h": "aca9a126b9d88162b21ec834743874b0918c5c102f57bfee60235f6ffdafcb30",
+        "s": 46426
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_3F_State03_Main.webp",
+        "h": "636575fb71765dfa7d77ec5e214e597c273a34e2e838b0ecac95897ce2d02548",
+        "s": 46122
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_All.webp",
+        "h": "b68baf5e500748664932bc29714758301d6828d981fbe1250a508d17f6bcba60",
+        "s": 154006
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_B1_Back.webp",
+        "h": "745d75488eccae0d94b37c83cf87bfbe33db2586371912917b6fd0ebf3ed85cd",
+        "s": 12264
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_B1_Main.webp",
+        "h": "f8a7aef605899ec149911ac104b92b27c115c059bd3d39e7603770892bc157ea",
+        "s": 18334
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_B2_Back.webp",
+        "h": "a44707e16a48c4c53ce6d567dedf4d864222781d23ca18991b0e23e14ccd9933",
+        "s": 15422
+      },
+      {
+        "p": "assets/maps/dungeon/ForestTemple_B2_Main.webp",
+        "h": "287dcbc90eeab1c60e87f5ed91307503f3ca3adc353bc47942f74b817c932243",
+        "s": 23788
+      },
+      {
+        "p": "assets/maps/dungeon/GerudoTrainingGround_All.webp",
+        "h": "3bfd652fff1e6bb4a76520856bf3b5440c122cf8617a8c607801bedd4cd091b8",
+        "s": 5486
+      },
+      {
+        "p": "assets/maps/dungeon/IceCavern_1F_Back.webp",
+        "h": "f1cc375ce3f421c756eabfb463db01f09931c7eeced39b96544900b9861dffaf",
+        "s": 51546
+      },
+      {
+        "p": "assets/maps/dungeon/IceCavern_1F_Grad.webp",
+        "h": "5629192f8c4623d6dbd60c077f9176f939153ec00db4a017743b848423000b4c",
+        "s": 286172
+      },
+      {
+        "p": "assets/maps/dungeon/IceCavern_1F_Main.webp",
+        "h": "7380e9b252141a6dae34da2bd36a818175dcc5eaa7f27206509e1069a16bcfa9",
+        "s": 89800
+      },
+      {
+        "p": "assets/maps/dungeon/IceCavern_All.webp",
+        "h": "8097838f6b244063f2b98d68750e5ab6ac77fa73d7939dec4b30d2cc450234e6",
+        "s": 91812
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_1F_Back.webp",
+        "h": "7b633d24b7c0ace57f95f63f38b78df3ed1c941fa1a9892895dd276c727cd438",
+        "s": 35454
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_1F_Grad.webp",
+        "h": "7fb934b4dcf54318686a2918e08f5fe9ccae89ad0d12d29b9d04365af6516cd8",
+        "s": 287466
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_1F_Main.webp",
+        "h": "fadb24832769114bc271f5d087f14061334248ff383856c90b4a8d5dd666c84f",
+        "s": 54656
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_2F_Back.webp",
+        "h": "636646d56b673b5df83eb99e6e4646f87a49210ab51c3fa549f66081a79ff009",
+        "s": 16848
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_2F_Grad.webp",
+        "h": "c0f0a249aeeebc1ffe55196a822c08c7e16179200c0d133d524909a4fb0909aa",
+        "s": 284174
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_2F_Main.webp",
+        "h": "511b7b2d4e9bf682917e08b1a0f09679541fad75c20f34e939bc247c7455bdc4",
+        "s": 27084
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_All.webp",
+        "h": "0ce27165b6fcb2aa936c5fc25a28482a550a9565dd49fa0c91e806cbfe89dbd4",
+        "s": 83482
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_B1_Back.webp",
+        "h": "5271eccd7887e919ae433824a7f8d88092061a82913fdf277ae267a0c27f6b46",
+        "s": 20042
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_B1_Grad.webp",
+        "h": "a0acc1f532cfa0bf03ca724b2be8e6efafc52696063ff69bc18bb5827bd43572",
+        "s": 283430
+      },
+      {
+        "p": "assets/maps/dungeon/InsideJabuJabuBelly_B1_Main.webp",
+        "h": "4681980ceeec32acac58bfa8b014c99b288c6b44fbddf2bf577d77c340d11207",
+        "s": 31718
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_1F_Back.webp",
+        "h": "29f85a467a557c6e21bfa61c4566a8325f2a2104d5f02a987989623ffa350fd1",
+        "s": 11890
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_1F_State00_Main.webp",
+        "h": "130281d9c8c4eddcf33bb302d4dc738474d59b9e6687be5c532fb01e5ae3d546",
+        "s": 22494
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_1F_State01_Main.webp",
+        "h": "db5afc2870a78fefe6a2ca312a4f5b84a432d66be3ac8c6158b7500935cc5769",
+        "s": 23120
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_2F_Back.webp",
+        "h": "f1c802b0cf480cbad3e48237969b626fb5336952dc4d6733b24c77acc4bdeb7d",
+        "s": 22004
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_2F_Grad.webp",
+        "h": "9cebcd9e64e95e6addde1d471d585d11a8985d71c62cfb911fa144a4541ce169",
+        "s": 275068
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_2F_State00_Main.webp",
+        "h": "bec0448ce42823101f2f83fd08874bbd3709ad51ed7da7dc52c5e356e9574db7",
+        "s": 47088
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_2F_State01_Main.webp",
+        "h": "7e50fb53def79e0eef7d3d1b1af6be811ec082f771aa399e89b4899c03f06e1f",
+        "s": 47458
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_3F_Back.webp",
+        "h": "bbc5064ee54d147d6c47f102973a1b61dcb9e76cf511be6e88efa515b088eff9",
+        "s": 23044
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_3F_Grad.webp",
+        "h": "918b283d7970149a0c802e60a497ca3c0b3c98bcee19da6fa14195206ce44001",
+        "s": 278748
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_3F_State00_Main.webp",
+        "h": "0ae3d3acf029431a9b93592314f6855c711b9aa7017a1e0310ea9e55fddb23f0",
+        "s": 48658
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_3F_State01_Main.webp",
+        "h": "311bc6de2906b7e54f5a20d75be0df22808c987d31e2d26e2cd965f10eff6a4b",
+        "s": 49228
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_All.webp",
+        "h": "e5dbf653122dbbbaa342ccc2ef58c8e09cae167f51a4766b1ddc4ac6cbda74f0",
+        "s": 150522
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_B1_Back.webp",
+        "h": "b405287b3ccab9adf49f79638397276ef29ea183cff74cbb6b7cb38f80f064b4",
+        "s": 50078
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_B1_Grad.webp",
+        "h": "45ee754de2455f0b02e017a60e8b00746f0761bc22dca9e22cdd70015967d000",
+        "s": 280044
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_B1_State00_Main.webp",
+        "h": "b32a38b73998c948380b91c4aa848c6e07849822b6e0168600ce7c1020699a11",
+        "s": 105614
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_B1_State01_Main.webp",
+        "h": "af4cdd3303b94587c7b9292e830832fd4b3f8cd34914ba1a5b12d809dfff81a2",
+        "s": 106362
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_B2_Back.webp",
+        "h": "7110411acb17c12972791ecc46d31a1cb9eab43b7b86886f78a93a119a9284fc",
+        "s": 17706
+      },
+      {
+        "p": "assets/maps/dungeon/InsideTheDekuTree_B2_State00_Main.webp",
+        "h": "12be05225cda68ef504801cf757710685b739f770ff29b68c99f2c430b053bec",
+        "s": 34536
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_All.webp",
+        "h": "dfa960f5aa93bd3684f3f0faf62f0e83213896ce46b53ff506f79964e2bdefd7",
+        "s": 145020
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B1_Back.webp",
+        "h": "f9e79d3e6ab124b9303f655fe4cb5b8cd74b77475072190d7237f938b774cc89",
+        "s": 19602
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B1_Grad.webp",
+        "h": "6bed227dbf38e954306ca94af3d3ead643f2d4925cc181b81fee829b2e2fdf84",
+        "s": 277716
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B1_Main.webp",
+        "h": "158f8661f8608328094c9b7dfeea1c6daeedcf4ffa871403afb698da28b86a3f",
+        "s": 27704
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B2_Back.webp",
+        "h": "b5bac2a9a5d07c939bdfe57bf4006405a30d3ac10b4f37a56a4cab000cf70f1c",
+        "s": 15418
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B2_Grad.webp",
+        "h": "448186302e6a4bcd47a7d1d10ecbc1efc97e78540d140bf6f47104fd55d0d105",
+        "s": 275754
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B2_Main.webp",
+        "h": "99e509f48d6b1a39457f6435a409c0468aa692b7764977bb34a40d9b68a6089e",
+        "s": 20446
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B3_Back.webp",
+        "h": "eeb173993953087a94354cb66e88521beb2433c0d6bd54b42fe82873e2ed4ba3",
+        "s": 31406
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B3_Grad.webp",
+        "h": "68bb286f1c2206a8db5eeb0f155aa3ae3b1959a3c5b84555160abe6d54659fbf",
+        "s": 284380
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B3_Main.webp",
+        "h": "08a2dba5f6f33e2cc00f37dc63a95fee1ffa0e03127dd290312be5f584cebda3",
+        "s": 48194
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B4_Back.webp",
+        "h": "4d45a5d50d846c2cd5e5986c38522359d7be1c4be3e1187bf31fa8a52552df16",
+        "s": 42078
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B4_Grad.webp",
+        "h": "025115d88f2a40abef096043c75576abf31a951e24607f4bf2c6d53a17432572",
+        "s": 282742
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B4_State00_Main.webp",
+        "h": "a81c3d5281585ee599f9eba651b7a9e85517a057e5112317828cb37ef673c92d",
+        "s": 75960
+      },
+      {
+        "p": "assets/maps/dungeon/ShadowTemple_B4_State01_Main.webp",
+        "h": "a35f0a0fbfc0fe7548f82a933d1ad6e15fe5521b1b6d3d364881bf7dc60e68af",
+        "s": 75992
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_1F_Back.webp",
+        "h": "8af8b731ed5d323a3707fcb9ac559c26a735497b6f81aae5b127303ed2ba521b",
+        "s": 55034
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_1F_Main.webp",
+        "h": "674c6cd07a6d514e1e64dbe0fa80a78156e975ada365f4bcd1c452068a7f6ded",
+        "s": 104744
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_1F_State00_Grad.webp",
+        "h": "801d8dfb5ec2cd80a57bf7a54cd70e402fac90a16e9d68c91428b4168b0708d6",
+        "s": 283584
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_1F_State01_Grad.webp",
+        "h": "44814e9dec20d28dd49979963b1bda64107bd925a8be16a129db5441cbda5f22",
+        "s": 283864
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_2F_Back.webp",
+        "h": "32b44e57925a83cadf39328167cc29729ac09645e317ffe7354e08fc0c5b616f",
+        "s": 20784
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_2F_Grad.webp",
+        "h": "1052f9c50dad9473b690914f8ddfe363fd8dbe40d0376d2949d7e521375f1a8c",
+        "s": 278616
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_2F_Main.webp",
+        "h": "6c46736139f4998d5a47054c98c023c69fc81f48a72325ab2f27ed699d58677e",
+        "s": 43578
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_3F_Grad.webp",
+        "h": "077f2a9a92922c939c0e9f4f7270c5c5665d5e36e34e3fd106590e5d4ee3fd91",
+        "s": 281378
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_3F_State00_Back.webp",
+        "h": "6fef91b82f90317ef317e2a0f4b91b0367857334c7e3850acb3fc22ed942e038",
+        "s": 46826
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_3F_State00_Main.webp",
+        "h": "396cc8c1bf64d4dc0af41c98487ff64c4e1e26f02b93296cfe731b52f6640b23",
+        "s": 94614
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_3F_State01_Back.webp",
+        "h": "7f159c5d59eb4c1bc6e75d636eb5d0018ec2682ecea56a0cd073e0ec196d23b1",
+        "s": 47914
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_3F_State01_Main.webp",
+        "h": "28d60aa5cfd7ccf6b9a7b4e13231719e5bc66b1796c30d8695b0d522ea11a2f6",
+        "s": 96658
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_3F_State02_Main.webp",
+        "h": "d463db23428eb1ff63505461f40b96d6923539dfab7cc3434f395727517c810e",
+        "s": 97408
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_4F_Back.webp",
+        "h": "2ed3a308b72d032a5c07b3a86b4ed7c0c693372af63f0c608b9f049e09a3585d",
+        "s": 26438
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_4F_Grad.webp",
+        "h": "7ee74582864c33c3c9c20da0f960c3d0ff7223b4ed5926fba7e72a87a2b188d9",
+        "s": 627076
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_4F_State00_Main.webp",
+        "h": "f5a8c5166b54e9ad28620db5e5b6875c01b80091c012956e354ca82210d58f4d",
+        "s": 47308
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_4F_State01_Main.webp",
+        "h": "6d4716eb0cc48af8ec28c4040c422fa60ae15513d924ae3410ecf7036086d848",
+        "s": 47600
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_State00_All.webp",
+        "h": "9a96056840975c57b2c7532c34d8b3a25c177fcb4359111c2ad421d8c4552d47",
+        "s": 169730
+      },
+      {
+        "p": "assets/maps/dungeon/SpiritTemple_State01_All.webp",
+        "h": "9a96056840975c57b2c7532c34d8b3a25c177fcb4359111c2ad421d8c4552d47",
+        "s": 169730
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Back.webp",
+        "h": "0e5df31e3bd8e6c6df1a9c92a8edd433b6390a6bf963182c45e10f20e5cddfd3",
+        "s": 46334
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Grad.webp",
+        "h": "6e7a5e63ca3f45cb289f7c39b4cffba99554ca40912eed89c72744c1c7af6334",
+        "s": 284380
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Lv1_State00_Main.webp",
+        "h": "7e58607c6f83ee5c4f5f36eb7a6bb887b28db242e43c8d448d60bb4a610729b5",
+        "s": 80728
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Lv1_State01_Main.webp",
+        "h": "b63fdfa5db2e4b0a4c4efe259850355466776c40ebcd9057162e87ab1b10d01e",
+        "s": 80132
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Lv2_State00_Main.webp",
+        "h": "ed4559bb70f10f4888c9f851e874f2d0a3312bf69d511824c323d396cd32e411",
+        "s": 78316
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Lv2_State01_Main.webp",
+        "h": "5f3056643f32557191ae49285406ad8b9e4dd5519c0bb753d20861f5d1151a61",
+        "s": 77312
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Lv3_State00_Main.webp",
+        "h": "ed4559bb70f10f4888c9f851e874f2d0a3312bf69d511824c323d396cd32e411",
+        "s": 78316
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_1F_Lv3_State01_Main.webp",
+        "h": "5f3056643f32557191ae49285406ad8b9e4dd5519c0bb753d20861f5d1151a61",
+        "s": 77312
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_2F_Back.webp",
+        "h": "15fa0d8f8d9dfdc4fb768d6a0baf0f404476e2d4a9fc960aa9832fccad9355f6",
+        "s": 50306
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_2F_Grad.webp",
+        "h": "f844050167b19026b7c5ed650405babd430b6e2b9b00ec4f60c9f45355ba067a",
+        "s": 279802
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_2F_Lv1_Main.webp",
+        "h": "0d08a0c223863957f92b5719485601555467da7191abc7c0caee163423df574d",
+        "s": 87600
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_2F_Lv2_Main.webp",
+        "h": "9ef639701d58cff6823f2529437e7fc072826569d33d6f387dcf04f54914071e",
+        "s": 85316
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_2F_Lv3_Main.webp",
+        "h": "d8d06de47994be714dc398c04cd1bbc6cbdde13eaf010c957e588877bc116395",
+        "s": 83432
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_3F_Back.webp",
+        "h": "6c2df92aa98f6406059d77243f50b677eac3e45d84be64720c79a7808908c51d",
+        "s": 40344
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_3F_Grad.webp",
+        "h": "c32b41d50443b3cf2dc5a3944d196b5441fa9009780acb10143038d04dc4aa2f",
+        "s": 279710
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_3F_Lv1_Main.webp",
+        "h": "34c1ed04c0a3c13883030e074df8945cd8b8f7196f24521a9905185047d45915",
+        "s": 82302
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_3F_Lv2_Main.webp",
+        "h": "94c8ea65de6a7b8a6dd46101bab24d7de3aebbae880aa9e79ffaff996ffc3206",
+        "s": 81814
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_3F_Lv3_Main.webp",
+        "h": "02c067944bc9fda6cc41424ac94568639bed3c6108fbfb3279473b693b5efecd",
+        "s": 82418
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_All.webp",
+        "h": "429282ac584de542cbfa979976e209740d0ebe2cdacba9758e1e39088e6b33df",
+        "s": 144618
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_B1_Back.webp",
+        "h": "45ec5dc68641e3ee4ca5ab1ce81e8c05b7395e66d0a67b76f3e099e37e9f45d0",
+        "s": 20820
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_B1_Lv1_Main.webp",
+        "h": "33367dc5266a62d702ccdbe9c8709215fbaa85fa7e28ef8d4bee4b2ef9002e8a",
+        "s": 32718
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_B1_Lv2_Main.webp",
+        "h": "33367dc5266a62d702ccdbe9c8709215fbaa85fa7e28ef8d4bee4b2ef9002e8a",
+        "s": 32718
+      },
+      {
+        "p": "assets/maps/dungeon/WaterTemple_B1_Lv3_Main.webp",
+        "h": "33367dc5266a62d702ccdbe9c8709215fbaa85fa7e28ef8d4bee4b2ef9002e8a",
+        "s": 32718
+      },
+      {
+        "p": "assets/maps/dungeon/composites/BottomOfTheWell_comp.webp",
+        "h": "1950f84b867f467eb12a8c68fcb34f00496391ab124f0d9f26ccea038602d03d",
+        "s": 87412
+      },
+      {
+        "p": "assets/maps/dungeon/composites/DodongoCavern_comp.webp",
+        "h": "1835432686261604face30a44be467d5605b9a4dbbf1c340849282af6abd1631",
+        "s": 172622
+      },
+      {
+        "p": "assets/maps/dungeon/composites/FireTemple_comp.webp",
+        "h": "fb3bfd73edc8cad4dd8baf47202ebe5fb88a3ecfaef9e3022f40a47aabe950ba",
+        "s": 170138
+      },
+      {
+        "p": "assets/maps/dungeon/composites/ForestTemple_comp.webp",
+        "h": "432405abdbafc02511e8449a1cb8eb5caf768bec21c5ecbea39502900aad4cd8",
+        "s": 148140
+      },
+      {
+        "p": "assets/maps/dungeon/composites/IceCavern_comp.webp",
+        "h": "8097838f6b244063f2b98d68750e5ab6ac77fa73d7939dec4b30d2cc450234e6",
+        "s": 91812
+      },
+      {
+        "p": "assets/maps/dungeon/composites/InsideJabuJabuBelly_comp.webp",
+        "h": "60304986484f0e6f6e231fea9500e214d7affbb602b847aab33d9214f69fded5",
+        "s": 83624
+      },
+      {
+        "p": "assets/maps/dungeon/composites/InsideTheDekuTree_comp.webp",
+        "h": "e5dbf653122dbbbaa342ccc2ef58c8e09cae167f51a4766b1ddc4ac6cbda74f0",
+        "s": 150522
+      },
+      {
+        "p": "assets/maps/dungeon/composites/ShadowTemple_comp.webp",
+        "h": "dfa960f5aa93bd3684f3f0faf62f0e83213896ce46b53ff506f79964e2bdefd7",
+        "s": 145020
+      },
+      {
+        "p": "assets/maps/dungeon/composites/SpiritTemple_comp.webp",
+        "h": "232a8fa4f70331312f3cae31c08a80e5e183be16d3b1a285a1838fe51f816828",
+        "s": 171542
+      },
+      {
+        "p": "assets/maps/dungeon/composites/WaterTemple_comp.webp",
+        "h": "382b8199ff285e9e8f832480c6795c061c5965761529824fd3a235b32c7c9177",
+        "s": 142360
+      },
+      {
+        "p": "assets/maps/dungeon/test_deku_1f.webp",
+        "h": "27fd70ad2d608ac6c930e2c034aabe68fcda2487e36d1c96efb7f9400efe8720",
+        "s": 19742
+      },
+      {
+        "p": "assets/maps/dungeon/test_deku_comp.webp",
+        "h": "b7269a21c9456b00b331bffb6700f93e0c442d8f61ca3986fc774b5906cf9e9e",
+        "s": 128250
+      },
+      {
+        "p": "assets/maps/field/DeathMountainCrater_Adult_00.webp",
+        "h": "fc41090d37f464b3dc8a2ec92290f2e12fdd72f9fb30e027165c479d15f6c381",
+        "s": 179302
+      },
+      {
+        "p": "assets/maps/field/DeathMountainCrater_Child_00.webp",
+        "h": "a8b0012786f2cb612f8c092bc82e6b3d41deb6a175554f03abfa6cded0fd2197",
+        "s": 173402
+      },
+      {
+        "p": "assets/maps/field/DeathMountainTrail_Adult_00.webp",
+        "h": "00a4e7b65a7d9fa4095662181e5371ba1aa4dd9e14936a34d60565e93ecde153",
+        "s": 99312
+      },
+      {
+        "p": "assets/maps/field/DeathMountainTrail_Child_00.webp",
+        "h": "00a4e7b65a7d9fa4095662181e5371ba1aa4dd9e14936a34d60565e93ecde153",
+        "s": 99312
+      },
+      {
+        "p": "assets/maps/field/DesertColossus_Adult_00.webp",
+        "h": "c61b4029441a1d6e1a48caee8aa5cacff4535ef85a6401b440149b2fd891c24c",
+        "s": 228080
+      },
+      {
+        "p": "assets/maps/field/DesertColossus_Adult_01.webp",
+        "h": "4e770249299cd11274ed6277b9f8a67425d305339ca3ff81e93864275037f3dc",
+        "s": 227732
+      },
+      {
+        "p": "assets/maps/field/DesertColossus_Child_00.webp",
+        "h": "c61b4029441a1d6e1a48caee8aa5cacff4535ef85a6401b440149b2fd891c24c",
+        "s": 228080
+      },
+      {
+        "p": "assets/maps/field/DesertColossus_Child_01.webp",
+        "h": "4e770249299cd11274ed6277b9f8a67425d305339ca3ff81e93864275037f3dc",
+        "s": 227732
+      },
+      {
+        "p": "assets/maps/field/GanonCastle_Adult_00.webp",
+        "h": "c0c2991d14e5f24417542c0d91d3bd24649d35457274ae0662ae2187d58a82f1",
+        "s": 114864
+      },
+      {
+        "p": "assets/maps/field/GanonCastle_Adult_01.webp",
+        "h": "b7d7fa83d4e95bb79876f45e8ddb312217821775fbf630ef994b4955955f906b",
+        "s": 228348
+      },
+      {
+        "p": "assets/maps/field/GerudoFortress_Adult_00.webp",
+        "h": "0072b2ccc6d5ff011abdde6884c07c06397b05a3873b2b7874a98107eb2e5b45",
+        "s": 232454
+      },
+      {
+        "p": "assets/maps/field/GerudoValley_Adult_00.webp",
+        "h": "452f185d8adab220e33c4e13ae0c13d86592ed39e86af633040852455c516452",
+        "s": 151062
+      },
+      {
+        "p": "assets/maps/field/GerudoValley_Adult_01.webp",
+        "h": "5e3140342b44165b5c01ccd341c865f874a5dba5c44844c9068f35e4fdedc0b8",
+        "s": 151072
+      },
+      {
+        "p": "assets/maps/field/GerudoValley_Child_00.webp",
+        "h": "c40a0bdf0fa1a9a1ca640f4007194f4c87d8648ed593e6628e3fc9150504e7ed",
+        "s": 145956
+      },
+      {
+        "p": "assets/maps/field/GoronCity_Adult_00.webp",
+        "h": "31f93b8f882c11f0eb92ae11e713619b10c9df8173f8b95a50ec3d68c912e08e",
+        "s": 156042
+      },
+      {
+        "p": "assets/maps/field/GoronCity_Child_00.webp",
+        "h": "c026da9404de2c1b646f4590fdd52d9fa8c37666e24f14f54a3c114b82e6d9d6",
+        "s": 155078
+      },
+      {
+        "p": "assets/maps/field/Graveyard_Adult_00.webp",
+        "h": "18de26b88a88f23ffd60bd58eb6c8d764d99b4cec279504e6e9a00dfc1b15b4d",
+        "s": 153282
+      },
+      {
+        "p": "assets/maps/field/Graveyard_Adult_01.webp",
+        "h": "405f7a76d7ba3b9c442f6ed8d7424603c9398faa70a5ff943ab7990b4c0355ef",
+        "s": 153362
+      },
+      {
+        "p": "assets/maps/field/Graveyard_Child_00.webp",
+        "h": "0108fea0f6e0a3ed86461ce069f7de3b37cc0125193e8199bf137d9d9e7594a9",
+        "s": 153098
+      },
+      {
+        "p": "assets/maps/field/Graveyard_Child_01.webp",
+        "h": "dad8838a6d3c0c493e3c13e2558e2a942b4afad85b122208fa777e332996a753",
+        "s": 153138
+      },
+      {
+        "p": "assets/maps/field/HountedWasteland_Adult_00.webp",
+        "h": "9d074e5a32915fef9c140970d8b0578fe3ec29b980019a780c978dc812379e59",
+        "s": 727462
+      },
+      {
+        "p": "assets/maps/field/HountedWasteland_Child_00.webp",
+        "h": "9d074e5a32915fef9c140970d8b0578fe3ec29b980019a780c978dc812379e59",
+        "s": 727462
+      },
+      {
+        "p": "assets/maps/field/HyruleCastle_Child_00.webp",
+        "h": "1aa5e45e97664f310ea4e4672c60cade7563485707ca52aeea4ab1ebfed9366f",
+        "s": 167832
+      },
+      {
+        "p": "assets/maps/field/HyruleField_Adult_00.webp",
+        "h": "1782864e4303270c19a7a6f1d7a4f6fa72e26bdd121c03352d6b20a394a77f3a",
+        "s": 217768
+      },
+      {
+        "p": "assets/maps/field/HyruleField_Child_00.webp",
+        "h": "cf89259ad6ea9003ea2d5507796c764dfc0ab7d3ff0a935ac559fd78ccd131b4",
+        "s": 217502
+      },
+      {
+        "p": "assets/maps/field/KakarikoVillage_Adult_00.webp",
+        "h": "4a3d6315097b4fc73616d745452704d0cb9ea257b852ab1830dc7311c73e92da",
+        "s": 175342
+      },
+      {
+        "p": "assets/maps/field/KakarikoVillage_Adult_01.webp",
+        "h": "beef355d3686591c68bc43eaa0b71e525609852ec1565a3401c957d786e6a3a6",
+        "s": 175294
+      },
+      {
+        "p": "assets/maps/field/KakarikoVillage_Child_00.webp",
+        "h": "69ce698c5b1cc070db4b792e66974a96bb6c5052f9d1832cc14c989a35c0a0be",
+        "s": 176188
+      },
+      {
+        "p": "assets/maps/field/KakarikoVillage_Child_01.webp",
+        "h": "8a2fac33ab5ecdc977fa679d9e28d43be814e4efa66ae36d596ad7afb7564f3c",
+        "s": 176110
+      },
+      {
+        "p": "assets/maps/field/KokiriForest_Adult_00.webp",
+        "h": "24ee6a3e776b9e6ce9c037c89a315931a37039608e43ddac0a87d05db216e8e0",
+        "s": 180906
+      },
+      {
+        "p": "assets/maps/field/KokiriForest_Child_00.webp",
+        "h": "eef8abc62b1c1ef2d6c197b11aaf9084affadfd1ec2667918fa37633e7f3ece6",
+        "s": 182898
+      },
+      {
+        "p": "assets/maps/field/KokiriForest_Child_01.webp",
+        "h": "24ee6a3e776b9e6ce9c037c89a315931a37039608e43ddac0a87d05db216e8e0",
+        "s": 180906
+      },
+      {
+        "p": "assets/maps/field/LakeHylia_Adult_00.webp",
+        "h": "235d723d5fa9a9dfcb942cac480899739c292381acce82629f9055129dc621ee",
+        "s": 187524
+      },
+      {
+        "p": "assets/maps/field/LakeHylia_Adult_01.webp",
+        "h": "9174de36eb1da9524856abc0c2b0c517fa2fe37fe69d93d28bcbc42d2409e5b7",
+        "s": 171180
+      },
+      {
+        "p": "assets/maps/field/LakeHylia_Child_00.webp",
+        "h": "9174de36eb1da9524856abc0c2b0c517fa2fe37fe69d93d28bcbc42d2409e5b7",
+        "s": 171180
+      },
+      {
+        "p": "assets/maps/field/LonLonRanch_Adult_00.webp",
+        "h": "8cd26df66749d5f5096891a019f846be2c28153c180b4a6296759f9adf31e2bb",
+        "s": 130044
+      },
+      {
+        "p": "assets/maps/field/LonLonRanch_Child_00.webp",
+        "h": "8cd26df66749d5f5096891a019f846be2c28153c180b4a6296759f9adf31e2bb",
+        "s": 130044
+      },
+      {
+        "p": "assets/maps/field/LostWood_Adult_00.webp",
+        "h": "83b6aebb315c7d0a004f2005acc06e7a90e0895b1adf266f3869e6c0fe87c3df",
+        "s": 704124
+      },
+      {
+        "p": "assets/maps/field/LostWood_Child_00.webp",
+        "h": "83b6aebb315c7d0a004f2005acc06e7a90e0895b1adf266f3869e6c0fe87c3df",
+        "s": 704124
+      },
+      {
+        "p": "assets/maps/field/Market_Adult_00.webp",
+        "h": "fc5800df789121942ac45e025ddadea172e3d05aef1da7f945e6db72e326a56d",
+        "s": 134640
+      },
+      {
+        "p": "assets/maps/field/Market_Child_00.webp",
+        "h": "50569f82e9d1e6755975dcc964f60a82a8b5cd82b7a51d0d3699d9fc54e52878",
+        "s": 342136
+      },
+      {
+        "p": "assets/maps/field/SacredForestMeadow_Adult_00.webp",
+        "h": "a7aaad95dd4dc3be2679ac190c331b154d128bd33ab9c127a8cc96a6691086fc",
+        "s": 83972
+      },
+      {
+        "p": "assets/maps/field/SacredForestMeadow_Child_00.webp",
+        "h": "a7aaad95dd4dc3be2679ac190c331b154d128bd33ab9c127a8cc96a6691086fc",
+        "s": 83972
+      },
+      {
+        "p": "assets/maps/field/ZoraDomain_Adult_00.webp",
+        "h": "508628711a413c017f27777c060f86f71d71b9325d04c34e4e96af341ce55146",
+        "s": 174058
+      },
+      {
+        "p": "assets/maps/field/ZoraDomain_Adult_01.webp",
+        "h": "f19288c6ed789df59e71a03557190c2a3e068fbeb06598e7dd8d77a11a68515e",
+        "s": 176708
+      },
+      {
+        "p": "assets/maps/field/ZoraDomain_Child_00.webp",
+        "h": "f19288c6ed789df59e71a03557190c2a3e068fbeb06598e7dd8d77a11a68515e",
+        "s": 176708
+      },
+      {
+        "p": "assets/maps/field/ZoraFountain_Adult_00.webp",
+        "h": "846a3e8420081ab833ebcbfdbeb8d4c1ea0d878d5b08cbb6b151978868d7d2f6",
+        "s": 164824
+      },
+      {
+        "p": "assets/maps/field/ZoraFountain_Adult_01.webp",
+        "h": "1ba5860f7368c0edbc4aabfca1b8ce157ce15eea2c96a17ac209377a9707a4ed",
+        "s": 165046
+      },
+      {
+        "p": "assets/maps/field/ZoraFountain_Child_00.webp",
+        "h": "57822bb094a54e392cafc46576cf77b4f35bf228679ee05664da6161e89ab511",
+        "s": 151332
+      },
+      {
+        "p": "assets/maps/field/ZoraRiver_Adult_00.webp",
+        "h": "14cdbacacbecfbb5bed5403ed7a877b3b57847b5d0637802611955097e971129",
+        "s": 171034
+      },
+      {
+        "p": "assets/maps/field/ZoraRiver_Child_00.webp",
+        "h": "14cdbacacbecfbb5bed5403ed7a877b3b57847b5d0637802611955097e971129",
+        "s": 171034
+      },
+      {
+        "p": "assets/ui/MapIconAi_bottle.png",
+        "h": "4c93f20363d9ef52c86d230bac82635639d754a6ddaa9c96795995d6b667cb4d",
+        "s": 18920
+      },
+      {
+        "p": "assets/ui/MapIconAi_grotto.png",
+        "h": "b3b7e344a94236f745dca3d7051ae6b9a54f0e759261c34a147d544b28d5a5cf",
+        "s": 16449
+      },
+      {
+        "p": "assets/ui/MapIconAi_heartc.png",
+        "h": "ae98184d7bd12fb6e6ee70c37efddc8eacea2b444545cfdf5a4126e258602154",
+        "s": 21078
+      },
+      {
+        "p": "assets/ui/MapIconAi_item.png",
+        "h": "b99ffd7e2d4f5349b04f364cc6821fbce87a264abca884bb11589c16dfe59762",
+        "s": 24183
+      },
+      {
+        "p": "assets/ui/MapIconAi_keyitem.png",
+        "h": "b429bf1d50712c3924af44af0a45829f40838d115705ee7daa449c746257d276",
+        "s": 13867
+      },
+      {
+        "p": "assets/ui/MapIconAi_medal.png",
+        "h": "5e9201b23d31f93a9fed3a8b9bf4fa9db9a44abd2892d77da9d51705897e1c30",
+        "s": 19495
+      },
+      {
+        "p": "assets/ui/MapIconAi_merchant.png",
+        "h": "ed4ed7712fb99357d7f9f326a6d5b015353af90cf4e8af29506a6179e979f151",
+        "s": 11432
+      },
+      {
+        "p": "assets/ui/MapIconAi_npc.png",
+        "h": "0b0cf8d2814a5202f58d01a2f7b6ebf9069ef2990a788554f3e73a6292e4980c",
+        "s": 19271
+      },
+      {
+        "p": "assets/ui/MapIconAi_owl.png",
+        "h": "08ddcf307969428e3569cfeafe17a87046da88757c72a187e04d6b930fd6172a",
+        "s": 24870
+      },
+      {
+        "p": "assets/ui/MapIconAi_poe.png",
+        "h": "4450f43824f5b9c428a0c5d69126315fa65ef72dfa83174f35b98fc27791863f",
+        "s": 18054
+      },
+      {
+        "p": "assets/ui/MapIconAi_song.png",
+        "h": "68958eacd352dc2173e630ff80a34fce2e0af326e8deb221ff3128167531fe4d",
+        "s": 17744
+      },
+      {
+        "p": "assets/ui/MapIconAi_stone.png",
+        "h": "d12645c4792497343cdc2f8f8c33613654bb69cce7f3fc6f2fe9f03be753a3dd",
+        "s": 19095
+      },
+      {
+        "p": "assets/ui/MapIconAi_upgrade.png",
+        "h": "054ac1690bc797d146f613a593d1a3cb79fcd05ead800185c58f556e54b43177",
+        "s": 16102
+      },
+      {
+        "p": "assets/ui/MapIconAi_warp.png",
+        "h": "c11dff3327eeed5d83bebdc6331b4b71f48db2eb5c1a1335aadeebf182dc27bc",
+        "s": 21942
+      },
+      {
+        "p": "assets/ui/MapIconArrow_00.png",
+        "h": "4c51727fc02389128d103bb45b9bae5b5313ebf666a24ef1eceda8ff06da967a",
+        "s": 17813
+      },
+      {
+        "p": "assets/ui/MapIconBoss_01.png",
+        "h": "44dbfa3079599c6d0132aae0a5efaae93192210e788d2f3a958c6765c0540b82",
+        "s": 17949
+      },
+      {
+        "p": "assets/ui/MapIconCarpenter_00.png",
+        "h": "4f43d794db4ced774a0959c72a841eba186548b5c28e743270b06ef257f67d9e",
+        "s": 17745
+      },
+      {
+        "p": "assets/ui/MapIconCollectHeartPieceCheck_00.png",
+        "h": "fd595a8341af466648c66300483aaaaf07b65c547f9bb62caf4e13ebbe2f4732",
+        "s": 16796
+      },
+      {
+        "p": "assets/ui/MapIconCollectHeartPiece_00.png",
+        "h": "ed1572d0c92b83d61e47086783c3c58501a12140df2446d546666e86a8c8f53f",
+        "s": 18034
+      },
+      {
+        "p": "assets/ui/MapIconCollectSkullSignCheck_00.png",
+        "h": "e625d0c6c1c28868873b03df6b75ffe1655f8a39bdd9b739f2c15d98c2c07d98",
+        "s": 17043
+      },
+      {
+        "p": "assets/ui/MapIconCollectSkullSign_00.png",
+        "h": "a2bf3f65e033a1cad2af8a47de347e8a7bd744aa5550e4e0b8e3670983e92978",
+        "s": 17615
+      },
+      {
+        "p": "assets/ui/MapIconDoor_01.png",
+        "h": "4856836c5b896f5cfb1de3eef7c8690f2eff7a2358e449295c9508ca2ac5f063",
+        "s": 16304
+      },
+      {
+        "p": "assets/ui/MapIconGhostShop_00.png",
+        "h": "e6fedeac57f782ee0ca1c1e97725d67e325dd22372fe411de61a56158eac2d81",
+        "s": 14300
+      },
+      {
+        "p": "assets/ui/MapIconGoronShop_00.png",
+        "h": "817ad5933b7bcd6ecb3013f170c1209eaf37be03b4e01d8a6744d5a1a674c14d",
+        "s": 15591
+      },
+      {
+        "p": "assets/ui/MapIconGreatFairy_00.png",
+        "h": "315a9ae369a27b3bbb26e042ec5d08fe769c830c14288c0a31b8eca70ac63cd7",
+        "s": 18786
+      },
+      {
+        "p": "assets/ui/MapIconKokiriShop_00.png",
+        "h": "8addaa0e37c1d376f9b05deace143677d0012e2786ac3959b57ec3ddbcdb2051",
+        "s": 14248
+      },
+      {
+        "p": "assets/ui/MapIconMagicBean_00.png",
+        "h": "522e8ec7e9ded937847da827d1c9c955efa15a97a292b308bfb86effab104318",
+        "s": 16802
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameArchery_00.png",
+        "h": "54a06900d9021f33d8163d9d04d206b96002e871e1d7fd82c10164c90ec3720f",
+        "s": 15204
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameBowling_00.png",
+        "h": "ed2d9b2dc163cc13693df813f3e8c11f9aa8f451b6513967df1ef52c3f1423ce",
+        "s": 20831
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameCocco_00.png",
+        "h": "1673ac94a6b644e498e6a0dc2074d8370ce69c8c9b51f17e5a4259ddcae8f7a6",
+        "s": 18492
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameDampe_00.png",
+        "h": "b5ab6bfcb0afb9da6efc91b80fff10eb992c654a72f1372f5c40fede0226ff34",
+        "s": 17353
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameDiving_00.png",
+        "h": "be706072467a8bab2929d5604b9acded49168405aba9e2194d2e812bda4dab4d",
+        "s": 20064
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameEpona_00.png",
+        "h": "a1801c3de6416b06140e6abb9ea93bc2fa2b3bf6138f6d1ae513ac6ec2e81092",
+        "s": 16035
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameFishing_00.png",
+        "h": "3da1e6eaeb9723979ceb1f199970c52e797e74925413836032415262f4ce8b22",
+        "s": 14979
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameFrog_00.png",
+        "h": "af277e177529e833d2aeb32c89f71607875581da0f79fe3a790085d48129b62a",
+        "s": 18157
+      },
+      {
+        "p": "assets/ui/MapIconMiniGameTarget_00.png",
+        "h": "fef63c39434217368a36dc210c6ed357d8e1bc548be74c457c5acb68f5a0e997",
+        "s": 17212
+      },
+      {
+        "p": "assets/ui/MapIconObaba_00.png",
+        "h": "ef5cac1bcaeac6ed4452efa3a973ea88e3d42533ca4f339d805dd9afb2ff7780",
+        "s": 15838
+      },
+      {
+        "p": "assets/ui/MapIconPlayer_01.png",
+        "h": "44a5cca3c9cfa8a0455296f210c8e74cbc2fcb00dd400ff0c6d48caee1eb3b0c",
+        "s": 3345
+      },
+      {
+        "p": "assets/ui/MapIconRunningRace_00.png",
+        "h": "2437a5c0e53955e34ccede846bdde135804395a1b9eb2423dbc3ea2f77bb4ce5",
+        "s": 18233
+      },
+      {
+        "p": "assets/ui/MapIconRuto_00.png",
+        "h": "ee00d3ed13664a9f708dfcf0f22cd59c50d2b5453da4e9af2bbf7dce43803ef4",
+        "s": 8125
+      },
+      {
+        "p": "assets/ui/MapIconShopBombchu_00.png",
+        "h": "bcd112fe2f29f54bad8421b53389307b3be6bfe6547e91078e1ecd36f53c0a8a",
+        "s": 14742
+      },
+      {
+        "p": "assets/ui/MapIconShopGeneral_00.png",
+        "h": "12ddc35b7ea1dcb6e465bc2fd61046bac51bdb5c0717e4be0823be8a075fb95e",
+        "s": 21634
+      },
+      {
+        "p": "assets/ui/MapIconShopMask_00.png",
+        "h": "1b199af8eb12884ce54c15ef450e92a45c85ecb2161ed3ec65886fde7f714f01",
+        "s": 17513
+      },
+      {
+        "p": "assets/ui/MapIconShopMedicine_00.png",
+        "h": "a6111047192e6c128e363082d246e0809642e3b8f6b8299f0ac0ff8764d511a1",
+        "s": 16229
+      },
+      {
+        "p": "assets/ui/MapIconShopTreasure_00.png",
+        "h": "dd34a455994c65e7bca3354b22a4655c5fbb9d910aef061a08bfe54718bde34a",
+        "s": 12483
+      },
+      {
+        "p": "assets/ui/MapIconSign_00.png",
+        "h": "78b373637be7089e5409786243467d4020524a768a88a95b5fea67e640507312",
+        "s": 18242
+      },
+      {
+        "p": "assets/ui/MapIconSkullKid_00.png",
+        "h": "4e24ca6aab09a4827749d4a6d8f70b7da9dd202580e1c9eea396580146bb9dd6",
+        "s": 18649
+      },
+      {
+        "p": "assets/ui/MapIconTraining_00.png",
+        "h": "412c7832026360d2c7e0cace8457ab89432709c2c82da6dca2cd9570f2f04780",
+        "s": 21079
+      },
+      {
+        "p": "assets/ui/MapIconTreasure_00.png",
+        "h": "d686a7df6a79b3afc23ef5abcc81a734f1f30d5166a2a9dde6de8b6495668f96",
+        "s": 14203
+      },
+      {
+        "p": "assets/ui/MapIconTreasure_01.png",
+        "h": "aa99caae73f714315443ebc438758a94117b36e6dfd3f12c0642efd85dd80979",
+        "s": 14021
+      },
+      {
+        "p": "assets/ui/MapIconZolaShop_00.png",
+        "h": "29dea67e9a0f6493e4d27ae6b88688b54d52431d6f6c4bcff57ba50e67724523",
+        "s": 18579
+      },
+      {
+        "p": "assets/ui/basemap_2400.webp",
+        "h": "4284ecc4ed4a2bd3b07327ae6a3033060e007e5474c055b0a86745f4d34a03c0",
+        "s": 1368554
+      },
+      {
+        "p": "assets/ui/ganon_inside_schematic.webp",
+        "h": "57be95f2a530f361145696a80603cf0721342f1ab80e7307f78d804353b595d6",
+        "s": 86768
+      },
+      {
+        "p": "css/style.css",
+        "h": "70a3fd76df7736b93afcade98fe49c6b969264cbea409c1ae3c0939dc7debda4",
+        "s": 81511
+      },
+      {
+        "p": "data/changelog.js",
+        "h": "60b0376409ee1e70d25a9bd4e39d71ed0aaa2478624c3467acd6c11c639a50e9",
+        "s": 3420
+      },
+      {
+        "p": "data/maps_config.js",
+        "h": "dd9df7d5bc02f0c8d027e11981c88d943d48a29bd011bd4c71b89476bf18485a",
+        "s": 9989
+      },
+      {
+        "p": "data/pins_data.js",
+        "h": "30abaa38440d866e81c6e059ec2061bc200fdf39d1d86d95af228854a68b0ed0",
+        "s": 398264
+      },
+      {
+        "p": "data/projections.js",
+        "h": "1084b763b92c58f92413bc59bd0ba1d23450728ac1cbd080212a015709628351",
+        "s": 7260
+      },
+      {
+        "p": "data/quests_data.js",
+        "h": "0c358a486a6a851b3dc2930a8f4471726141bd5fb6ed36378ef7816aa92d1199",
+        "s": 130277
+      },
+      {
+        "p": "data/regions.js",
+        "h": "fa23034d77945352e77050c2ae0cde3bb70c703a74182ef27f5869b8a034e19c",
+        "s": 15934
+      },
+      {
+        "p": "data/save_flags.js",
+        "h": "38abc845cd7a65906b59602ea3fa2b1078360935033ccd483b3cc545da37bcf8",
+        "s": 8429
+      },
+      {
+        "p": "data/topology_data.js",
+        "h": "7bb2c0421300e63e311dc779362aed0f9897aa95a0a149231213a6acdb1234e8",
+        "s": 43373
+      },
+      {
+        "p": "data/world_data.js",
+        "h": "cb818195c6c669a8373d32b66b6ac336ca48bb7954eece9ab065443e59c384e0",
+        "s": 2309
+      },
+      {
+        "p": "guide.html",
+        "h": "0d914f18cc077acc7481e29d0d6215b76c842a2e361f2bdbf47dae8a6e29b4cc",
+        "s": 151400
+      },
+      {
+        "p": "index.html",
+        "h": "6722374544f9dedd9c4aeaca6f375030693d60ad6a753402d75104646cdce8d6",
+        "s": 29481
+      },
+      {
+        "p": "js/app.js",
+        "h": "dc1d0fab296ae84a8b73f4f6faa450c818c54c96d76c16e9d48dc789bfd97d61",
+        "s": 154711
+      },
+      {
+        "p": "js/cat_tree.js",
+        "h": "3bc78b320fb55c1b63ef22a7218b76fad4765031d2bf2e76ed8e086d993856c8",
+        "s": 5428
+      },
+      {
+        "p": "js/icons.js",
+        "h": "ac6e9656faaf11f97f8760095a88d422a0a5f6712e5cb0ae257939bbd8e533b9",
+        "s": 14237
+      },
+      {
+        "p": "js/navi.js",
+        "h": "d278f295a80871071866b1b04654f3cb243f2b7f099741bbbc59ce6eb9b881e0",
+        "s": 37536
+      },
+      {
+        "p": "js/qrcode.js",
+        "h": "7239d1905eb1fa38ce744a2fb25fecb37887c1e22fe4cce32aa025699cd60d40",
+        "s": 9366
+      },
+      {
+        "p": "js/quests.js",
+        "h": "fe8e9dc0a7b8a2501f6b2bc0189adf8f210ee874cbfc9a1a18d2b4258db557bd",
+        "s": 28427
+      },
+      {
+        "p": "js/save_sync.js",
+        "h": "4c441b5ee2c91342c05666cf573a659412ec816dd4e6cf70582faf1bca77e0a8",
+        "s": 19211
+      }
+    ],
+    "count": 278,
+    "bytes": 31982103
+  }
+}

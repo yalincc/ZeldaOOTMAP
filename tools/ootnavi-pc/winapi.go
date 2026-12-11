@@ -108,6 +108,10 @@ func findTargetProcess(names []string) (*procInfo, error) {
 		if matched {
 			h, _, _ := procOpenProcess.Call(processQueryInformation|processVMRead, 0, uintptr(pe.ProcessID))
 			if h != 0 {
+				if !processAlive(syscall.Handle(h)) {
+					procCloseHandle.Call(h)
+					goto nextProc
+				}
 				var pmc processMemoryCounters
 				pmc.CB = uint32(unsafe.Sizeof(pmc))
 				procGetProcessMemoryInfo.Call(h, uintptr(unsafe.Pointer(&pmc)), uintptr(pmc.CB))
@@ -135,6 +139,7 @@ func findTargetProcess(names []string) (*procInfo, error) {
 				}
 			}
 		}
+	nextProc:
 		pe.Size = uint32(unsafe.Sizeof(pe))
 		r, _, _ := procProcess32NextW.Call(snap, uintptr(unsafe.Pointer(&pe)))
 		if r == 0 {

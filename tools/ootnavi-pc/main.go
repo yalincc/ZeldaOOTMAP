@@ -17,6 +17,7 @@ func openBrowser(url string) {
 
 func main() {
 	watch := flag.Bool("watch", false, "命令行实时打印坐标")
+	mode := flag.String("mode", "sync", "运行模式：sync（仅存档同步，默认）| all（存档同步+Longshot定位）| navi（仅定位）")
 	port := flag.Int("port", 8766, "HTTP 起始端口")
 	noOpen := flag.Bool("no-open", false, "启动时不自动打开浏览器")
 	appDirFlag := flag.String("app-dir", "", "指定 app/ 静态目录路径")
@@ -24,9 +25,18 @@ func main() {
 	debug := flag.Bool("debug", false, "打印调试日志")
 	flag.Parse()
 
-	tracker := NewTracker(*debug)
-	defer tracker.Close()
-	saveWatcher := NewSaveWatcher(*saveFlag)
+	enableSave := *mode == "sync" || *mode == "all"
+	enableNavi := *watch || *mode == "navi" || *mode == "all"
+
+	var tracker *Tracker
+	if enableNavi {
+		tracker = NewTracker(*debug)
+		defer tracker.Close()
+	}
+	var saveWatcher *SaveWatcher
+	if enableSave {
+		saveWatcher = NewSaveWatcher(*saveFlag)
+	}
 
 	if *watch {
 		fmt.Println("=== OOTNavi PC 实时坐标监视 (5Hz, Ctrl+C 退出) ===")
@@ -58,20 +68,29 @@ func main() {
 		log.Printf("[ootnavi] 托管静态目录: %s", appDir)
 	}
 
-	actualPort, lanURL, err := startServer(tracker, saveWatcher, *port, appDir)
+	actualPort, lanURL, err := startServer(tracker, saveWatcher, *port, appDir, enableNavi, enableSave)
 	if err != nil {
 		log.Fatalf("[ootnavi] %v", err)
 	}
 
-	log.Printf("[ootnavi] 服务已启动:")
+	log.Printf("[ootnavi] 服务已启动 (mode=%s, save=%v, navi=%v):", *mode, enableSave, enableNavi)
 	log.Printf("  状态页:   http://127.0.0.1:%d/", actualPort)
-	log.Printf("  本地地图: http://127.0.0.1:%d/oot/?follow=1", actualPort)
+	log.Printf("  本地地图: http://127.0.0.1:%d/oot/", actualPort)
 	log.Printf("  手机同源: %s", lanURL)
-	log.Printf("  坐标接口: http://127.0.0.1:%d/pos (app=ootnavi)", actualPort)
+	if enableSave {
+		log.Printf("  存档接口: http://127.0.0.1:%d/save", actualPort)
+	}
+	if enableNavi {
+		log.Printf("  坐标接口: http://127.0.0.1:%d/pos (仅兼容 Longshot)", actualPort)
+	}
 
 	if !*noOpen {
 		if appDir != "" {
-			openBrowser(fmt.Sprintf("http://127.0.0.1:%d/oot/?follow=1", actualPort))
+			if enableNavi {
+				openBrowser(fmt.Sprintf("http://127.0.0.1:%d/oot/?follow=1", actualPort))
+			} else {
+				openBrowser(fmt.Sprintf("http://127.0.0.1:%d/oot/", actualPort))
+			}
 		} else {
 			openBrowser(fmt.Sprintf("http://127.0.0.1:%d/", actualPort))
 		}
@@ -79,6 +98,11 @@ func main() {
 
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
+	if !enableNavi {
+		<-sig
+		log.Println("[ootnavi] 正在退出...")
+		return
+	}
 	tk := time.NewTicker(50 * time.Millisecond)
 	defer tk.Stop()
 	for {

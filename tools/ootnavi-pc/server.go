@@ -54,7 +54,7 @@ func writeCORS(w http.ResponseWriter) {
 	w.Header().Set("Access-Control-Allow-Private-Network", "true")
 }
 
-func startServer(tracker *Tracker, saveWatcher *SaveWatcher, startPort int, appDir string) (int, string, error) {
+func startServer(tracker *Tracker, saveWatcher *SaveWatcher, startPort int, appDir string, enableNavi bool, enableSave bool) (int, string, error) {
 	var ln net.Listener
 	port := startPort
 	var err error
@@ -80,6 +80,10 @@ func startServer(tracker *Tracker, saveWatcher *SaveWatcher, startPort int, appD
 		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		if !enableNavi || tracker == nil {
+			_ = json.NewEncoder(w).Encode(PosSnapshot{OK: false, App: "ootnavi", Source: "已关闭", LanURL: lanURL})
+			return
+		}
 		_ = json.NewEncoder(w).Encode(tracker.Snapshot(lanURL))
 	})
 
@@ -97,6 +101,10 @@ func startServer(tracker *Tracker, saveWatcher *SaveWatcher, startPort int, appD
 		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		if !enableSave || saveWatcher == nil {
+			_ = json.NewEncoder(w).Encode(SaveSnapshot{OK: false, Error: "存档同步已暂停"})
+			return
+		}
 		_ = json.NewEncoder(w).Encode(saveWatcher.Snapshot())
 	})
 

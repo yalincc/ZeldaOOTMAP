@@ -1,0 +1,4 @@
+build/
+*.exe
+ootnavi-gui-config.json
+frontend/wailsjs/

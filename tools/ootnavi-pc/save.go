@@ -47,23 +47,38 @@ func findLatestProgressSav(explicit string) (string, time.Time) {
 	}
 
 	var patterns []string
-	// 1. 若 longshot.exe / hookshot.exe 正在运行，优先从其安装目录探测
-	if proc, err := findTargetProcess([]string{"longshot.exe", "hookshot.exe"}); err == nil && proc != nil {
+	// 1. 若 longshot-game.exe / longshot.exe / hookshot.exe 正在运行，向上回溯最多 6 层探测（兼容 versions/<hash>/builds/default/longshot-game.exe）
+	if proc, err := findTargetProcess([]string{"longshot-game.exe", "longshot.exe", "hookshot.exe"}); err == nil && proc != nil {
 		if exePath, err := getProcessImagePath(proc.PID); err == nil && exePath != "" {
 			dir := filepath.Dir(exePath)
-			patterns = append(patterns,
-				filepath.Join(dir, "LongshotLauncher-data", "user", "save", "*", "slot_*", "progress.sav"),
-				filepath.Join(dir, "..", "LongshotLauncher-data", "user", "save", "*", "slot_*", "progress.sav"),
-				filepath.Join(dir, "user", "save", "*", "slot_*", "progress.sav"),
-			)
+			for up := 0; up < 6; up++ {
+				patterns = append(patterns,
+					filepath.Join(dir, "profiles", "*", "saves", "save-work", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "profiles", "*", "saves", "save", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "LongshotLauncher-data", "profiles", "*", "saves", "save-work", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "LongshotLauncher-data", "profiles", "*", "saves", "save", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "LongshotLauncher-data", "user", "save-work", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "LongshotLauncher-data", "user", "save", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "user", "save-work", "*", "slot_*", "progress.sav"),
+					filepath.Join(dir, "user", "save", "*", "slot_*", "progress.sav"),
+				)
+				parent := filepath.Dir(dir)
+				if parent == dir {
+					break
+				}
+				dir = parent
+			}
 		}
 	}
-	// 2. 常见默认路径兜底
-	patterns = append(patterns,
-		`F:\SWITCH2\Longshot\LongshotLauncher-data\user\save\*\slot_*\progress.sav`,
-		`D:\SWITCH2\Longshot\LongshotLauncher-data\user\save\*\slot_*\progress.sav`,
-		`C:\SWITCH2\Longshot\LongshotLauncher-data\user\save\*\slot_*\progress.sav`,
-	)
+	// 2. 常见默认路径兜底（覆盖新版 profiles/*/saves/save-work 与旧版 user/save）
+	for _, drive := range []string{"F:", "D:", "E:", "C:", "G:"} {
+		patterns = append(patterns,
+			drive+`\SWITCH2\Longshot\LongshotLauncher-data\profiles\*\saves\save-work\*\slot_*\progress.sav`,
+			drive+`\SWITCH2\Longshot\LongshotLauncher-data\profiles\*\saves\save\*\slot_*\progress.sav`,
+			drive+`\SWITCH2\Longshot\LongshotLauncher-data\user\save-work\*\slot_*\progress.sav`,
+			drive+`\SWITCH2\Longshot\LongshotLauncher-data\user\save\*\slot_*\progress.sav`,
+		)
+	}
 
 	var bestPath string
 	var bestTime time.Time
