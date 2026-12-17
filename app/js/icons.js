@@ -196,8 +196,8 @@
   /* 分类 MapIcon PNG 映射（assets/ui/ 下，统一 128×128 透明底，主体占比 84%）。
      13 个官方原图 + 14 个柔和版 AI 补全图；iconDone 为「已收集」状态图标。 */
   var OFFICIAL = {
-    heart: ["MapIconCollectHeartPiece_00.png", "MapIconCollectHeartPieceCheck_00.png"],
-    skull: ["MapIconCollectSkullSign_00.png", "MapIconCollectSkullSignCheck_00.png"],
+    heart: ["MapIconCollectHeartPiece_00.png"],
+    skull: ["MapIconCollectSkullSign_00.png"],
     chest: ["MapIconTreasure_00.png", "MapIconTreasure_01.png"],
     boss: ["MapIconBoss_01.png"],
     dungeon: ["MapIconDoor_01.png"],

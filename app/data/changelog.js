@@ -9,6 +9,20 @@
 
   window.OOT_CHANGELOG = [
     {
+      version: "V1.1.1",
+      date: "2026-12-18",
+      title: "图标单勾统一 & 迷宫切层防抖优化",
+      titleEn: "V1.1.1 · Unified Checkmarks & Dungeon Floor Hysteresis",
+      items: [
+        "修复心之碎片、黄金蜘蛛标记完成后出现双对勾的问题，全站统一清晰单勾。",
+        "优化迷宫实时定位自动切层体验，减少楼梯与高台边缘反复跳层。"
+      ],
+      itemsEn: [
+        "Fixed duplicate checkmarks on completed Heart Pieces and Gold Skulltulas for a clean unified badge.",
+        "Added floor-switch hysteresis for live dungeon tracking to avoid rapid floor flickering on stairs and ledges."
+      ]
+    },
+    {
       version: "V1.1.0",
       date: "2026-12-10",
       title: "网页免安装自动同步 & 跨区导航引导优化",

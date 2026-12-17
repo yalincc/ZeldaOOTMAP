@@ -38,7 +38,7 @@ func TestUpdaterIncrementalMapAndNav(t *testing.T) {
 		Schema:    1,
 		Generated: "2026-12-11T21:00:00+0800",
 		Nav: &updSection{
-			Version: "v1.1.1",
+			Version: "v9.9.9",
 			Build:   "abcd1234",
 			Notes:   []string{"适配 longshot-game.exe"},
 			URLMode: "hash",
@@ -49,7 +49,7 @@ func TestUpdaterIncrementalMapAndNav(t *testing.T) {
 			Bytes: int64(len(navExeNew)),
 		},
 		Map: &updSection{
-			Version: "V1.1.1",
+			Version: "V9.9.9",
 			Build:   "ef567890",
 			Notes:   []string{"离线地图增量更新"},
 			URLMode: "path",
@@ -130,5 +130,25 @@ func TestUpdaterIncrementalMapAndNav(t *testing.T) {
 	_ = u2
 	if _, err := os.Stat(filepath.Join(localDir, "OOTNavi.exe.old")); !os.IsNotExist(err) {
 		t.Fatalf("expected OOTNavi.exe.old cleaned on restart")
+	}
+}
+
+
+func TestCompareSemVer(t *testing.T) {
+	cases := []struct {
+		a, b string
+		want int
+	}{
+		{"v1.1.0", "v1.1.0", 0},
+		{"V1.1.0", "v1.1.0", 0},
+		{"v1.1.1", "v1.1.0", 1},
+		{"v1.2.0", "v1.1.9", 1},
+		{"v1.0.9", "v1.1.0", -1},
+		{"v2.0.0", "v1.9.9", 1},
+	}
+	for _, tc := range cases {
+		if got := compareSemVer(tc.a, tc.b); got != tc.want {
+			t.Fatalf("compareSemVer(%q, %q) = %d, want %d", tc.a, tc.b, got, tc.want)
+		}
 	}
 }

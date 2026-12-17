@@ -16,7 +16,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const guiVersion = "v1.1.0"
+const guiVersion = "v1.2.0"
 const onlineMapURL = "https://oot.yalin.site/"
 
 type GuiConfig struct {
@@ -458,6 +458,66 @@ func (a *App) GetUpdateStatus() UpdateSnapshot {
 
 func (a *App) ClearLogs() {
 	a.logs.Clear()
+}
+
+func (a *App) SetZoom(zoom float64) {
+	if a.ctx == nil {
+		return
+	}
+	if zoom < 0.9 {
+		zoom = 1.0
+	}
+	if zoom > 1.6 {
+		zoom = 1.5
+	}
+	w := int(520*zoom + 0.5)
+	h := int(375*zoom + 0.5)
+	runtime.WindowSetMinSize(a.ctx, w, h)
+	runtime.WindowSetSize(a.ctx, w, h)
+}
+
+func (a *App) OpenSaveDir() string {
+	a.mu.Lock()
+	sw := a.saveWatcher
+	cfgPath := a.cfg.SavePath
+	a.mu.Unlock()
+
+	target := strings.TrimSpace(cfgPath)
+	if target == "" && sw != nil {
+		snap := sw.Snapshot()
+		target = snap.Path
+	}
+	if target == "" {
+		return "no_save"
+	}
+	if st, err := os.Stat(target); err == nil {
+		if st.IsDir() {
+			_ = exec.Command("explorer", target).Start()
+		} else {
+			_ = exec.Command("explorer", "/select,", target).Start()
+		}
+		return "ok"
+	}
+	dir := filepath.Dir(target)
+	if _, err := os.Stat(dir); err == nil {
+		_ = exec.Command("explorer", dir).Start()
+		return "ok"
+	}
+	return "not_found"
+}
+
+func (a *App) RefreshSave() SaveSnapshot {
+	a.mu.Lock()
+	sw := a.saveWatcher
+	saveRunning := a.saveRunning
+	a.mu.Unlock()
+	if !saveRunning {
+		a.StartSaveSync()
+	}
+	if sw == nil {
+		return SaveSnapshot{OK: false, Error: "未初始化"}
+	}
+	return sw.Snapshot()
 }
 
 func (a *App) MinimizeWindow() {

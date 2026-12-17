@@ -73,6 +73,12 @@ try {
 $guiExe = Join-Path $guiDir "build\bin\OOTNavi.exe"
 if (-not (Test-Path $guiExe)) { throw "找不到 $guiExe" }
 
+# 同步最新测试版至 release\OOTNavi-Debug\ 供本地实测
+$debugDir = Join-Path $relDir "OOTNavi-Debug"
+New-Item -ItemType Directory -Path $debugDir -Force | Out-Null
+Copy-Item $guiExe (Join-Path $debugDir "OOTNavi.exe") -Force
+Write-Host "已同步最新 OOTNavi.exe 至 $debugDir" -ForegroundColor DarkCyan
+
 # 4. 白名单组装干净发布目录（禁止 cp * 混入运行期日志/配置）
 Write-Host "=== [4/5] 白名单组装干净目录 ===" -ForegroundColor Cyan
 $stageDir = Join-Path $relDir "OOTNavi-$Version-PC"

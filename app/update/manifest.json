@@ -1,21 +1,22 @@
 {
   "schema": 1,
-  "generated": "2026-12-11T21:47:56+0800",
+  "generated": "2026-12-18T01:01:06+0800",
   "filesUrl": "https://oot.yalin.site/update/files/",
   "nav": {
-    "version": "v1.1.0",
-    "build": "4c61a2b9",
+    "version": "v1.2.0",
+    "build": "736089d1",
     "notes": [
-      "适配最新版 Longshot，并自动识别新版 profiles/.../saves/save-work/ 存档目录。",
-      "新增更新系统，可一键增量更新离线地图与导航程序本体，后续更新无需重新下载整包。"
+      "全新极简双模式界面（标准 / 高级），新增「时之翡翠」「古卷暖金」双主题与 3 档界面缩放（适配 4K 屏）。",
+      "存档进度面板升级，支持一键展开查看全 14 项收集进度（共 290 点），实时定位同步显示迷宫楼层。",
+      "修复同版本误报更新的问题，仅在有新版本时提示增量更新。"
     ],
     "urlMode": "hash",
     "filesUrl": "https://oot.yalin.site/update/files/",
     "files": [
       {
         "p": "OOTNavi.exe",
-        "h": "943c0c3d49b9f883c02a6afed5b1b40c000bb3c93e1e21693adf29c138343cc7",
-        "s": 12959232
+        "h": "48fcb626eb0afe599a47b548f142b9cf802121689ef0d6e1cdd2ddd55900ac41",
+        "s": 13000192
       },
       {
         "p": "README.txt",
@@ -24,14 +25,14 @@
       }
     ],
     "count": 2,
-    "bytes": 12961718
+    "bytes": 13002678
   },
   "map": {
-    "version": "V1.1.0",
-    "build": "b2d84c67",
+    "version": "V1.1.1",
+    "build": "6b38461b",
     "notes": [
-      "网页免安装自动同步，「加载存档」一次，游戏内每次保存自动同步进度。",
-      "跨区点位与任务引导优化，支持迷宫自动切层与三层地图联动显示。"
+      "修复心之碎片、黄金蜘蛛标记完成后出现双对勾的问题，全站统一清晰单勾。",
+      "优化迷宫实时定位自动切层体验，减少楼梯与高台边缘反复跳层。"
     ],
     "urlMode": "path",
     "filesUrl": "https://oot.yalin.site/",
@@ -1338,8 +1339,8 @@
       },
       {
         "p": "data/changelog.js",
-        "h": "60b0376409ee1e70d25a9bd4e39d71ed0aaa2478624c3467acd6c11c639a50e9",
-        "s": 3420
+        "h": "8234b0e1fec8215892947d0d8998afa9f0259ab4df840ee788eddaed09d94628",
+        "s": 4112
       },
       {
         "p": "data/maps_config.js",
@@ -1388,12 +1389,12 @@
       },
       {
         "p": "index.html",
-        "h": "6722374544f9dedd9c4aeaca6f375030693d60ad6a753402d75104646cdce8d6",
+        "h": "a66a3927eb6326f8b8c679e5b3a04b8fb307d9026e8694693d8458cc65a19715",
         "s": 29481
       },
       {
         "p": "js/app.js",
-        "h": "dc1d0fab296ae84a8b73f4f6faa450c818c54c96d76c16e9d48dc789bfd97d61",
+        "h": "905a30de80de41f5558ae54dff40fce6b0b2605b627fb71f70920749b7abcae2",
         "s": 154711
       },
       {
@@ -1403,13 +1404,13 @@
       },
       {
         "p": "js/icons.js",
-        "h": "ac6e9656faaf11f97f8760095a88d422a0a5f6712e5cb0ae257939bbd8e533b9",
-        "s": 14237
+        "h": "e2e449d241cf6f0821ba9c616dcdbe2b3cf00f445fd54ccf56a5e45cd5907aae",
+        "s": 14158
       },
       {
         "p": "js/navi.js",
-        "h": "d278f295a80871071866b1b04654f3cb243f2b7f099741bbbc59ce6eb9b881e0",
-        "s": 37536
+        "h": "60abfec7c0a66e923daaf35950a07fb166293b7ded403dc2b2adb1ca1da2d3dd",
+        "s": 38269
       },
       {
         "p": "js/qrcode.js",
@@ -1428,6 +1429,6 @@
       }
     ],
     "count": 278,
-    "bytes": 31982103
+    "bytes": 31983449
   }
 }

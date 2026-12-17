@@ -16,11 +16,11 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:     "OOTNavi 定位导航 · 时之笛",
-		Width:     960,
-		Height:    680,
-		MinWidth:  880,
-		MinHeight: 580,
+		Title:     "OOTNavi · 时之笛助手",
+		Width:     520,
+		Height:    375,
+		MinWidth:  520,
+		MinHeight: 375,
 		Frameless: true,
 		SingleInstanceLock: &options.SingleInstanceLock{
 			UniqueId: "ootnavi-gui-pc",
@@ -34,7 +34,7 @@ func main() {
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
-		BackgroundColour: &options.RGBA{R: 13, G: 17, B: 23, A: 1},
+		BackgroundColour: &options.RGBA{R: 19, G: 24, B: 21, A: 1},
 		OnStartup:        app.startup,
 		OnShutdown:       app.onShutdown,
 		Bind: []interface{}{

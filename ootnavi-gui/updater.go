@@ -11,10 +11,70 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 )
+
+var reAppVersion = regexp.MustCompile(`APP_VERSION\s*=\s*["']([^"']+)["']`)
+
+// parseSemVer 将 "v1.2.3" / "V1.2.3" / "1.2.3-beta" 拆成 [major, minor, patch]。
+func parseSemVer(v string) ([3]int, bool) {
+	s := strings.TrimSpace(v)
+	s = strings.TrimLeft(s, "vV")
+	if idx := strings.IndexAny(s, "-+ "); idx >= 0 {
+		s = s[:idx]
+	}
+	if s == "" {
+		return [3]int{}, false
+	}
+	parts := strings.Split(s, ".")
+	var out [3]int
+	for i := 0; i < len(parts) && i < 3; i++ {
+		n, err := strconv.Atoi(parts[i])
+		if err != nil {
+			return [3]int{}, false
+		}
+		out[i] = n
+	}
+	return out, true
+}
+
+// compareSemVer 严格按主.次.修比较版本号：a > b 返回 1，a < b 返回 -1，相等或不可比较返回 0。
+func compareSemVer(a, b string) int {
+	va, oka := parseSemVer(a)
+	vb, okb := parseSemVer(b)
+	if !oka || !okb {
+		return 0
+	}
+	for i := 0; i < 3; i++ {
+		if va[i] > vb[i] {
+			return 1
+		}
+		if va[i] < vb[i] {
+			return -1
+		}
+	}
+	return 0
+}
+
+func detectLocalMapVersion(workDir string) string {
+	p := filepath.Join(workDir, "app", "js", "app.js")
+	b, err := os.ReadFile(p)
+	if err != nil {
+		return ""
+	}
+	if len(b) > 4096 {
+		b = b[:4096]
+	}
+	m := reAppVersion.FindSubmatch(b)
+	if len(m) < 2 {
+		return ""
+	}
+	return "V" + strings.TrimLeft(string(m[1]), "vV")
+}
 
 const updateDefaultBase = "https://oot.yalin.site/update/"
 const updStateRelPath = ".update/state.json"
@@ -262,8 +322,34 @@ func (u *Updater) Check() UpdateSnapshot {
 		return snap
 	}
 
-	navDiff := diffSection(u.workDir, man.Nav)
-	mapDiff := diffSection(filepath.Join(u.workDir, "app"), man.Map)
+	st := u.readApplied()
+	localNavVer := guiVersion
+	if compareSemVer(st.NavVersion, localNavVer) > 0 {
+		localNavVer = st.NavVersion
+	}
+
+	var navDiff []updEntry
+	if man.Nav != nil && compareSemVer(man.Nav.Version, localNavVer) > 0 {
+		navDiff = diffSection(u.workDir, man.Nav)
+	}
+
+	appDir := filepath.Join(u.workDir, "app")
+	mapInstalled := false
+	if fi, err := os.Stat(filepath.Join(appDir, "index.html")); err == nil && !fi.IsDir() {
+		mapInstalled = true
+	}
+	localMapVer := detectLocalMapVersion(u.workDir)
+	if compareSemVer(st.MapVersion, localMapVer) > 0 {
+		localMapVer = st.MapVersion
+	}
+
+	var mapDiff []updEntry
+	if man.Map != nil {
+		// 未安装离线地图时允许首次一键下载；已安装时仅当远端 SemVer 严格高于本地才提示更新
+		if !mapInstalled || localMapVer == "" || compareSemVer(man.Map.Version, localMapVer) > 0 {
+			mapDiff = diffSection(appDir, man.Map)
+		}
+	}
 
 	u.mu.Lock()
 	u.man = &man
@@ -586,11 +672,14 @@ func (u *Updater) snapshotLocked() UpdateSnapshot {
 		mapInstalled = true
 	}
 
-	navLocal := st.NavVersion
-	if navLocal == "" {
-		navLocal = guiVersion
+	navLocal := guiVersion
+	if compareSemVer(st.NavVersion, navLocal) > 0 {
+		navLocal = st.NavVersion
 	}
-	mapLocal := st.MapVersion
+	mapLocal := detectLocalMapVersion(u.workDir)
+	if compareSemVer(st.MapVersion, mapLocal) > 0 {
+		mapLocal = st.MapVersion
+	}
 	if mapLocal == "" {
 		if mapInstalled {
 			mapLocal = "已安装"
@@ -627,16 +716,10 @@ func (u *Updater) snapshotLocked() UpdateSnapshot {
 		if u.man.Nav != nil {
 			snap.NavRemote = u.man.Nav.Version
 			snap.NavNotes = u.man.Nav.Notes
-			if len(u.navDiff) == 0 {
-				snap.NavLocal = u.man.Nav.Version
-			}
 		}
 		if u.man.Map != nil {
 			snap.MapRemote = u.man.Map.Version
 			snap.MapNotes = u.man.Map.Notes
-			if len(u.mapDiff) == 0 && mapInstalled {
-				snap.MapLocal = u.man.Map.Version
-			}
 		}
 	}
 	return snap

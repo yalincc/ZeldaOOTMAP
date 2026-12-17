@@ -82,18 +82,39 @@
     return { u: u, v: v };
   }
 
-  function detectFloor(regionId, gy) {
+  function detectFloor(regionId, gy, currentFloor) {
     if (typeof gy !== "number") return "";
     var projs = window.OOT_PROJECTIONS || {};
     var p = projs[regionId];
     if (!p || !p.floors || !p.floors.length) return "";
     var floors = p.floors.slice().sort(function (a, b) { return a.y - b.y; });
     if (floors.length === 1) return floors[0].label;
+
+    var curIdx = -1;
+    if (currentFloor) {
+      for (var k = 0; k < floors.length; k++) {
+        if (floors[k].label === currentFloor) { curIdx = k; break; }
+      }
+    }
+
+    var rawIdx = floors.length - 1;
     for (var i = 0; i < floors.length - 1; i++) {
       var mid = (floors[i].y + floors[i + 1].y) * 0.5;
-      if (gy < mid) return floors[i].label;
+      if (gy < mid) { rawIdx = i; break; }
     }
-    return floors[floors.length - 1].label;
+
+    // 相邻楼层边界滞回防抖（±1.5m），防止在楼梯/高台边缘反复跳层
+    if (curIdx >= 0 && rawIdx !== curIdx) {
+      var HYST = 1.5;
+      if (rawIdx > curIdx) {
+        var upMid = (floors[curIdx].y + floors[curIdx + 1].y) * 0.5;
+        if (gy < upMid + HYST) return floors[curIdx].label;
+      } else {
+        var downMid = (floors[curIdx - 1].y + floors[curIdx].y) * 0.5;
+        if (gy > downMid - HYST) return floors[curIdx].label;
+      }
+    }
+    return floors[rawIdx].label;
   }
 
   function matchRegionId(scene) {
@@ -349,7 +370,7 @@
       naviState.lastAutoFloor = "";
     }
     if (moved && naviState.autoSwitch && st.mode === "region" && activeReg === st.area && typeof pos.gy === "number") {
-      var detFloor = detectFloor(activeReg, pos.gy);
+      var detFloor = detectFloor(activeReg, pos.gy, naviState.lastAutoFloor || st.floor);
       if (detFloor && detFloor !== naviState.lastAutoFloor) {
         naviState.lastAutoFloor = detFloor;
         if (st.floor !== detFloor && api.setFloor) {

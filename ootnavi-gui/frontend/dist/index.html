@@ -3,420 +3,1124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OOTNavi · 存档同步与实时定位</title>
+<title>OOTNavi · 时之笛助手</title>
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0d1117;
-    --panel: #161b22;
-    --border: #262c36;
-    --text: #e2e8f0;
-    --dim: #8b949e;
-    --gold: #eab308;
-    --sky: #38bdf8;
-    --green: #10b981;
-    --rose: #f43f5e;
+    --fs-xs: 11px;
+    --fs-sm: 12px;
+    --fs-md: 13px;
+    --fs-lg: 14px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   }
-  * { box-sizing: border-box; }
   html, body {
-    margin: 0; padding: 0; height: 100%; overflow: hidden;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    height: 100%; overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
     user-select: none;
   }
-  .app { display: flex; flex-direction: column; height: 100vh; padding: 10px 12px 12px; gap: 10px; }
+  button, input { font-family: inherit; outline: none; }
+  button { cursor: pointer; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
 
-  /* 1. 自绘标题栏 */
+  /* ===== 两套时之笛专属主题：时之翡翠（默认深色） / 古卷暖金（浅色） ===== */
+  [data-theme="oot-emerald"] {
+    --win-bg: #131815;
+    --card-bg: #1A221D;
+    --subtle-bg: #161D19;
+    --subtle-hover: #222D26;
+    --log-bg: #0F1411;
+    --border: rgba(234, 194, 126, .14);
+    --border-strong: rgba(234, 194, 126, .26);
+    --divider: rgba(234, 194, 126, .09);
+    --text-primary: #F2EFE6;
+    --text-secondary: #B4BDB3;
+    --text-muted: #7F8C81;
+    --accent: #EAC27E;
+    --accent-text: #161308;
+    --accent-soft: rgba(234, 194, 126, .14);
+    --accent-border: rgba(234, 194, 126, .38);
+    --emerald: #4ADE80;
+    --emerald-soft: rgba(74, 222, 128, .14);
+    --emerald-border: rgba(74, 222, 128, .35);
+    --gold: #F5C97B;
+    --gold-soft: rgba(245, 201, 123, .16);
+    --gold-border: rgba(245, 201, 123, .40);
+    --status-ok: #4ADE80;
+    --status-idle: #5B675E;
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, .13);
+    --danger-border: rgba(248, 113, 113, .30);
+    --seg-bg: rgba(0, 0, 0, .34);
+    --seg-thumb: #263129;
+    --seg-thumb-shadow: 0 1px 4px rgba(0, 0, 0, .42);
+    --card-shadow: 0 4px 16px -4px rgba(0, 0, 0, .35);
+  }
+  [data-theme="parchment-gold"] {
+    --win-bg: #F7F4EC;
+    --card-bg: #FFFFFF;
+    --subtle-bg: #EFE9DC;
+    --subtle-hover: #E6DEC9;
+    --log-bg: #F3EFE4;
+    --border: rgba(120, 90, 32, .14);
+    --border-strong: rgba(120, 90, 32, .25);
+    --divider: rgba(120, 90, 32, .09);
+    --text-primary: #2B2418;
+    --text-secondary: #5E523E;
+    --text-muted: #7C6E56;
+    --accent: #B8862D;
+    --accent-text: #FFFFFF;
+    --accent-soft: rgba(184, 134, 45, .12);
+    --accent-border: rgba(184, 134, 45, .34);
+    --emerald: #15803D;
+    --emerald-soft: #E5F4EA;
+    --emerald-border: rgba(21, 128, 61, .32);
+    --gold: #C2821E;
+    --gold-soft: rgba(194, 130, 30, .14);
+    --gold-border: rgba(194, 130, 30, .36);
+    --status-ok: #16A34A;
+    --status-idle: #ABA394;
+    --danger: #C04040;
+    --danger-soft: rgba(200, 75, 75, .10);
+    --danger-border: rgba(200, 75, 75, .26);
+    --seg-bg: rgba(120, 90, 32, .08);
+    --seg-thumb: #FFFFFF;
+    --seg-thumb-shadow: 0 1px 3px rgba(60, 44, 16, .14);
+    --card-shadow: 0 2px 8px -2px rgba(56, 42, 18, .06);
+  }
+
+  /* ===== 主窗口容器（严格 100% 跟随 Wails 窗口，杜绝 100vh 缩放溢出） ===== */
+  .app-win {
+    width: 100%; height: 100%;
+    background: var(--win-bg); color: var(--text-primary);
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+  }
+
+  /* ===== 顶部标题栏（1:1 对齐 totknavi-rc：46px / 148×29px） ===== */
   .titlebar {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 12px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    height: 46px; flex-shrink: 0; padding: 0 10px 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid var(--border-strong); position: relative; z-index: 20;
     --wails-draggable: drag;
   }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: #475569; flex-shrink: 0; }
-  .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(16,185,129,.7); }
-  .dot.wait { background: var(--gold); box-shadow: 0 0 8px rgba(234,179,8,.6); }
-  .title-main { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: .3px; }
-  .ver-pill {
-    font-family: ui-monospace, Consolas, monospace; font-size: 11px;
-    color: #7dd3fc; background: rgba(56,189,248,.12);
-    border: 1px solid rgba(56,189,248,.35); border-radius: 5px; padding: 1px 6px;
+  .brand-zone { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .brand-logo {
+    width: 21px; height: 21px; border-radius: 6px;
+    background: linear-gradient(145deg, var(--accent), #C9973E);
+    color: var(--accent-text); display: grid; place-items: center; flex-shrink: 0;
   }
-  .route-tag {
-    font-size: 11px; color: var(--dim); padding-left: 10px;
-    border-left: 1px solid var(--border);
+  .brand-name { font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.02em; }
+  .ver-chip {
+    position: relative; display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 6px;
+    background: var(--subtle-bg); border: 1px solid var(--border); color: var(--text-secondary);
+    font-size: var(--fs-xs); --wails-draggable: no-drag;
   }
-  .tb-right {
-    margin-left: auto; display: flex; align-items: center; gap: 4px;
-    --wails-draggable: no-drag; position: relative;
+  .ver-chip:hover { border-color: var(--gold-border); color: var(--text-primary); }
+  .ver-badge {
+    position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold); border: 1.5px solid var(--win-bg);
   }
-  .sync-txt { font-family: ui-monospace, Consolas, monospace; font-size: 11px; margin-right: 6px; color: var(--dim); }
-  .sync-txt.ok { color: #34d399; }
-  .sync-txt.wait { color: #fbbf24; }
+
+  .segmented {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 9px;
+    background: var(--seg-bg); border: 1px solid var(--divider); width: 148px; height: 29px;
+    --wails-draggable: no-drag;
+  }
+  .seg-slider {
+    position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px);
+    border-radius: 6px; background: var(--seg-thumb); box-shadow: var(--seg-thumb-shadow);
+    transition: transform .24s var(--ease-spring); pointer-events: none;
+  }
+  .segmented[data-mode="advanced"] .seg-slider { transform: translateX(100%); }
+  .seg-opt {
+    position: relative; z-index: 1; border: none; background: transparent;
+    font-size: var(--fs-sm); font-weight: 500; color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .seg-opt.active { color: var(--text-primary); font-weight: 650; }
+
+  .win-controls { display: flex; align-items: center; gap: 3px; --wails-draggable: no-drag; }
   .icon-btn {
-    width: 30px; height: 30px; border: none; border-radius: 6px; background: transparent;
-    color: var(--dim); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 7px; border: none; background: transparent;
+    color: var(--text-muted); display: grid; place-items: center; font-size: 13px; transition: .15s;
   }
-  .icon-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
-  .icon-btn.close:hover { background: rgba(244,63,94,.2); color: #fda4af; }
+  .icon-btn:hover { background: var(--subtle-hover); color: var(--text-primary); }
+  .icon-btn.close:hover { background: var(--danger-soft); color: var(--danger); }
 
-  /* 弹出卡片 */
-  .pop {
-    position: absolute; right: 0; top: 38px; width: 306px; z-index: 60;
-    background: #1c2129; border: 1px solid #363f4d; border-radius: 10px;
-    padding: 12px 14px; box-shadow: 0 12px 32px rgba(0,0,0,.65);
-    font-size: 12.5px;
-  }
-  .pop[hidden] { display: none; }
-  .pop h4 { margin: 0 0 10px; font-size: 13px; color: #fff; display: flex; justify-content: space-between; }
-  .pop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #cbd5e1; }
-  .pop-row input[type="number"], .pop-row input[type="text"] {
-    width: 145px; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 4px 8px; font-size: 12px;
-  }
-  .pop-save {
-    width: 100%; margin-top: 6px; padding: 7px; border: none; border-radius: 7px;
-    background: #2563eb; color: #fff; font-weight: 600; font-size: 12px; cursor: pointer;
-  }
-  .pop-save:hover { background: #3b82f6; }
-  .pop-link { color: var(--sky); cursor: pointer; text-decoration: underline; }
-  .upd-btn {
-    position: relative; height: 28px; padding: 0 9px; border-radius: 6px;
-    border: 1px solid var(--border); background: #1e2633; color: #cbd5e1;
-    font-size: 11.5px; font-weight: 600; cursor: pointer; margin-right: 4px;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .upd-btn:hover { background: #263142; color: #fff; }
-  .upd-btn.has-upd { border-color: rgba(234,179,8,.55); color: #fde047; }
-  .upd-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; display: none; }
-  .upd-btn.has-upd .upd-dot { display: inline-block; }
-  .pop.pop-upd { width: 356px; }
-  .upd-sec {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-    padding: 9px 10px; margin-bottom: 8px;
-  }
-  .upd-sec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-  .upd-sec-title { font-weight: 700; color: #f8fafc; font-size: 12.5px; }
-  .upd-ver { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--dim); }
-  .upd-notes { margin: 4px 0 6px 14px; padding: 0; font-size: 11px; color: #94a3b8; line-height: 1.45; }
-  .upd-act-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .upd-meta { font-size: 11px; color: var(--dim); font-family: ui-monospace, Consolas, monospace; }
-  .upd-prog-wrap { margin: 6px 0 4px; }
-  .upd-prog-bar { height: 6px; border-radius: 999px; background: #0f172a; overflow: hidden; border: 1px solid var(--border); }
-  .upd-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#2563eb,#10b981); transition: width .2s; }
-  .upd-msg { font-size: 11px; color: #cbd5e1; margin-top: 4px; line-height: 1.4; }
-  .upd-msg.err { color: #fda4af; }
-  .upd-msg.ok { color: #34d399; }
+  /* ===== 主体 ===== */
+  .window-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+  .mode-view { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
 
-  /* 2. 主操作横幅 */
-  .banner {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  /* ===== 标准模式（1:1 对齐 totknavi-rc 字号与圆环尺寸） ===== */
+  .n-stage {
+    flex: 1; min-height: 0; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px 16px 6px;
   }
-  .steps { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
-  .step { display: flex; align-items: center; gap: 6px; color: var(--dim); }
-  .step .sdot { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
-  .step.done { color: #34d399; }
-  .step.done .sdot { background: var(--green); box-shadow: 0 0 6px rgba(16,185,129,.7); }
-  .step.wait { color: #fbbf24; }
-  .step.wait .sdot { background: var(--gold); }
-  .sep { color: #475569; }
-  .actions { display: flex; align-items: center; gap: 8px; }
-  .btn {
-    border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px;
-    font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    transition: background .15s, border-color .15s;
+  .n-title {
+    font-size: 22px; font-weight: 650; line-height: 26px;
+    letter-spacing: .3px; color: var(--text-primary); white-space: nowrap;
   }
-  .btn-map { background: #1e2633; color: var(--sky); border-color: #2f3b4d; }
-  .btn-map:hover { background: #263142; }
-  .btn-save { background: #1e2633; border-color: #303a4b; color: #cbd5e1; }
-  .btn-save:hover { background: #263142; }
-  .btn-save.active { background: #059669; border-color: #10b981; color: #fff; }
-  .btn-save.active:hover { background: #10b981; }
-  .btn-start { background: #1e2633; border-color: #303a4b; color: #cbd5e1; }
-  .btn-start:hover { background: #263142; }
-  .btn-start.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
-  .btn-start.active:hover { background: #3b82f6; }
+  .n-title.ok { color: var(--emerald); }
+  .n-title.gold { color: var(--gold); }
+  .n-guide {
+    margin-top: 3px; min-height: 18px; line-height: 18px;
+    font-size: var(--fs-md); color: var(--text-secondary); text-align: center;
+    max-width: 460px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
 
-  /* 3. 双列仪表盘 */
-  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 4fr 6fr; gap: 10px; }
-  .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
-    padding: 12px 14px; display: flex; flex-direction: column;
+  /* 实时位置芯片（12px，对齐 totknavi-rc） */
+  .n-subline { margin-top: 5px; height: 26px; display: flex; align-items: center; justify-content: center; }
+  .loc-chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 9999px;
+    border: 1px solid var(--emerald-border); background: var(--emerald-soft); color: var(--text-primary);
+    font-size: var(--fs-sm); max-width: 468px;
   }
-  .card-head {
+  .loc-chip:hover { filter: brightness(1.06); }
+  .loc-chip svg { color: var(--emerald); flex-shrink: 0; }
+  .loc-chip .coord { color: var(--text-secondary); font-size: var(--fs-xs); }
+  .loc-chip.idle { border-color: var(--border); background: var(--subtle-bg); color: var(--text-muted); cursor: default; }
+  .loc-chip.idle svg { color: var(--text-muted); }
+
+  /* 中央呼吸圆环主按钮（132px 外环 / 94px 按钮 / 22px 图标 / 13px 字） */
+  .orbwrap { position: relative; width: 132px; height: 132px; margin-top: 6px; display: grid; place-items: center; flex-shrink: 0; }
+  .ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ring .arc { fill: none; stroke: var(--status-idle); stroke-opacity: .35; stroke-width: 4; stroke-linecap: round; }
+  .ring .arc.done { stroke: var(--emerald); stroke-opacity: 1; }
+  .ring .arc.cur { stroke: var(--accent); animation: arcPulse 1.3s ease-in-out infinite; }
+  @keyframes arcPulse { 0%,100% { stroke-opacity: .22 } 50% { stroke-opacity: .95 } }
+
+  .orb {
+    position: relative; width: 94px; height: 94px; border-radius: 50%; border: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 55%), var(--accent);
+    color: var(--accent-text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: 0 8px 20px -8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22);
+    transition: transform .14s var(--ease-spring), filter .2s;
+  }
+  .orb:hover { filter: brightness(1.06); }
+  .orb:active { transform: scale(.965); }
+  .orb.running {
+    background: var(--card-bg); color: var(--text-primary);
+    box-shadow: 0 6px 16px -8px rgba(0,0,0,.35), inset 0 0 0 1px var(--border-strong);
+  }
+  .orb.running:hover { color: var(--danger); }
+  .orb-ico svg { width: 22px; height: 22px; display: none; }
+  .orb[data-icon="play"] svg[data-ic="play"], .orb[data-icon="stop"] svg[data-ic="stop"] { display: block; }
+  .orb-txt { font-size: var(--fs-md); font-weight: 650; line-height: 1; white-space: nowrap; }
+
+  /* 单行存档条（42px，1:1 对齐 totknavi-rc .saverow，点击数字展开全部 14 项） */
+  .saverow {
+    display: flex; align-items: center; gap: 7px; height: 42px; margin: 0 16px 10px; flex-shrink: 0;
+    padding: 0 6px 0 12px; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--card-shadow);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--status-idle); flex-shrink: 0; display: inline-block; }
+  .dot.ok { background: var(--status-ok); }
+  .dot.busy { background: var(--accent); animation: dotPulse 1.2s ease-in-out infinite; }
+  .dot.warn { background: var(--gold); }
+  .dot.err { background: var(--danger); }
+  @keyframes dotPulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+  .save-lbl { font-size: var(--fs-sm); font-weight: 650; color: var(--text-primary); white-space: nowrap; }
+  .save-state { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+  .save-nums {
+    display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 7px; border-radius: 6px;
+    border: 0; background: transparent; color: var(--text-secondary); font-size: var(--fs-xs); white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .save-nums:hover { background: var(--subtle-bg); color: var(--accent); }
+  .save-nums b { color: var(--text-primary); font-weight: 650; }
+  .save-nums .chev { font-size: 10px; opacity: .75; margin-left: 1px; }
+  .spacer { flex: 1; }
+  .mini-btn {
+    display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary);
+    font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; transition: .15s;
+  }
+  .mini-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+  .mini-btn.primary { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); }
+  .mini-btn.primary:hover { background: var(--accent); color: var(--accent-text); }
+  .mini-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* 展开的 14 项完整进度弹层（对齐 totknavi-rc .stats-pop） */
+  .stats-pop {
+    position: absolute; left: 16px; right: 16px; bottom: 92px; z-index: 30;
+    background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 12px;
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .52);
+  }
+  .pop-headline {
+    display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 7px;
+    border-bottom: 1px solid var(--divider); font-size: var(--fs-sm); color: var(--text-primary); font-weight: 650;
+  }
+  .stats-body {
+    max-height: 186px; overflow-y: auto; padding: 4px 12px 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px 16px; align-content: start;
+  }
+  .stats-body .grp {
+    grid-column: 1 / -1; height: 24px; line-height: 26px; margin-top: 2px;
+    font-size: var(--fs-xs); font-weight: 650; color: var(--accent); letter-spacing: .04em;
+  }
+  .stats-body .it {
+    height: 22px; line-height: 22px; display: flex; justify-content: space-between; gap: 6px;
+    font-size: var(--fs-sm); color: var(--text-secondary);
+  }
+  .stats-body .it b { color: var(--text-primary); font-weight: 650; }
+
+  /* ===== 底栏（36px） ===== */
+  .footer {
+    height: 36px; flex-shrink: 0; padding: 0 10px 0 16px;
+    border-top: 1px solid var(--border-strong); background: var(--subtle-bg);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .runstats { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .run { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+  .run b { color: var(--text-secondary); font-weight: 600; }
+  .run + .run { padding-left: 12px; border-left: 1px solid var(--border-strong); }
+  .foot-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .foot-btn {
+    display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+    font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; transition: .15s;
+  }
+  .foot-btn:hover { background: var(--subtle-hover); color: var(--text-primary); border-color: var(--border-strong); }
+  .foot-btn.primary { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+  .foot-btn.primary:hover { background: var(--accent); color: var(--accent-text); }
+
+  /* ===== 高级模式（3 Tab） ===== */
+  .adv-subnav {
+    height: 36px; flex-shrink: 0; padding: 0 14px; border-bottom: 1px solid var(--divider);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.06);
-    font-size: 12.5px; font-weight: 700; color: var(--sky);
   }
-  .card-sub { font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 400; color: var(--dim); }
-  .compat-tag {
-    font-size: 10.5px; font-weight: 600; color: #fbbf24;
-    background: rgba(234,179,8,.12); border: 1px solid rgba(234,179,8,.3);
-    border-radius: 4px; padding: 1px 6px; margin-left: 6px;
+  .adv-tabs { display: flex; align-items: center; gap: 4px; }
+  .adv-tab {
+    height: 36px; padding: 0 10px; border: none; border-bottom: 2px solid transparent; background: transparent;
+    color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; transition: .15s;
   }
+  .adv-tab:hover { color: var(--text-primary); }
+  .adv-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .endpoint-chip {
+    border: 1px solid var(--border); background: var(--subtle-bg); color: var(--text-secondary);
+    padding: 2px 7px; border-radius: 6px; font-size: var(--fs-xs);
+  }
+  .adv-body { flex: 1; min-height: 0; padding: 10px 14px; display: flex; flex-direction: column; overflow: hidden; }
+  .adv-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  }
+  .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-sm); font-weight: 650; }
+  .card-sub { font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
+  .field-row { display: flex; align-items: center; gap: 6px; }
+  .txt-input {
+    flex: 1; min-width: 0; height: 28px; padding: 0 8px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--subtle-bg); color: var(--text-primary);
+    font-size: var(--fs-sm);
+  }
+  .qr-inline { display: flex; align-items: center; gap: 12px; }
+  .qr-box {
+    width: 96px; height: 96px; padding: 4px; border-radius: 8px; background: #FFFFFF;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .qr-box canvas { width: 88px; height: 88px; display: block; }
+  .qr-desc { font-size: var(--fs-xs); color: var(--text-secondary); line-height: 1.55; }
+  .qr-desc b { color: var(--accent); font-weight: 600; }
 
-  /* 坐标三格 */
-  .xyz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-family: ui-monospace, Consolas, monospace; }
-  .xyz-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 4px; }
-  .xyz-k { font-size: 10px; color: var(--dim); }
-  .xyz-v { font-size: 14px; font-weight: 700; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-top: 10px; font-size: 12px; }
-  .meta-item { display: flex; justify-content: space-between; background: rgba(13,17,23,.65); padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.04); }
-  .meta-k { color: var(--dim); }
-  .meta-v { font-family: ui-monospace, Consolas, monospace; color: #f8fafc; font-weight: 600; }
-  .navi-off-note {
-    margin-top: 8px; font-size: 11px; color: var(--dim); line-height: 1.45;
+  .save-path-box {
+    padding: 6px 8px; border-radius: 7px; background: var(--subtle-bg); border: 1px solid var(--divider);
+    font-size: var(--fs-xs); color: var(--text-secondary); word-break: break-all; line-height: 1.45;
   }
+  .adv-stats-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px;
+  }
+  .adv-stats-grid .grp {
+    grid-column: 1 / -1; font-size: var(--fs-xs); font-weight: 650; color: var(--accent);
+    margin-top: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--divider);
+  }
+  .adv-stats-grid .grp:first-child { margin-top: 0; }
+  .adv-stats-grid .it {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: var(--fs-sm); color: var(--text-secondary); padding: 2px 0;
+  }
+  .adv-stats-grid .it b { color: var(--text-primary); font-weight: 650; }
 
-  /* 手机局域网同步卡 */
-  .lan-card { flex: 1; min-height: 0; }
-  .lan-row { display: flex; gap: 6px; margin-bottom: 10px; }
-  .lan-input {
-    flex: 1; min-width: 0; background: var(--bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px;
-    font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
+  .upd-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 8px; border-radius: 8px; background: var(--subtle-bg); border: 1px solid var(--divider);
   }
-  .btn-sm {
-    background: #1e2633; color: #e2e8f0; border: 1px solid #303a4b;
-    border-radius: 7px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;
-  }
-  .btn-sm:hover { background: #293548; }
-  .qr-area { display: flex; align-items: center; gap: 12px; margin-top: auto; }
-  .qr-box { background: #fff; padding: 4px; border-radius: 7px; width: 108px; height: 108px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .qr-box canvas { width: 100px; height: 100px; display: block; }
-  .qr-tip { font-size: 11.5px; color: var(--dim); line-height: 1.5; }
-  .qr-tip b { color: var(--gold); font-weight: 600; }
-
-  /* 存档卡 */
-  .save-head-right { display: flex; align-items: center; gap: 6px; }
-  .save-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
-    border-radius: 999px; font-size: 11.5px; font-weight: 600;
-    background: rgba(234,179,8,.14); color: #fbbf24;
-  }
-  .save-pill.ok { background: rgba(16,185,129,.15); color: #34d399; }
-  .save-pill.off { background: rgba(148,163,184,.12); color: var(--dim); }
-  .save-path { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: #cbd5e1; margin-top: 2px; word-break: break-all; }
-
-  /* 日志卡 */
-  .log-card { flex: 1; min-height: 0; }
+  .upd-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .upd-name { font-size: var(--fs-sm); font-weight: 650; color: var(--text-primary); }
+  .upd-meta { font-size: var(--fs-xs); color: var(--text-muted); }
+  .upd-prog-bar { height: 5px; border-radius: 999px; background: var(--subtle-bg); overflow: hidden; border: 1px solid var(--divider); }
+  .upd-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width .2s; }
+  .log-card { flex: 1; min-height: 88px; display: flex; flex-direction: column; }
   .log-box {
-    flex: 1; min-height: 0; overflow-y: auto; background: var(--bg);
-    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
-    font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
-    color: #94a3b8; user-select: text;
+    flex: 1; min-height: 0; overflow-y: auto; background: var(--log-bg);
+    border: 1px solid var(--divider); border-radius: 7px; padding: 6px 8px;
+    font-size: var(--fs-xs); line-height: 1.5; color: var(--text-secondary); user-select: text;
   }
   .log-line { white-space: pre-wrap; word-break: break-all; }
-  .log-acts { display: flex; gap: 6px; }
+
+  /* ===== 浮层弹窗（设置 / 手机扫码） ===== */
+  .pop {
+    position: absolute; z-index: 40;
+    background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 12px;
+    padding: 10px 12px; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55);
+    display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-sm);
+  }
+  .pop-settings { right: 10px; top: 50px; width: 266px; }
+  .pop-qr { right: 10px; bottom: 42px; width: 280px; }
+  .pop-head { display: flex; align-items: center; justify-content: space-between; font-weight: 650; font-size: var(--fs-md); padding-bottom: 6px; border-bottom: 1px solid var(--divider); }
+  .pop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-secondary); }
+  .pills { display: inline-flex; gap: 3px; background: var(--subtle-bg); padding: 2px; border-radius: 7px; border: 1px solid var(--divider); }
+  .pill {
+    border: none; background: transparent; color: var(--text-secondary);
+    padding: 3px 8px; border-radius: 5px; font-size: var(--fs-xs); font-weight: 500;
+  }
+  .pill.active { background: var(--accent); color: var(--accent-text); font-weight: 650; }
+  .sw-chk { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+  .pop-tip { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.45; }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 60;
+    background: var(--text-primary); color: var(--win-bg);
+    padding: 5px 13px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4); pointer-events: none; white-space: nowrap;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
 </style>
 </head>
 <body>
-<div class="app">
-  <!-- ① 标题栏 -->
-  <section class="titlebar">
-    <span class="dot" id="tbDot"></span>
-    <span class="title-main">OOTNavi · 存档同步 &amp; 实时定位</span>
-    <span class="ver-pill" id="verPill">v1.1.0</span>
-    <span class="route-tag">同步独立 · 定位兼容 Longshot</span>
-    <div class="tb-right" onclick="event.stopPropagation()">
-      <span class="sync-txt" id="syncTxt">初始化…</span>
-      <button class="upd-btn" id="btnUpdate" title="检查地图与导航更新"><span class="upd-dot"></span><span id="btnUpdTxt">更新</span></button>
-      <button class="icon-btn" id="btnSettings" title="设置">⚙</button>
-      <button class="icon-btn" id="btnAbout" title="关于">?</button>
+<div class="app-win" id="appRoot" data-theme="oot-emerald">
+
+  <!-- ① 顶部标题栏 -->
+  <header class="titlebar">
+    <div class="brand-zone">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3L7 12h10L12 3zm-5 9L2 21h10l-5-9zm10 0l-5 9h10l-5-9z"/>
+        </svg>
+      </div>
+      <span class="brand-name">OOTNavi</span>
+      <button class="ver-chip mono" id="verChip" title="查看更新">
+        <span id="verTxt">v1.2.0</span>
+        <span class="ver-badge" id="verBadge" hidden></span>
+      </button>
+    </div>
+
+    <div class="segmented" id="modeSeg" data-mode="normal">
+      <div class="seg-slider"></div>
+      <button class="seg-opt active" id="optNormal">标准</button>
+      <button class="seg-opt" id="optAdv">高级</button>
+    </div>
+
+    <div class="win-controls">
+      <button class="icon-btn" id="btnSettings" title="外观与启动设置">⚙</button>
       <button class="icon-btn" id="btnMin" title="最小化">—</button>
       <button class="icon-btn close" id="btnClose" title="关闭">✕</button>
+    </div>
+  </header>
 
-      <div class="pop pop-upd" id="popUpdate" hidden>
-        <h4><span>增量更新（地图 &amp; 导航）</span><span style="cursor:pointer" onclick="closePops()">×</span></h4>
-        <div class="upd-sec">
-          <div class="upd-sec-top">
-            <span class="upd-sec-title">🗺 离线地图（app/）</span>
-            <span class="upd-ver" id="updMapVer">—</span>
-          </div>
-          <ul class="upd-notes" id="updMapNotes" hidden></ul>
-          <div class="upd-act-row">
-            <span class="upd-meta" id="updMapMeta">等待检查…</span>
-            <button class="btn-sm" id="btnDoMapUpd" disabled>已是最新</button>
-          </div>
+  <div class="window-body">
+    <!-- ===== 标准模式 ===== -->
+    <section class="mode-view" id="viewNormal">
+      <div class="n-stage">
+        <p class="n-title" id="nTitle">准备就绪</p>
+        <div class="n-guide" id="nGuide">存档已自动同步；使用 Longshot 时点击下方开启定位</div>
+
+        <div class="n-subline">
+          <button class="loc-chip idle" id="locChip" title="点击复制坐标">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+            </svg>
+            <span id="locRegion">未定位 · 仅兼容 Longshot</span>
+            <span class="coord mono" id="locCoords"></span>
+          </button>
         </div>
-        <div class="upd-sec">
-          <div class="upd-sec-top">
-            <span class="upd-sec-title">🧭 导航程序（OOTNavi）</span>
-            <span class="upd-ver" id="updNavVer">—</span>
-          </div>
-          <ul class="upd-notes" id="updNavNotes" hidden></ul>
-          <div class="upd-act-row">
-            <span class="upd-meta" id="updNavMeta">等待检查…</span>
-            <button class="btn-sm" id="btnDoNavUpd" disabled>已是最新</button>
-          </div>
+
+        <div class="orbwrap">
+          <svg class="ring" id="ringSvg" viewBox="0 0 132 132">
+            <path class="arc" id="arc0" d="M 73.3 6.4 A 60 60 0 0 1 121.6 88.8"/>
+            <path class="arc" id="arc1" d="M 114.2 101.8 A 60 60 0 0 1 17.8 101.8"/>
+            <path class="arc" id="arc2" d="M 10.4 88.8 A 60 60 0 0 1 58.7 6.4"/>
+          </svg>
+          <button class="orb" id="orbBtn" data-icon="play" title="开启 / 停止实时定位">
+            <span class="orb-ico">
+              <svg data-ic="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg data-ic="stop" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </span>
+            <span class="orb-txt" id="orbTxt">开启定位</span>
+          </button>
         </div>
-        <div class="upd-prog-wrap" id="updProgWrap" hidden>
-          <div class="upd-prog-bar"><div class="upd-prog-fill" id="updProgFill"></div></div>
-        </div>
-        <div class="upd-msg" id="updMsg">更新源：oot.yalin.site/update/</div>
-        <button class="pop-save" id="btnCheckUpd">重新检查更新</button>
       </div>
 
-      <div class="pop" id="popSettings" hidden>
-        <h4><span>服务设置</span><span style="cursor:pointer" onclick="closePops()">×</span></h4>
-        <label class="pop-row"><span>HTTP 端口</span><input type="number" id="cfgPort" value="8766"></label>
-        <label class="pop-row"><span>启动自动开启存档同步</span><input type="checkbox" id="cfgSaveAutoStart" checked></label>
-        <label class="pop-row"><span>启动自动开启实时定位</span><input type="checkbox" id="cfgAutoStart"></label>
-        <label class="pop-row"><span>定位锁定后自动开地图</span><input type="checkbox" id="cfgAutoOpen"></label>
-        <label class="pop-row"><span>手动存档路径</span><input type="text" id="cfgSavePath" placeholder="留空自动探测"></label>
-        <button class="pop-save" id="btnSaveCfg">保存设置</button>
+      <!-- 单行存档条（点击数字展开全部 14 项进度） -->
+      <div class="saverow">
+        <span class="dot" id="saveDot"></span>
+        <span class="save-lbl">存档</span>
+        <span class="save-state" id="saveState">扫描中…</span>
+        <button class="save-nums mono" id="btnStatsPop" title="点击展开全部 14 项收集进度">
+          <span>勋章 <b id="stMedal">—/9</b> · 心碎 <b id="stHeart">—/36</b> · 蜘蛛 <b id="stSkull">—/100</b></span>
+          <span class="chev">▾</span>
+        </button>
+        <span class="spacer"></span>
+        <button class="mini-btn" id="btnRefreshSave" title="重新读取 progress.sav">刷新</button>
       </div>
 
-      <div class="pop" id="popAbout" hidden>
-        <h4><span>关于 OOTNavi</span><span style="cursor:pointer" onclick="closePops()">×</span></h4>
-        <p style="margin:0 0 8px;color:#cbd5e1;line-height:1.5">
-          《塞尔达传说：时之笛》Switch 2 重制版桌面助手。<b>存档同步</b>与<b>实时定位</b>已拆分独立：存档同步不受游戏更新影响，实时定位当前仅兼容 Longshot。
-        </p>
-        <p style="margin:0 0 6px;color:var(--dim)">在线地图：<span class="pop-link" onclick="openExternal('https://oot.yalin.site/')">https://oot.yalin.site</span></p>
-        <p style="margin:0;color:var(--dim)">开源仓库：<span class="pop-link" onclick="openExternal('https://github.com/yalincc/ZeldaOOTMAP')">github.com/yalincc/ZeldaOOTMAP</span></p>
+      <!-- 14 项完整进度弹层 -->
+      <div class="stats-pop" id="statsPop" hidden>
+        <div class="pop-headline">
+          <span>存档收集进度（共 <span class="mono" id="popTotalTxt">0/290</span>）</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="mini-btn" style="height:22px;padding:0 7px" id="btnPopPickSave">选存档</button>
+            <button class="icon-btn" style="width:20px;height:20px" id="closeStatsPop">✕</button>
+          </div>
+        </div>
+        <div class="stats-body mono" id="popStatsBody"></div>
+      </div>
+
+      <footer class="footer">
+        <div class="runstats">
+          <span class="run"><i class="dot" id="footGameDot"></i>定位 <b id="footGameTxt">已关闭</b></span>
+          <span class="run"><i class="dot" id="footMapDot"></i>服务 <b id="footMapTxt">初始化</b></span>
+        </div>
+        <div class="foot-right">
+          <button class="foot-btn" id="btnQrPop" title="手机同屏扫码">📱 扫码</button>
+          <button class="foot-btn primary" id="btnOpenMap">🧭 打开地图</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===== 高级模式（3 Tab） ===== -->
+    <section class="mode-view" id="viewAdv" hidden>
+      <div class="adv-subnav">
+        <div class="adv-tabs">
+          <button class="adv-tab active" data-tab="conn">连接与定位</button>
+          <button class="adv-tab" data-tab="save">存档与进度</button>
+          <button class="adv-tab" data-tab="upd">更新与日志<span class="tab-dot" id="updTabDot" hidden></span></button>
+        </div>
+        <span class="endpoint-chip mono" id="advPortChip">:8766</span>
+      </div>
+
+      <div class="adv-body">
+        <!-- Tab 1: 连接与定位 -->
+        <div class="adv-pane" id="pane-conn">
+          <div class="card">
+            <div class="card-title-row">
+              <span>手机局域网同屏</span>
+              <span class="card-sub" id="mapSrcTag">在线地图</span>
+            </div>
+            <div class="qr-inline">
+              <div class="qr-box"><canvas id="advQrCanvas" width="88" height="88"></canvas></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                <div class="field-row">
+                  <input class="txt-input mono" id="lanInput" readonly value="等待服务就绪…">
+                  <button class="mini-btn" id="btnCopyLan">复制</button>
+                </div>
+                <div class="qr-desc">
+                  手机连同一 Wi-Fi 扫码即看攻略地图并<b>自动同步存档</b>；开启定位后同步实时跟随（含迷宫楼层自动切换）。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span>定位与服务端口</span>
+              <span class="card-sub" id="advPosMeta">仅兼容 Longshot</span>
+            </div>
+            <div class="field-row">
+              <span style="font-size:12px;color:var(--text-secondary)">本地端口</span>
+              <input class="txt-input mono" id="cfgPort" type="number" style="max-width:92px" value="8766">
+              <button class="mini-btn primary" id="btnSavePort">保存端口</button>
+              <span class="spacer"></span>
+              <button class="mini-btn" id="btnOpenOnline">打开在线版</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 存档与全部 14 项进度 -->
+        <div class="adv-pane" id="pane-save" hidden>
+          <div class="card">
+            <div class="card-title-row">
+              <span>progress.sav 自动同步</span>
+              <div style="display:flex;gap:6px">
+                <button class="mini-btn primary" id="btnToggleSaveAdv">暂停同步</button>
+                <button class="mini-btn" id="btnPickSaveAdv">选择存档</button>
+                <button class="mini-btn" id="btnOpenSaveDir">打开目录</button>
+              </div>
+            </div>
+            <div class="save-path-box mono" id="advSavePath">尚未检测到 progress.sav</div>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <span>全部存档进度（14 项）</span>
+              <span class="card-sub mono" id="advSaveFlags">总计 —/290</span>
+            </div>
+            <div class="adv-stats-grid mono" id="advStatsGrid"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 更新与日志 -->
+        <div class="adv-pane" id="pane-upd" hidden>
+          <div class="card">
+            <div class="card-title-row">
+              <span>增量更新</span>
+              <button class="mini-btn" id="btnCheckUpd">检查更新</button>
+            </div>
+            <div class="upd-row">
+              <div class="upd-info">
+                <span class="upd-name">🗺 离线地图（app/） <span class="mono" id="updMapVer" style="font-weight:400;color:var(--text-muted)">—</span></span>
+                <span class="upd-meta mono" id="updMapMeta">等待检查…</span>
+              </div>
+              <button class="mini-btn primary" id="btnDoMapUpd" disabled>已是最新</button>
+            </div>
+            <div class="upd-row">
+              <div class="upd-info">
+                <span class="upd-name">🧭 助手程序（OOTNavi） <span class="mono" id="updNavVer" style="font-weight:400;color:var(--text-muted)">—</span></span>
+                <span class="upd-meta mono" id="updNavMeta">等待检查…</span>
+              </div>
+              <button class="mini-btn primary" id="btnDoNavUpd" disabled>已是最新</button>
+            </div>
+            <div class="upd-prog-bar" id="updProgWrap" hidden><div class="upd-prog-fill" id="updProgFill"></div></div>
+            <div class="pop-tip" id="updMsg">更新源：oot.yalin.site/update/</div>
+          </div>
+
+          <div class="card log-card">
+            <div class="card-title-row">
+              <span>运行日志</span>
+              <div style="display:flex;gap:5px">
+                <button class="mini-btn" id="btnCopyLog">复制</button>
+                <button class="mini-btn" id="btnClearLog">清空</button>
+              </div>
+            </div>
+            <div class="log-box mono" id="logBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 设置浮层 ===== -->
+    <div class="pop pop-settings" id="popSettings" hidden>
+      <div class="pop-head">
+        <span>外观与启动设置</span>
+        <button class="icon-btn" style="width:20px;height:20px" id="closeSettings">✕</button>
+      </div>
+      <div class="pop-row">
+        <span>配色主题</span>
+        <div class="pills">
+          <button class="pill active" data-set-theme="oot-emerald">时之翡翠</button>
+          <button class="pill" data-set-theme="parchment-gold">古卷暖金</button>
+        </div>
+      </div>
+      <div class="pop-row">
+        <span>界面缩放</span>
+        <div class="pills">
+          <button class="pill active" data-set-zoom="1">标准</button>
+          <button class="pill" data-set-zoom="1.2">大</button>
+          <button class="pill" data-set-zoom="1.5">超大</button>
+        </div>
+      </div>
+      <label class="pop-row">
+        <span>启动时自动同步存档</span>
+        <input class="sw-chk" type="checkbox" id="cfgSaveAutoStart" checked>
+      </label>
+      <label class="pop-row">
+        <span>启动时自动开启定位</span>
+        <input class="sw-chk" type="checkbox" id="cfgAutoStart">
+      </label>
+      <label class="pop-row">
+        <span>定位锁定后自动开地图</span>
+        <input class="sw-chk" type="checkbox" id="cfgAutoOpen">
+      </label>
+      <div class="pop-tip">只读本机内存与存档，不修改游戏文件、不上传数据。</div>
+    </div>
+
+    <!-- ===== 手机扫码快捷浮层 ===== -->
+    <div class="pop pop-qr" id="popQr" hidden>
+      <div class="pop-head">
+        <span>手机扫码看攻略地图</span>
+        <button class="icon-btn" style="width:20px;height:20px" id="closeQr">✕</button>
+      </div>
+      <div class="qr-inline">
+        <div class="qr-box"><canvas id="popQrCanvas" width="88" height="88"></canvas></div>
+        <div class="qr-desc">
+          确保手机与电脑在同一 Wi-Fi，扫码即可同步存档进度与实时定位。<br>
+          <span class="mono" id="popQrUrl" style="color:var(--text-muted);word-break:break-all">等待地址…</span>
+        </div>
+      </div>
+      <div class="field-row">
+        <button class="mini-btn" style="flex:1;justify-content:center" id="btnCopyQrUrl">复制局域网地址</button>
       </div>
     </div>
-  </section>
 
-  <!-- ② 主操作横幅 -->
-  <section class="banner">
-    <div class="steps">
-      <div class="step" id="stSrv"><span class="sdot"></span><span>局域网服务</span></div>
-      <span class="sep">/</span>
-      <div class="step" id="stSave"><span class="sdot"></span><span>存档同步</span></div>
-      <span class="sep">/</span>
-      <div class="step" id="stLock"><span class="sdot"></span><span>实时定位</span></div>
-    </div>
-    <div class="actions">
-      <button class="btn btn-map" id="btnOpenMap">🧭 打开地图</button>
-      <button class="btn btn-save active" id="btnToggleSave">💾 存档同步中</button>
-      <button class="btn btn-start" id="btnToggleNavi">▶ 开启定位</button>
-    </div>
-  </section>
-
-  <!-- ③ 双列仪表盘 -->
-  <div class="grid">
-    <!-- 左列 -->
-    <div class="col">
-      <section class="card">
-        <div class="card-head">
-          <span>实时定位<span class="compat-tag">仅兼容 Longshot</span></span>
-          <span class="card-sub" id="lockSrc">已关闭</span>
-        </div>
-        <div class="xyz">
-          <div class="xyz-box"><div class="xyz-k">X</div><div class="xyz-v" id="valX">—</div></div>
-          <div class="xyz-box"><div class="xyz-k">Y</div><div class="xyz-v" id="valY">—</div></div>
-          <div class="xyz-box"><div class="xyz-k">Z</div><div class="xyz-v" id="valZ">—</div></div>
-        </div>
-        <div class="meta-grid">
-          <div class="meta-item"><span class="meta-k">当前区域</span><span class="meta-v" id="valScene">—</span></div>
-          <div class="meta-item"><span class="meta-k">时代</span><span class="meta-v" id="valEra">—</span></div>
-          <div class="meta-item"><span class="meta-k">林克朝向</span><span class="meta-v" id="valFace">—</span></div>
-          <div class="meta-item"><span class="meta-k">相机朝向</span><span class="meta-v" id="valCam">—</span></div>
-        </div>
-        <div class="navi-off-note" id="naviOffNote">实时定位默认关闭，不影响存档同步；使用 Longshot 时可点击上方「开启定位」。</div>
-      </section>
-
-      <section class="card lan-card">
-        <div class="card-head">
-          <span>手机局域网同步 / 同屏</span>
-          <span class="card-sub" id="mapModeTag">在线地图</span>
-        </div>
-        <div class="lan-row">
-          <input class="lan-input" id="lanInput" readonly value="等待服务就绪…">
-          <button class="btn-sm" id="btnCopyLan">复制</button>
-        </div>
-        <div class="qr-area">
-          <div class="qr-box"><canvas id="qrCanvas" width="100" height="100"></canvas></div>
-          <div class="qr-tip" id="qrTip">
-            同一 WiFi 下手机扫码打开地图，即可<b>自动同步存档进度</b>（开启定位后同时跟随）。<br>
-            需离线托管时，将 <b>app/</b> 放在本程序同级目录即可。
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 右列 -->
-    <div class="col">
-      <section class="card">
-        <div class="card-head">
-          <span>存档自动同步（独立功能）</span>
-          <div class="save-head-right">
-            <span class="save-pill" id="savePill">扫描中…</span>
-            <button class="btn-sm" id="btnPickSave" title="手动选择 progress.sav">选择存档</button>
-          </div>
-        </div>
-        <div class="save-path" id="savePath">尚未检测到 progress.sav</div>
-      </section>
-
-      <section class="card log-card">
-        <div class="card-head">
-          <span>运行日志</span>
-          <div class="log-acts">
-            <button class="btn-sm" id="btnCopyLog">复制</button>
-            <button class="btn-sm" id="btnClearLog">清空</button>
-          </div>
-        </div>
-        <div class="log-box" id="logBox"></div>
-      </section>
-    </div>
+    <div class="toast" id="toast" hidden></div>
   </div>
 </div>
 
 <script src="qrcode.js"></script>
+<script src="save_flags.js"></script>
 <script>
+(function () {
+  "use strict";
   const $ = id => document.getElementById(id);
-  let lastLan = '';
-  let lastLogs = '';
-  let cfgLoaded = false;
+  const api = () => window.go && window.go.main && window.go.main.App;
 
-  function api() {
-    return window.go && window.go.main && window.go.main.App;
+  // 31 区域中文名 + 10 座迷宫楼层高度表
+  const REGION_ZH = {
+    KokiriForest: "科奇里森林", LostWood: "迷途森林", SacredForestMeadow: "森之圣域",
+    HyruleField: "海拉鲁平原", LonLonRanch: "荣蓉牧场", Market: "海拉鲁城邑",
+    HyruleCastle: "海拉鲁城堡", GanonCastle: "加侬多夫城堡", KakarikoVillage: "卡卡利科村",
+    Graveyard: "卡卡利科墓地", DeathMountainTrail: "死亡之山登山道", GoronCity: "鼓隆城",
+    DeathMountainCrater: "死亡之山火山口", ZoraRiver: "卓拉河", ZoraDomain: "卓拉领地",
+    ZoraFountain: "卓拉泉源", LakeHylia: "海利亚湖", GerudoValley: "格鲁德山谷",
+    GerudoFortress: "格鲁德要塞", HountedWasteland: "幻影沙漠", DesertColossus: "巨大邪神像",
+    InsideTheDekuTree: "德库树长老内部", DodongoCavern: "多东哥洞窟", InsideJabuJabuBelly: "加布加布肚子里",
+    ForestTemple: "森林神殿", FireTemple: "火之神殿", IceCavern: "冰之洞窟",
+    WaterTemple: "水之神殿", BottomOfTheWell: "井底", ShadowTemple: "暗之神殿",
+    SpiritTemple: "魂之神殿"
+  };
+  const DUNGEON_FLOORS = {
+    BottomOfTheWell: [{ label: "B2", y: 82.65 }, { label: "B1", y: 96.04 }],
+    DodongoCavern: [{ label: "1F", y: 90.36 }, { label: "2F", y: 108.02 }],
+    FireTemple: [{ label: "1F", y: 99.9 }, { label: "2F", y: 126.95 }, { label: "3F", y: 145.01 }, { label: "4F", y: 166.91 }, { label: "5F", y: 185.4 }],
+    ForestTemple: [{ label: "B2", y: 55.42 }, { label: "B1", y: 69.17 }, { label: "1F", y: 94.52 }, { label: "2F", y: 112.2 }, { label: "3F", y: 122.54 }],
+    IceCavern: [{ label: "1F", y: 65.0 }],
+    InsideJabuJabuBelly: [{ label: "B1", y: 66.24 }, { label: "1F", y: 88.52 }, { label: "2F", y: 95.92 }],
+    InsideTheDekuTree: [{ label: "B2", y: 45.0 }, { label: "B1", y: 73.0 }, { label: "1F", y: 93.5 }, { label: "2F", y: 106.5 }, { label: "3F", y: 118.0 }],
+    ShadowTemple: [{ label: "B4", y: -47.15 }, { label: "B3", y: 49.34 }, { label: "B2", y: 72.85 }, { label: "B1", y: 89.85 }],
+    SpiritTemple: [{ label: "1F", y: 94.47 }, { label: "2F", y: 113.76 }, { label: "3F", y: 128.0 }, { label: "4F", y: 150.27 }],
+    WaterTemple: [{ label: "B1", y: 85.0 }, { label: "1F", y: 96.97 }, { label: "2F", y: 108.7 }, { label: "3F", y: 115.61 }]
+  };
+
+  // 14 项全量存档统计分组（自动从 OOT_SAVE_FLAGS 计算总量与已收集量）
+  const STAT_GROUPS = [
+    {
+      name: "主线与成长",
+      items: [
+        { k: "medal", label: "精灵石/勋章", match: id => id.startsWith("medal-") },
+        { k: "boss",  label: "迷宫 Boss",   match: id => id.startsWith("BS-") },
+        { k: "hc",    label: "心之容器",    match: id => id.startsWith("HC-") },
+        { k: "song",  label: "时之笛歌曲",  match: id => id.startsWith("song-") },
+        { k: "fairy", label: "大妖精之泉",  match: id => id.startsWith("GF-") },
+        { k: "ki",    label: "关键道具",    match: id => id.startsWith("KI-") || id.startsWith("ki-") },
+        { k: "upg",   label: "容量升级",    match: id => id.startsWith("upg-") }
+      ]
+    },
+    {
+      name: "收集与探索",
+      items: [
+        { k: "heart", label: "心之碎片",    match: id => id.startsWith("HP-") },
+        { k: "skull", label: "黄金蜘蛛",    match: id => id.startsWith("GS-") },
+        { k: "poe",   label: "大怨灵",      match: id => id.startsWith("BP-") },
+        { k: "grotto",label: "秘密洞穴",    match: id => id.startsWith("GR-") },
+        { k: "mask",  label: "交易面具",    match: id => id.startsWith("mask-") },
+        { k: "mg",    label: "小游戏奖励",  match: id => id.startsWith("MG-") },
+        { k: "shop",  label: "商店",        match: id => id.startsWith("SH-") }
+      ]
+    }
+  ];
+
+  // 预计算每一类可检测总量
+  const ALL_FLAG_PINS = new Set();
+  (function initTotals() {
+    const f = window.OOT_SAVE_FLAGS || { gd32: {}, actor64: {} };
+    Object.values(f.gd32 || {}).forEach(arr => arr.forEach(id => ALL_FLAG_PINS.add(id)));
+    Object.values(f.actor64 || {}).forEach(arr => arr.forEach(id => ALL_FLAG_PINS.add(id)));
+    STAT_GROUPS.forEach(g => g.items.forEach(it => {
+      let total = 0;
+      ALL_FLAG_PINS.forEach(id => { if (it.match(id)) total++; });
+      it.total = total;
+    }));
+  })();
+
+  function computeStats(sav) {
+    const f = window.OOT_SAVE_FLAGS || { gd32: {}, actor64: {} };
+    const hit = new Set();
+    if (sav && sav.ok) {
+      (sav.gd32 || []).forEach(h => { const a = f.gd32 && f.gd32[h]; if (a) a.forEach(id => hit.add(id)); });
+      (sav.actor64 || []).forEach(h => { const a = f.actor64 && f.actor64[h]; if (a) a.forEach(id => hit.add(id)); });
+    }
+    const map = {};
+    STAT_GROUPS.forEach(g => g.items.forEach(it => {
+      let done = 0;
+      hit.forEach(id => { if (it.match(id)) done++; });
+      map[it.k] = { done, total: it.total };
+    }));
+    return { totalDone: hit.size, totalAll: ALL_FLAG_PINS.size, map, hasSave: !!(sav && sav.ok) };
   }
+
+  function renderStatsContainers(st) {
+    const buildHtml = () => STAT_GROUPS.map(g =>
+      '<div class="grp">' + g.name + '</div>' +
+      g.items.map(it => {
+        const v = st.map[it.k] || { done: 0, total: it.total };
+        const txt = st.hasSave ? (v.done + "/" + v.total) : ("—/" + v.total);
+        return '<div class="it"><span>' + it.label + '</span><b>' + txt + '</b></div>';
+      }).join("")
+    ).join("");
+    const html = buildHtml();
+    $("popStatsBody").innerHTML = html;
+    $("advStatsGrid").innerHTML = html;
+    $("popTotalTxt").textContent = (st.hasSave ? st.totalDone : "—") + "/" + st.totalAll;
+    $("advSaveFlags").textContent = "总计 " + (st.hasSave ? st.totalDone : "—") + "/" + st.totalAll;
+
+    const m = st.map.medal, h = st.map.heart, s = st.map.skull;
+    $("stMedal").textContent = (st.hasSave ? m.done : "—") + "/" + m.total;
+    $("stHeart").textContent = (st.hasSave ? h.done : "—") + "/" + h.total;
+    $("stSkull").textContent = (st.hasSave ? s.done : "—") + "/" + s.total;
+  }
+
+  let curFloorRegion = "";
+  let curFloorLabel = "";
+  function detectFloor(scene, gy) {
+    if (!scene || typeof gy !== "number") return "";
+    const list = DUNGEON_FLOORS[scene];
+    if (!list || !list.length) return "";
+    if (scene !== curFloorRegion) { curFloorRegion = scene; curFloorLabel = ""; }
+    if (list.length === 1) { curFloorLabel = list[0].label; return curFloorLabel; }
+    let curIdx = list.findIndex(f => f.label === curFloorLabel);
+    let rawIdx = list.length - 1;
+    for (let i = 0; i < list.length - 1; i++) {
+      if (gy < (list[i].y + list[i + 1].y) * 0.5) { rawIdx = i; break; }
+    }
+    if (curIdx >= 0 && rawIdx !== curIdx) {
+      const HYST = 1.5;
+      if (rawIdx > curIdx && gy < (list[curIdx].y + list[curIdx + 1].y) * 0.5 + HYST) return curFloorLabel;
+      if (rawIdx < curIdx && gy > (list[curIdx - 1].y + list[curIdx].y) * 0.5 - HYST) return curFloorLabel;
+    }
+    curFloorLabel = list[rawIdx].label;
+    return curFloorLabel;
+  }
+
+  let toastTimer = 0;
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
+  }
+
+  // 主题与缩放（4K / 高分屏首次自动默认 1.2x）
+  function applyTheme(t) {
+    const valid = t === "parchment-gold" ? "parchment-gold" : "oot-emerald";
+    $("appRoot").setAttribute("data-theme", valid);
+    localStorage.setItem("ootnavi.theme", valid);
+    document.querySelectorAll("[data-set-theme]").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-set-theme") === valid);
+    });
+  }
+  function defaultZoom() {
+    const saved = localStorage.getItem("ootnavi.zoom");
+    if (saved) return Number(saved);
+    return (window.screen && window.screen.width >= 2560) ? 1.2 : 1;
+  }
+  function applyZoom(z, notifyGo) {
+    const v = [1, 1.2, 1.5].includes(Number(z)) ? Number(z) : 1;
+    $("appRoot").style.zoom = v;
+    localStorage.setItem("ootnavi.zoom", String(v));
+    document.querySelectorAll("[data-set-zoom]").forEach(b => {
+      b.classList.toggle("active", Number(b.getAttribute("data-set-zoom")) === v);
+    });
+    if (notifyGo && api() && api().SetZoom) api().SetZoom(v);
+  }
+  applyTheme(localStorage.getItem("ootnavi.theme") || "oot-emerald");
+  applyZoom(defaultZoom(), true);
+
+  document.querySelectorAll("[data-set-theme]").forEach(b => {
+    b.onclick = () => applyTheme(b.getAttribute("data-set-theme"));
+  });
+  document.querySelectorAll("[data-set-zoom]").forEach(b => {
+    b.onclick = () => applyZoom(Number(b.getAttribute("data-set-zoom")), true);
+  });
+
+  // 模式与 Tab 切换
+  function setMode(m) {
+    const isAdv = m === "advanced";
+    $("modeSeg").setAttribute("data-mode", isAdv ? "advanced" : "normal");
+    $("optNormal").classList.toggle("active", !isAdv);
+    $("optAdv").classList.toggle("active", isAdv);
+    $("viewNormal").hidden = isAdv;
+    $("viewAdv").hidden = !isAdv;
+    closePops();
+  }
+  function setAdvTab(tab) {
+    document.querySelectorAll(".adv-tab").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+    });
+    ["conn", "save", "upd"].forEach(id => {
+      $("pane-" + id).hidden = id !== tab;
+    });
+  }
+  $("optNormal").onclick = () => setMode("normal");
+  $("optAdv").onclick = () => setMode("advanced");
+  $("verChip").onclick = () => { setMode("advanced"); setAdvTab("upd"); pollUpdate(); };
+  document.querySelectorAll(".adv-tab").forEach(b => {
+    b.onclick = () => setAdvTab(b.getAttribute("data-tab"));
+  });
 
   function closePops() {
-    $('popUpdate').hidden = true;
-    $('popSettings').hidden = true;
-    $('popAbout').hidden = true;
+    $("popSettings").hidden = true;
+    $("popQr").hidden = true;
+    $("statsPop").hidden = true;
   }
-  document.addEventListener('click', closePops);
+  document.addEventListener("click", closePops);
+  $("popSettings").onclick = e => e.stopPropagation();
+  $("popQr").onclick = e => e.stopPropagation();
+  $("statsPop").onclick = e => e.stopPropagation();
 
-  $('btnUpdate').onclick = () => {
-    const show = $('popUpdate').hidden;
+  $("btnSettings").onclick = e => {
+    e.stopPropagation();
+    const show = $("popSettings").hidden;
     closePops();
-    $('popUpdate').hidden = !show;
-    if (show) pollUpdate();
+    $("popSettings").hidden = !show;
   };
-  $('btnCheckUpd').onclick = async () => {
+  $("closeSettings").onclick = closePops;
+  $("btnQrPop").onclick = e => {
+    e.stopPropagation();
+    const show = $("popQr").hidden;
+    closePops();
+    $("popQr").hidden = !show;
+    if (show && lastLan && window.OOT_QR) window.OOT_QR.draw($("popQrCanvas"), lastLan);
+  };
+  $("closeQr").onclick = closePops;
+  $("btnStatsPop").onclick = e => {
+    e.stopPropagation();
+    const show = $("statsPop").hidden;
+    closePops();
+    $("statsPop").hidden = !show;
+  };
+  $("closeStatsPop").onclick = closePops;
+
+  // 窗口控制
+  $("btnMin").onclick = () => api() && api().MinimizeWindow();
+  $("btnClose").onclick = () => api() && api().CloseWindow();
+
+  let lastStatus = null;
+  let lastLan = "";
+  let lastLogs = "";
+  let cfgLoaded = false;
+
+  async function saveCurrentCfg() {
     if (!api()) return;
-    $('updMsg').className = 'upd-msg';
-    $('updMsg').textContent = '正在检查更新清单…';
+    const base = (lastStatus && lastStatus.config) || {};
+    await api().SaveConfig({
+      port: parseInt($("cfgPort").value, 10) || base.port || 8766,
+      saveSyncAutoStart: $("cfgSaveAutoStart").checked,
+      autoStart: $("cfgAutoStart").checked,
+      autoOpenMap: $("cfgAutoOpen").checked,
+      savePath: base.savePath || ""
+    });
+    showToast("设置已保存");
+    poll();
+  }
+  $("cfgSaveAutoStart").onchange = saveCurrentCfg;
+  $("cfgAutoStart").onchange = saveCurrentCfg;
+  $("cfgAutoOpen").onchange = saveCurrentCfg;
+  $("btnSavePort").onclick = saveCurrentCfg;
+
+  $("orbBtn").onclick = async () => {
+    if (!api()) return;
+    const st = await api().GetStatus();
+    if (st.running) await api().StopTracking();
+    else await api().StartTracking();
+    poll();
+  };
+  $("btnOpenMap").onclick = () => api() && api().OpenMap();
+  $("btnOpenOnline").onclick = () => api() && api().OpenOnlineMap();
+
+  $("btnRefreshSave").onclick = async () => {
+    if (!api()) return;
+    await api().RefreshSave();
+    showToast("已刷新存档进度");
+    poll();
+  };
+  async function pickSave() {
+    if (!api()) return;
+    const p = await api().PickSaveFile();
+    if (p) { showToast("已指定存档文件"); poll(); }
+  }
+  $("btnPopPickSave").onclick = pickSave;
+  $("btnPickSaveAdv").onclick = pickSave;
+  $("btnOpenSaveDir").onclick = async () => {
+    if (!api() || !api().OpenSaveDir) return;
+    const r = await api().OpenSaveDir();
+    if (r !== "ok") showToast("尚未检测到存档目录");
+  };
+  $("btnToggleSaveAdv").onclick = async () => {
+    if (!api()) return;
+    const st = await api().GetStatus();
+    if (st.saveRunning) await api().StopSaveSync();
+    else await api().StartSaveSync();
+    poll();
+  };
+
+  $("locChip").onclick = () => {
+    const pos = lastStatus && lastStatus.pos;
+    if (!pos || !pos.ok) return;
+    const txt = pos.gx.toFixed(1) + ", " + pos.gy.toFixed(1) + ", " + pos.gz.toFixed(1);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("坐标已复制"));
+  };
+  function copyLan() {
+    if (!lastLan) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(lastLan).then(() => showToast("局域网地址已复制"));
+  }
+  $("btnCopyLan").onclick = copyLan;
+  $("btnCopyQrUrl").onclick = copyLan;
+
+  $("btnCopyLog").onclick = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText($("logBox").innerText).then(() => showToast("日志已复制"));
+  };
+  $("btnClearLog").onclick = () => api() && api().ClearLogs().then(poll);
+
+  $("btnCheckUpd").onclick = async () => {
+    if (!api()) return;
+    $("updMsg").textContent = "正在检查更新清单…";
     await api().CheckUpdate();
     pollUpdate();
   };
-  $('btnDoMapUpd').onclick = async () => {
-    if (!api()) return;
-    await api().StartUpdate('map');
-    pollUpdate();
-  };
-  $('btnDoNavUpd').onclick = async () => {
-    if (!api()) return;
-    await api().StartUpdate('nav');
-    pollUpdate();
-  };
+  $("btnDoMapUpd").onclick = async () => { if (api()) { await api().StartUpdate("map"); pollUpdate(); } };
+  $("btnDoNavUpd").onclick = async () => { if (api()) { await api().StartUpdate("nav"); pollUpdate(); } };
 
   function fmtSize(b) {
-    if (!b || b <= 0) return '0 B';
-    if (b < 1024) return b + ' B';
-    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
-    return (b / 1024 / 1024).toFixed(2) + ' MB';
+    if (!b || b <= 0) return "0 B";
+    if (b < 1024) return b + " B";
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+    return (b / 1024 / 1024).toFixed(2) + " MB";
+  }
+  function fmtAge(iso) {
+    if (!iso) return "";
+    const ms = Date.parse(iso);
+    if (isNaN(ms)) return "";
+    const sec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if (sec < 60) return "刚刚";
+    if (sec < 3600) return Math.floor(sec / 60) + " 分钟前";
+    if (sec < 86400) return Math.floor(sec / 3600) + " 小时前";
+    return Math.floor(sec / 86400) + " 天前";
   }
 
-  function renderNotes(ul, notes) {
-    if (!notes || !notes.length) { ul.hidden = true; ul.innerHTML = ''; return; }
-    ul.hidden = false;
-    ul.innerHTML = notes.slice(0, 3).map(() => '<li></li>').join('');
-    Array.from(ul.children).forEach((li, i) => { li.textContent = notes[i]; });
+  function renderRing(srvOk, naviOn, posOk) {
+    $("arc0").setAttribute("class", "arc" + (srvOk ? " done" : " cur"));
+    $("arc1").setAttribute("class", "arc" + (posOk ? " done" : (naviOn ? " cur" : "")));
+    $("arc2").setAttribute("class", "arc" + (posOk ? " done" : ""));
+  }
+
+  function applyStatus(s) {
+    lastStatus = s;
+    $("verTxt").textContent = s.version || "v1.1.0";
+    $("advPortChip").textContent = ":" + (s.port || 8766);
+
+    if (!cfgLoaded && s.config) {
+      cfgLoaded = true;
+      $("cfgPort").value = s.config.port || 8766;
+      $("cfgSaveAutoStart").checked = s.config.saveSyncAutoStart !== false;
+      $("cfgAutoStart").checked = !!s.config.autoStart;
+      $("cfgAutoOpen").checked = !!s.config.autoOpenMap;
+    }
+
+    const pos = s.pos || {};
+    const sav = s.save || {};
+    const naviOn = !!s.running;
+    const saveOn = !!s.saveRunning;
+    const posOk = naviOn && !!pos.ok;
+    const saveOk = saveOn && !!sav.ok;
+    const srvOk = s.port > 0;
+
+    renderRing(srvOk, naviOn, posOk);
+    const orb = $("orbBtn");
+    orb.classList.toggle("running", naviOn);
+    orb.setAttribute("data-icon", naviOn ? "stop" : "play");
+    $("orbTxt").textContent = naviOn ? "停止定位" : "开启定位";
+
+    const title = $("nTitle");
+    if (posOk) {
+      title.textContent = "定位跟随中";
+      title.className = "n-title ok";
+      $("nGuide").textContent = saveOk ? "实时坐标与存档进度同步中，地图自动切区切层" : "已锁定 Longshot，打开地图即可实时跟随";
+    } else if (naviOn) {
+      title.textContent = "等待游戏进程…";
+      title.className = "n-title gold";
+      $("nGuide").textContent = "正在探测 longshot-game.exe，进入海拉鲁后自动锁定";
+    } else {
+      title.textContent = saveOk ? "存档同步就绪" : "准备就绪";
+      title.className = "n-title";
+      $("nGuide").textContent = saveOk ? "存档已自动同步；使用 Longshot 时可点击下方开启定位" : "点击「打开地图」浏览攻略，或保存一次游戏同步进度";
+    }
+
+    const chip = $("locChip");
+    if (posOk) {
+      chip.className = "loc-chip";
+      const regName = REGION_ZH[pos.scene] || pos.scene || "未知区域";
+      const fl = detectFloor(pos.scene, pos.gy);
+      const eraZh = pos.era === "Child" ? "童年" : (pos.era === "Adult" ? "成年" : "");
+      let label = regName;
+      if (fl) label += " · " + fl;
+      if (eraZh) label += "（" + eraZh + "）";
+      $("locRegion").textContent = label;
+      $("locCoords").textContent = Math.round(pos.gx) + ", " + Math.round(pos.gy) + ", " + Math.round(pos.gz);
+      $("advPosMeta").textContent = label + " · " + (pos.source || "已锁定");
+    } else {
+      chip.className = "loc-chip idle";
+      $("locRegion").textContent = naviOn ? "等待 Longshot 坐标…" : "未定位 · 仅兼容 Longshot";
+      $("locCoords").textContent = "";
+      $("advPosMeta").textContent = naviOn ? "探测中…" : "仅兼容 Longshot（默认关闭）";
+    }
+
+    if (!saveOn) {
+      $("saveDot").className = "dot";
+      $("saveState").textContent = "已暂停";
+      $("btnToggleSaveAdv").textContent = "开启同步";
+      $("advSavePath").textContent = "存档同步已暂停，点击右上角「开启同步」或「选择存档」恢复";
+    } else if (saveOk) {
+      $("saveDot").className = "dot ok";
+      $("saveState").textContent = fmtAge(sav.mtime) || "刚刚";
+      $("btnToggleSaveAdv").textContent = "暂停同步";
+      $("advSavePath").textContent = sav.path || "progress.sav";
+    } else {
+      $("saveDot").className = "dot warn";
+      $("saveState").textContent = "未检测到";
+      $("btnToggleSaveAdv").textContent = "暂停同步";
+      $("advSavePath").textContent = sav.error || "尚未检测到 progress.sav，可在游戏内保存或手动选择";
+    }
+    renderStatsContainers(computeStats(saveOn ? sav : null));
+
+    $("footGameDot").className = "dot" + (posOk ? " ok" : (naviOn ? " busy" : ""));
+    $("footGameTxt").textContent = posOk ? "已锁定" : (naviOn ? "等待中" : "已关闭");
+    $("footMapDot").className = "dot" + (srvOk ? " ok" : " warn");
+    $("footMapTxt").textContent = srvOk ? (s.hasLocalApp ? "本地离线" : "在线") : "启动中";
+    $("mapSrcTag").textContent = s.hasLocalApp ? ("本地离线托管 (:" + s.port + ")") : "在线地图 (oot.yalin.site)";
+
+    if (s.lanUrl && s.lanUrl !== lastLan) {
+      lastLan = s.lanUrl;
+      $("lanInput").value = s.lanUrl;
+      $("popQrUrl").textContent = s.lanUrl;
+      if (window.OOT_QR) {
+        window.OOT_QR.draw($("advQrCanvas"), s.lanUrl);
+        window.OOT_QR.draw($("popQrCanvas"), s.lanUrl);
+      }
+    }
+
+    const logTxt = (s.logs || []).join("\n");
+    if (logTxt !== lastLogs) {
+      lastLogs = logTxt;
+      const box = $("logBox");
+      box.innerHTML = (s.logs || []).map(() => '<div class="log-line"></div>').join("");
+      Array.from(box.children).forEach((el, i) => { el.textContent = s.logs[i]; });
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+
+  async function poll() {
+    if (!api()) return;
+    try { applyStatus(await api().GetStatus()); } catch (e) {}
   }
 
   async function pollUpdate() {
@@ -424,226 +1128,68 @@
     try {
       const u = await api().GetUpdateStatus();
       const hasAny = !!(u.mapReady || u.navReady);
-      $('btnUpdate').className = 'upd-btn' + (hasAny ? ' has-upd' : '');
-      $('btnUpdTxt').textContent = u.pendingRestart ? '待重启' : (hasAny ? '有更新' : '更新');
+      $("verBadge").hidden = !hasAny;
+      $("updTabDot").hidden = !hasAny;
 
-      $('updMapVer').textContent = (u.mapLocal || '—') + (u.mapRemote ? ' → ' + u.mapRemote : '');
-      $('updNavVer').textContent = (u.navLocal || '—') + (u.navRemote ? ' → ' + u.navRemote : '');
-      renderNotes($('updMapNotes'), u.mapNotes);
-      renderNotes($('updNavNotes'), u.navNotes);
+      $("updMapVer").textContent = (u.mapLocal || "—") + (u.mapRemote ? " → " + u.mapRemote : "");
+      $("updNavVer").textContent = (u.navLocal || "—") + (u.navRemote ? " → " + u.navRemote : "");
 
       if (u.mapReady) {
-        $('updMapMeta').textContent = (u.mapInstalled ? '增量 ' : '首次安装 ') + u.mapChangedCount + ' 文件 · ' + fmtSize(u.mapChangedBytes);
-        $('btnDoMapUpd').disabled = !!u.busy;
-        $('btnDoMapUpd').textContent = u.busy && u.kind === 'map' ? '更新中…' : (u.mapInstalled ? '增量更新' : '一键下载');
+        $("updMapMeta").textContent = (u.mapInstalled ? "增量 " : "首次安装 ") + u.mapChangedCount + " 文件 · " + fmtSize(u.mapChangedBytes);
+        $("btnDoMapUpd").disabled = !!u.busy;
+        $("btnDoMapUpd").textContent = u.busy && u.kind === "map" ? "更新中…" : (u.mapInstalled ? "增量更新" : "一键下载");
       } else {
-        $('updMapMeta').textContent = u.checked ? '已是最新' : '等待检查…';
-        $('btnDoMapUpd').disabled = true;
-        $('btnDoMapUpd').textContent = '已是最新';
+        $("updMapMeta").textContent = u.checked ? "已是最新" : "等待检查…";
+        $("btnDoMapUpd").disabled = true;
+        $("btnDoMapUpd").textContent = "已是最新";
       }
 
       if (u.navReady) {
-        $('updNavMeta').textContent = '变更 ' + u.navChangedCount + ' 文件 · ' + fmtSize(u.navChangedBytes);
-        $('btnDoNavUpd').disabled = !!u.busy;
-        $('btnDoNavUpd').textContent = u.busy && u.kind === 'nav' ? '更新中…' : '更新程序';
+        $("updNavMeta").textContent = "变更 " + u.navChangedCount + " 文件 · " + fmtSize(u.navChangedBytes);
+        $("btnDoNavUpd").disabled = !!u.busy;
+        $("btnDoNavUpd").textContent = u.busy && u.kind === "nav" ? "更新中…" : "更新程序";
       } else {
-        $('updNavMeta').textContent = u.pendingRestart ? '已就绪 · 重启生效' : (u.checked ? '已是最新' : '等待检查…');
-        $('btnDoNavUpd').disabled = true;
-        $('btnDoNavUpd').textContent = u.pendingRestart ? '重启生效' : '已是最新';
+        $("updNavMeta").textContent = u.pendingRestart ? "已就绪 · 重启生效" : (u.checked ? "已是最新" : "等待检查…");
+        $("btnDoNavUpd").disabled = true;
+        $("btnDoNavUpd").textContent = u.pendingRestart ? "重启生效" : "已是最新";
       }
 
-      const showProg = u.busy && (u.phase === 'downloading' || u.phase === 'applying');
-      $('updProgWrap').hidden = !showProg;
+      const showProg = u.busy && (u.phase === "downloading" || u.phase === "applying");
+      $("updProgWrap").hidden = !showProg;
       if (showProg) {
         const pct = u.bytesTotal > 0 ? Math.min(100, Math.round(u.bytesDone * 100 / u.bytesTotal)) : 100;
-        $('updProgFill').style.width = pct + '%';
+        $("updProgFill").style.width = pct + "%";
       }
-
-      if (u.errMsg) {
-        $('updMsg').className = 'upd-msg err';
-        $('updMsg').textContent = u.errMsg;
-      } else if (u.phase === 'done') {
-        $('updMsg').className = 'upd-msg ok';
-        $('updMsg').textContent = u.msg || '更新完成';
-      } else {
-        $('updMsg').className = 'upd-msg';
-        $('updMsg').textContent = u.msg || ('更新源：' + (u.baseUrl || 'oot.yalin.site/update/'));
-      }
-      $('btnCheckUpd').disabled = !!u.busy;
+      $("updMsg").textContent = u.errMsg || u.msg || ("更新源：" + (u.baseUrl || "oot.yalin.site/update/"));
+      $("btnCheckUpd").disabled = !!u.busy;
     } catch (e) {}
   }
 
-  $('btnSettings').onclick = () => {
-    const show = $('popSettings').hidden;
-    closePops();
-    $('popSettings').hidden = !show;
-  };
-  $('btnAbout').onclick = () => {
-    const show = $('popAbout').hidden;
-    closePops();
-    $('popAbout').hidden = !show;
-  };
-  $('btnMin').onclick = () => api() && api().MinimizeWindow();
-  $('btnClose').onclick = () => api() && api().CloseWindow();
-
-  $('btnOpenMap').onclick = () => api() && api().OpenMap();
-  $('btnToggleSave').onclick = async () => {
-    if (!api()) return;
-    const st = await api().GetStatus();
-    if (st.saveRunning) await api().StopSaveSync();
-    else await api().StartSaveSync();
-    poll();
-  };
-  $('btnToggleNavi').onclick = async () => {
-    if (!api()) return;
-    const st = await api().GetStatus();
-    if (st.running) await api().StopTracking();
-    else await api().StartTracking();
-    poll();
-  };
-  $('btnPickSave').onclick = async () => {
-    if (!api()) return;
-    const picked = await api().PickSaveFile();
-    if (picked) {
-      $('cfgSavePath').value = picked;
-      poll();
+  if (!api()) {
+    const q = new URLSearchParams(location.search);
+    if (q.get("theme")) applyTheme(q.get("theme"));
+    if (q.get("zoom")) applyZoom(q.get("zoom"), false);
+    if (q.get("mode") === "advanced") {
+      setMode("advanced");
+      if (q.get("tab")) setAdvTab(q.get("tab"));
     }
-  };
-
-  $('btnSaveCfg').onclick = async () => {
-    if (!api()) return;
-    await api().SaveConfig({
-      port: parseInt($('cfgPort').value, 10) || 8766,
-      saveSyncAutoStart: $('cfgSaveAutoStart').checked,
-      autoStart: $('cfgAutoStart').checked,
-      autoOpenMap: $('cfgAutoOpen').checked,
-      savePath: $('cfgSavePath').value.trim()
+    const f = window.OOT_SAVE_FLAGS || { gd32: {}, actor64: {} };
+    applyStatus({
+      version: "v1.1.0", running: true, saveRunning: true, port: 8766,
+      lanUrl: "http://192.168.1.8:8766/oot/?follow=1", hasLocalApp: true,
+      pos: { ok: true, gx: -18.4, gy: 109.2, gz: -42.1, scene: "WaterTemple", era: "Adult", source: "L0 静态链" },
+      save: { ok: true, path: "F:\\SWITCH2\\Longshot\\profiles\\default\\saves\\slot_01\\progress.sav", mtime: new Date().toISOString(), gd32: Object.keys(f.gd32 || {}).slice(0, 22), actor64: Object.keys(f.actor64 || {}).slice(0, 65) },
+      logs: ["12:00:01 [ootnavi] 局域网服务已就绪: http://127.0.0.1:8766", "12:00:02 [ootnavi] 已检测到存档 progress.sav"],
+      config: { port: 8766, saveSyncAutoStart: true, autoStart: false, autoOpenMap: false }
     });
-    closePops();
+    if (q.get("pop") === "1") $("statsPop").hidden = false;
+  } else {
     poll();
-  };
-
-  $('btnCopyLan').onclick = () => {
-    const v = $('lanInput').value;
-    if (v && navigator.clipboard) {
-      navigator.clipboard.writeText(v);
-      $('btnCopyLan').textContent = '已复制';
-      setTimeout(() => $('btnCopyLan').textContent = '复制', 1200);
-    }
-  };
-
-  $('btnCopyLog').onclick = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText($('logBox').innerText);
-      $('btnCopyLog').textContent = '已复制';
-      setTimeout(() => $('btnCopyLog').textContent = '复制', 1200);
-    }
-  };
-  $('btnClearLog').onclick = () => api() && api().ClearLogs().then(poll);
-
-  function openExternal(u) {
-    if (api()) api().OpenURL(u);
+    pollUpdate();
+    setInterval(poll, 300);
+    setInterval(pollUpdate, 1200);
   }
-
-  function fmt(v) {
-    return typeof v === 'number' ? v.toFixed(2) : '—';
-  }
-
-  async function poll() {
-    if (!api()) return;
-    try {
-      const s = await api().GetStatus();
-      $('verPill').textContent = s.version || 'v1.1.0';
-      if (!cfgLoaded && s.config) {
-        cfgLoaded = true;
-        $('cfgPort').value = s.config.port || 8766;
-        $('cfgSaveAutoStart').checked = s.config.saveSyncAutoStart !== false;
-        $('cfgAutoStart').checked = !!s.config.autoStart;
-        $('cfgAutoOpen').checked = !!s.config.autoOpenMap;
-        $('cfgSavePath').value = s.config.savePath || '';
-      }
-
-      const pos = s.pos || {};
-      const sav = s.save || {};
-      const naviOn = !!s.running;
-      const saveOn = !!s.saveRunning;
-      const posOk = naviOn && !!pos.ok;
-      const saveOk = saveOn && !!sav.ok;
-
-      if (posOk) {
-        $('tbDot').className = 'dot ok';
-        $('syncTxt').className = 'sync-txt ok';
-        $('syncTxt').textContent = saveOk ? '同步+定位中' : '定位已锁定';
-      } else if (saveOk) {
-        $('tbDot').className = 'dot ok';
-        $('syncTxt').className = 'sync-txt ok';
-        $('syncTxt').textContent = naviOn ? '存档已就绪 · 等定位' : '存档同步中';
-      } else if (saveOn || naviOn) {
-        $('tbDot').className = 'dot wait';
-        $('syncTxt').className = 'sync-txt wait';
-        $('syncTxt').textContent = naviOn ? '等待游戏/存档…' : '等待 progress.sav…';
-      } else {
-        $('tbDot').className = 'dot';
-        $('syncTxt').className = 'sync-txt';
-        $('syncTxt').textContent = '全部已暂停';
-      }
-
-      $('btnToggleSave').className = 'btn btn-save' + (saveOn ? ' active' : '');
-      $('btnToggleSave').textContent = saveOn ? '💾 存档同步中' : '💾 开启同步';
-
-      $('btnToggleNavi').className = 'btn btn-start' + (naviOn ? ' active' : '');
-      $('btnToggleNavi').textContent = naviOn ? '◉ 定位中' : '▶ 开启定位';
-
-      $('stSrv').className = 'step ' + (s.port > 0 ? 'done' : 'wait');
-      $('stSave').className = 'step ' + (saveOk ? 'done' : (saveOn ? 'wait' : ''));
-      $('stLock').className = 'step ' + (posOk ? 'done' : (naviOn ? 'wait' : ''));
-
-      $('valX').textContent = posOk ? fmt(pos.gx) : '—';
-      $('valY').textContent = posOk ? fmt(pos.gy) : '—';
-      $('valZ').textContent = posOk ? fmt(pos.gz) : '—';
-      $('valScene').textContent = posOk ? (pos.scene || '未知') : '—';
-      $('valEra').textContent = posOk ? (pos.era || '—') : '—';
-      $('valFace').textContent = posOk ? (Math.round(pos.facing || 0) + '°') : '—';
-      $('valCam').textContent = posOk ? (Math.round(pos.camFacing || 0) + '°') : '—';
-      $('lockSrc').textContent = posOk ? (pos.source || '已锁定') : (naviOn ? '等待 Longshot…' : '已关闭');
-      $('naviOffNote').hidden = naviOn;
-
-      $('mapModeTag').textContent = s.hasLocalApp ? '本地同源托管 (:' + s.port + ')' : '在线地图模式';
-      if (s.lanUrl && s.lanUrl !== lastLan) {
-        lastLan = s.lanUrl;
-        $('lanInput').value = s.lanUrl;
-        if (window.OOT_QR) window.OOT_QR.draw($('qrCanvas'), s.lanUrl);
-      }
-
-      if (!saveOn) {
-        $('savePill').className = 'save-pill off';
-        $('savePill').textContent = '已暂停';
-        $('savePath').textContent = '点击上方「开启同步」或右侧「选择存档」重新启用';
-      } else if (sav.ok) {
-        $('savePill').className = 'save-pill ok';
-        $('savePill').textContent = '已就绪 · gd32 ' + (sav.gd32 ? sav.gd32.length : 0);
-        $('savePath').textContent = sav.path || 'progress.sav';
-      } else {
-        $('savePill').className = 'save-pill';
-        $('savePill').textContent = '未检测到存档';
-        $('savePath').textContent = sav.error || '请先在游戏中保存一次进度，或点「选择存档」手动指定';
-      }
-
-      const logTxt = (s.logs || []).join('\n');
-      if (logTxt !== lastLogs) {
-        lastLogs = logTxt;
-        const box = $('logBox');
-        box.innerHTML = (s.logs || []).map(() => '<div class="log-line"></div>').join('');
-        Array.from(box.children).forEach((el, idx) => { el.textContent = s.logs[idx]; });
-        box.scrollTop = box.scrollHeight;
-      }
-    } catch (e) {}
-  }
-
-  poll();
-  pollUpdate();
-  setInterval(poll, 250);
-  setInterval(pollUpdate, 1000);
+})();
 </script>
 </body>
 </html>

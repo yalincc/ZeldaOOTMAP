@@ -7,7 +7,7 @@
   "use strict";
 
   // 版本号单一真源：页脚徽章与更新公告由此驱动，不在 index.html 另写一处
-  var APP_VERSION = "1.1.0";
+  var APP_VERSION = "1.1.1";
 
   var TOPOLOGY = window.OOT_TOPOLOGY;
   var NODES = TOPOLOGY.nodes;
