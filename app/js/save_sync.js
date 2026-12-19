@@ -73,7 +73,7 @@
     return (hi >>> 0).toString(16).padStart(8, "0") + (lo >>> 0).toString(16).padStart(8, "0");
   }
 
-  function parseProgressSav(buf) {
+  function parseProgressSavDetail(buf) {
     if (!buf || buf.byteLength < 0x30) {
       throw new Error("文件过小，不是有效的 progress.sav");
     }
@@ -87,22 +87,29 @@
       throw new Error("存档表结构异常");
     }
 
-    var flags = window.OOT_SAVE_FLAGS || { actor64: {}, gd32: {} };
+    var flags = window.OOT_SAVE_FLAGS || { actor64: {}, gd32: {}, quests: {}, capabilities: {}, stats: {} };
     var actorMap = flags.actor64 || {};
     var gdMap = flags.gd32 || {};
-    var matched = {};
+    var questMap = flags.quests || {};
+    var capMap = flags.capabilities || {};
+    var statMap = flags.stats || {};
+    var matchedPins = {};
+    var gdValues = {};
+    var actorSet = {};
     var actorArrPtr = 0;
 
     for (var off = 0x28; off + 8 <= endTable; off += 8) {
       var h = dv.getUint32(off, true);
       var v = dv.getUint32(off + 4, true);
+      var hk = hex8(h);
+      gdValues[hk] = v;
       if (h === HASH_ACTOR_SET) {
         actorArrPtr = v;
       }
       if (v !== 0) {
-        var pids = gdMap[hex8(h)];
+        var pids = gdMap[hk];
         if (pids) {
-          for (var i = 0; i < pids.length; i++) matched[pids[i]] = true;
+          for (var i = 0; i < pids.length; i++) matchedPins[pids[i]] = true;
         }
       }
     }
@@ -112,29 +119,116 @@
       for (var p = actorArrPtr; p + 8 <= arrEnd; p += 8) {
         var lo = dv.getUint32(p, true);
         var hi = dv.getUint32(p + 4, true);
-        var pids64 = actorMap[hex64(lo, hi)];
+        var ak = hex64(lo, hi);
+        actorSet[ak] = true;
+        var pids64 = actorMap[ak];
         if (pids64) {
-          for (var j = 0; j < pids64.length; j++) matched[pids64[j]] = true;
+          for (var j = 0; j < pids64.length; j++) matchedPins[pids64[j]] = true;
         }
       }
     }
 
-    return Object.keys(matched);
+    var matchedQuests = [];
+    var qKeys = Object.keys(questMap);
+    for (var qi = 0; qi < qKeys.length; qi++) {
+      var qk = qKeys[qi];
+      var qspec = questMap[qk];
+      if (!qspec) continue;
+      var qMode = qspec.mode === "all" ? "all" : "any";
+      var gList = qspec.gd32 || [];
+      var aList = qspec.actor64 || [];
+      var totalConds = gList.length + aList.length;
+      if (!totalConds) continue;
+      var hitCount = 0;
+      for (var gi = 0; gi < gList.length; gi++) {
+        if ((gdValues[gList[gi]] || 0) !== 0) hitCount++;
+      }
+      for (var ai = 0; ai < aList.length; ai++) {
+        if (actorSet[aList[ai]]) hitCount++;
+      }
+      if (qMode === "all" ? hitCount === totalConds : hitCount > 0) {
+        matchedQuests.push(qk);
+      }
+    }
+
+    var capabilities = {};
+    var cKeys = Object.keys(capMap);
+    for (var ci = 0; ci < cKeys.length; ci++) {
+      var ck = cKeys[ci];
+      var cspec = capMap[ck];
+      var cg = (cspec && cspec.gd32) || [];
+      for (var cgi = 0; cgi < cg.length; cgi++) {
+        if ((gdValues[cg[cgi]] || 0) !== 0) {
+          capabilities[ck] = true;
+          break;
+        }
+      }
+    }
+
+    var rawLife = statMap.life ? (gdValues[statMap.life] || 0) : 0;
+    var rawMaxLife = statMap.maxLife ? (gdValues[statMap.maxLife] || 0) : 0;
+    var rupees = statMap.rupees ? (gdValues[statMap.rupees] || 0) : 0;
+    var mp = statMap.mp ? (gdValues[statMap.mp] || 0) : 0;
+    var mpMax = statMap.mpMax ? (gdValues[statMap.mpMax] || 0) : 0;
+    var walletCap = capabilities.wallet_giant ? 1000 : (capabilities.wallet_adult ? 500 : 200);
+    var stats = {
+      life: rawLife > 0 ? rawLife / 4 : 0,
+      maxLife: rawMaxLife > 0 ? rawMaxLife / 4 : 0,
+      rupees: rupees,
+      walletCap: walletCap,
+      mp: mp,
+      mpMax: mpMax
+    };
+
+    return {
+      pins: Object.keys(matchedPins),
+      quests: matchedQuests,
+      capabilities: capabilities,
+      stats: stats
+    };
   }
 
-  function buildSummary(ids) {
+  function parseProgressSav(buf) {
+    return parseProgressSavDetail(buf).pins;
+  }
+
+  function buildSummary(ids, detail) {
     var pins = window.OOT_PINS_DATA || [];
     var byId = {};
     for (var i = 0; i < pins.length; i++) byId[pins[i].id] = pins[i];
-    var counts = { heart: 0, skull: 0, heartc: 0, visited: 0 };
-    var nonCollect = { boss: 1, dungeon: 1, minigame: 1, npc: 1, soil: 1, shop: 1, grotto: 1, stone: 1, warp: 1, chest: 1 };
+    var counts = { heart: 0, skull: 0, heartc: 0, chest: 0, soil: 0, owl: 0 };
     for (var j = 0; j < ids.length; j++) {
       var p = byId[ids[j]];
       if (!p) continue;
       if (counts.hasOwnProperty(p.cat)) counts[p.cat]++;
-      if (nonCollect[p.cat]) counts.visited++;
     }
-    return "心碎 " + counts.heart + "/36 · 蜘蛛 " + counts.skull + "/100 · 容器 " + counts.heartc + "/8 · 已访问/任务 " + counts.visited;
+    var parts = [
+      "心碎 " + counts.heart + "/36",
+      "蜘蛛 " + counts.skull + "/100",
+      "容器 " + counts.heartc + "/8"
+    ];
+    if (counts.chest > 0) parts.push("宝箱 " + counts.chest);
+    if (counts.soil > 0) parts.push("软土 " + counts.soil + "/10");
+    if (counts.owl > 0) parts.push("猫头鹰 " + counts.owl + "/3");
+    if (detail && detail.stats && detail.stats.maxLife > 0) {
+      parts.push("生命 " + detail.stats.life + "/" + detail.stats.maxLife);
+      parts.push("卢比 " + detail.stats.rupees + "/" + detail.stats.walletCap);
+    }
+    return parts.join(" · ");
+  }
+
+  function persistSaveProfile(detail) {
+    try {
+      localStorage.setItem("oot_map_save_profile_v1", JSON.stringify({
+        mode: "save",
+        capabilities: detail.capabilities || {},
+        stats: detail.stats || {},
+        updatedAt: Date.now()
+      }));
+    } catch (e) {}
+    try {
+      window.dispatchEvent(new CustomEvent("oot:saveParsed", { detail: detail }));
+    } catch (e) {}
   }
 
   function flashSyncBtn(label) {
@@ -148,15 +242,28 @@
     }, 2200);
   }
 
-  function applySyncedIds(ids, sourceLabel, silentIfEmpty) {
+  function applySyncedDetail(detail, sourceLabel, silentIfEmpty) {
     var api = window.OOT_MAP_API;
     if (!api || typeof api.mergeDonePins !== "function") return;
+    var ids = detail.pins || [];
     var res = api.mergeDonePins(ids);
-    if (silentIfEmpty && res.added === 0) return;
+    var qRes = { added: 0, total: 0 };
+    if (window.OOT_QUESTS_API && typeof window.OOT_QUESTS_API.mergeDoneQuests === "function" && detail.quests && detail.quests.length) {
+      qRes = window.OOT_QUESTS_API.mergeDoneQuests(detail.quests);
+    }
+    persistSaveProfile(detail);
+    if (silentIfEmpty && res.added === 0 && qRes.added === 0) return;
     flashSyncBtn(isZh() ? "存档已同步 ✓" : "Save Synced ✓");
+    var questMsg = detail.quests && detail.quests.length
+      ? " / 任务 +" + qRes.added + "（共 " + detail.quests.length + "）"
+      : "";
     showToast(
-      sourceLabel + "：新增 " + res.added + " 项（存档命中 " + ids.length + " 项：" + buildSummary(ids) + "）"
+      sourceLabel + "：点位 +" + res.added + questMsg + "（命中 " + ids.length + " 项 · " + buildSummary(ids, detail) + "）"
     );
+  }
+
+  function applySyncedIds(ids, sourceLabel, silentIfEmpty) {
+    applySyncedDetail({ pins: ids || [], quests: [], capabilities: {}, stats: {} }, sourceLabel, silentIfEmpty);
   }
 
   function handleFile(file, sourceLabel, silentIfEmpty) {
@@ -168,8 +275,8 @@
     var reader = new FileReader();
     reader.onload = function () {
       try {
-        var ids = parseProgressSav(reader.result);
-        applySyncedIds(ids, sourceLabel || "已同步存档", !!silentIfEmpty);
+        var detail = parseProgressSavDetail(reader.result);
+        applySyncedDetail(detail, sourceLabel || "已同步存档", !!silentIfEmpty);
       } catch (err) {
         if (!silentIfEmpty) {
           showToast(err && err.message ? err.message : "存档解析失败", true);
@@ -418,23 +525,113 @@
         if (!d || !d.ok || !d.mtime) return;
         if (!force && d.mtime === lastAutoMtime) return;
         lastAutoMtime = d.mtime;
-        var flags = window.OOT_SAVE_FLAGS || { actor64: {}, gd32: {} };
-        var matched = {};
-        var gd = d.gd32 || [];
-        for (var i = 0; i < gd.length; i++) {
-          var pids = flags.gd32[gd[i]];
+        var flags = window.OOT_SAVE_FLAGS || { actor64: {}, gd32: {}, quests: {}, capabilities: {}, stats: {} };
+        var gdArr = d.gd32 || [];
+        var a64Arr = d.actor64 || [];
+        var gdValues = d.gdValues || {};
+        var gdSet = {};
+        var actorSet = {};
+        var matchedPins = {};
+
+        for (var i = 0; i < gdArr.length; i++) {
+          var hk = gdArr[i];
+          gdSet[hk] = true;
+          var pids = flags.gd32 && flags.gd32[hk];
           if (pids) {
-            for (var a = 0; a < pids.length; a++) matched[pids[a]] = true;
+            for (var a = 0; a < pids.length; a++) matchedPins[pids[a]] = true;
           }
         }
-        var a64 = d.actor64 || [];
-        for (var j = 0; j < a64.length; j++) {
-          var pids64 = flags.actor64[a64[j]];
+        for (var j = 0; j < a64Arr.length; j++) {
+          var ak = a64Arr[j];
+          actorSet[ak] = true;
+          var pids64 = flags.actor64 && flags.actor64[ak];
           if (pids64) {
-            for (var b = 0; b < pids64.length; b++) matched[pids64[b]] = true;
+            for (var b = 0; b < pids64.length; b++) matchedPins[pids64[b]] = true;
           }
         }
-        applySyncedIds(Object.keys(matched), "助手自动同步存档", !force);
+
+        // 任务完成态
+        var matchedQuests = [];
+        var questMap = flags.quests || {};
+        var qKeys = Object.keys(questMap);
+        for (var qi = 0; qi < qKeys.length; qi++) {
+          var qk = qKeys[qi];
+          var qspec = questMap[qk];
+          if (!qspec) continue;
+          var qMode = qspec.mode === "all" ? "all" : "any";
+          var gList = qspec.gd32 || [];
+          var aList = qspec.actor64 || [];
+          var totalConds = gList.length + aList.length;
+          if (!totalConds) continue;
+          var hitCount = 0;
+          for (var gi = 0; gi < gList.length; gi++) {
+            if (gdSet[gList[gi]]) hitCount++;
+          }
+          for (var ai = 0; ai < aList.length; ai++) {
+            if (actorSet[aList[ai]]) hitCount++;
+          }
+          if (qMode === "all" ? hitCount === totalConds : hitCount > 0) {
+            matchedQuests.push(qk);
+          }
+        }
+
+        // 能力档案
+        var capabilities = {};
+        var capMap = flags.capabilities || {};
+        var cKeys = Object.keys(capMap);
+        for (var ci = 0; ci < cKeys.length; ci++) {
+          var ck = cKeys[ci];
+          var cspec = capMap[ck];
+          var cg = (cspec && cspec.gd32) || [];
+          for (var cgi = 0; cgi < cg.length; cgi++) {
+            if (gdSet[cg[cgi]]) {
+              capabilities[ck] = true;
+              break;
+            }
+          }
+        }
+
+        // 玩家仪表盘摘要（兼容旧版无 gdValues）
+        var statMap = flags.stats || {};
+        var rawLife = (statMap.life && gdValues.hasOwnProperty(statMap.life)) ? (gdValues[statMap.life] || 0) : 0;
+        var rawMaxLife = (statMap.maxLife && gdValues.hasOwnProperty(statMap.maxLife)) ? (gdValues[statMap.maxLife] || 0) : 0;
+        var rupees = (statMap.rupees && gdValues.hasOwnProperty(statMap.rupees)) ? (gdValues[statMap.rupees] || 0) : 0;
+        var mp = (statMap.mp && gdValues.hasOwnProperty(statMap.mp)) ? (gdValues[statMap.mp] || 0) : 0;
+        var mpMax = (statMap.mpMax && gdValues.hasOwnProperty(statMap.mpMax)) ? (gdValues[statMap.mpMax] || 0) : 0;
+        var walletCap = capabilities.wallet_giant ? 1000 : (capabilities.wallet_adult ? 500 : 200);
+        var stats = {
+          life: rawLife > 0 ? rawLife / 4 : 0,
+          maxLife: rawMaxLife > 0 ? rawMaxLife / 4 : 0,
+          rupees: rupees,
+          walletCap: walletCap,
+          mp: mp,
+          mpMax: mpMax
+        };
+
+        var prevRaw = null;
+        try { prevRaw = localStorage.getItem("oot_map_save_profile_v1"); } catch (e) {}
+        var prevCapCount = -1;
+        if (prevRaw) {
+          try {
+            var prevObj = JSON.parse(prevRaw);
+            if (prevObj && prevObj.capabilities) {
+              prevCapCount = Object.keys(prevObj.capabilities).length;
+            }
+          } catch (e) {}
+        }
+        var curCapCount = Object.keys(capabilities).length;
+        var needNotify = !!force || prevCapCount !== curCapCount;
+
+        applySyncedDetail(
+          {
+            pins: Object.keys(matchedPins),
+            quests: matchedQuests,
+            capabilities: capabilities,
+            stats: stats
+          },
+          "助手自动同步存档",
+          !needNotify
+        );
       })
       .catch(function () {});
   }

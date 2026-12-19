@@ -1,22 +1,21 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T01:01:06+0800",
+  "generated": "2026-12-19T20:25:31+0800",
   "filesUrl": "https://oot.yalin.site/update/files/",
   "nav": {
-    "version": "v1.2.0",
-    "build": "736089d1",
+    "version": "v1.2.1",
+    "build": "fc83e7e3",
     "notes": [
-      "全新极简双模式界面（标准 / 高级），新增「时之翡翠」「古卷暖金」双主题与 3 档界面缩放（适配 4K 屏）。",
-      "存档进度面板升级，支持一键展开查看全 14 项收集进度（共 290 点），实时定位同步显示迷宫楼层。",
-      "修复同版本误报更新的问题，仅在有新版本时提示增量更新。"
+      "存档同步接口升级，支持同步心数、卢比与魔力值摘要。",
+      "适配地图 V1.2.0 背包与能力雷达自动同步。"
     ],
     "urlMode": "hash",
     "filesUrl": "https://oot.yalin.site/update/files/",
     "files": [
       {
         "p": "OOTNavi.exe",
-        "h": "48fcb626eb0afe599a47b548f142b9cf802121689ef0d6e1cdd2ddd55900ac41",
-        "s": 13000192
+        "h": "42a73cfdae8047b07c317eced7796e89354e70ea3fcebc3f2dd63d873c07a55e",
+        "s": 13002240
       },
       {
         "p": "README.txt",
@@ -25,14 +24,16 @@
       }
     ],
     "count": 2,
-    "bytes": 13002678
+    "bytes": 13004726
   },
   "map": {
-    "version": "V1.1.1",
-    "build": "6b38461b",
+    "version": "V1.2.0",
+    "build": "100e0a6a",
     "notes": [
-      "修复心之碎片、黄金蜘蛛标记完成后出现双对勾的问题，全站统一清晰单勾。",
-      "优化迷宫实时定位自动切层体验，减少楼梯与高台边缘反复跳层。"
+      "新增「🎒 背包与雷达」面板：收录 59 项官方道具与曲谱图标。",
+      "地图支持「只看当前可拿」，点开详情还能直接跳去获取缺少的道具。",
+      "存档模式下支持「假设推演」，临时勾选道具即可预览会解锁哪些收集点。",
+      "存档同步新增迷宫宝箱、魔豆软土、猫头鹰像与任务进度，并实时显示当前心数、卢比与魔力值。"
     ],
     "urlMode": "path",
     "filesUrl": "https://oot.yalin.site/",
@@ -1334,13 +1335,13 @@
       },
       {
         "p": "css/style.css",
-        "h": "70a3fd76df7736b93afcade98fe49c6b969264cbea409c1ae3c0939dc7debda4",
-        "s": 81511
+        "h": "5bc0ce1c2a6586a8bc8a58d2eac1e1d534ea4d0d46e59ab57f439fd2d1396264",
+        "s": 89789
       },
       {
         "p": "data/changelog.js",
-        "h": "8234b0e1fec8215892947d0d8998afa9f0259ab4df840ee788eddaed09d94628",
-        "s": 4112
+        "h": "e484b27451fadd9bd38ee1026848ecd9add0097fde0343ec2f5ab12340431cf8",
+        "s": 5310
       },
       {
         "p": "data/maps_config.js",
@@ -1369,8 +1370,8 @@
       },
       {
         "p": "data/save_flags.js",
-        "h": "38abc845cd7a65906b59602ea3fa2b1078360935033ccd483b3cc545da37bcf8",
-        "s": 8429
+        "h": "3426099c576d556979d7110e4c3b801da313e17d689586ba37443442649061c6",
+        "s": 13048
       },
       {
         "p": "data/topology_data.js",
@@ -1389,13 +1390,13 @@
       },
       {
         "p": "index.html",
-        "h": "a66a3927eb6326f8b8c679e5b3a04b8fb307d9026e8694693d8458cc65a19715",
-        "s": 29481
+        "h": "d3f04663a51a8330ad6081bbd5c30d8562181ae678b50f00337e9b44fb648515",
+        "s": 31514
       },
       {
         "p": "js/app.js",
-        "h": "905a30de80de41f5558ae54dff40fce6b0b2605b627fb71f70920749b7abcae2",
-        "s": 154711
+        "h": "7e4a14fc0b57031c8d23f3be95c37e18397ad6f4c4a055210872ad1e70fbef3f",
+        "s": 157372
       },
       {
         "p": "js/cat_tree.js",
@@ -1409,8 +1410,8 @@
       },
       {
         "p": "js/navi.js",
-        "h": "60abfec7c0a66e923daaf35950a07fb166293b7ded403dc2b2adb1ca1da2d3dd",
-        "s": 38269
+        "h": "e5ca91d8a1f53779cff26dc80ea4748be3967e299f4de9ad3b0d8e8910825c1c",
+        "s": 38591
       },
       {
         "p": "js/qrcode.js",
@@ -1419,16 +1420,16 @@
       },
       {
         "p": "js/quests.js",
-        "h": "fe8e9dc0a7b8a2501f6b2bc0189adf8f210ee874cbfc9a1a18d2b4258db557bd",
-        "s": 28427
+        "h": "f8e21bac0b9f25eab3d8d4ffbb6e7d7f3b00fc61de2d944497d260e92694082d",
+        "s": 29174
       },
       {
         "p": "js/save_sync.js",
-        "h": "4c441b5ee2c91342c05666cf573a659412ec816dd4e6cf70582faf1bca77e0a8",
-        "s": 19211
+        "h": "34887c12f647318498ed5e7b4da021a6644a54a9ab468fdc13daaad71711c57e",
+        "s": 26378
       }
     ],
     "count": 278,
-    "bytes": 31983449
+    "bytes": 32010474
   }
 }

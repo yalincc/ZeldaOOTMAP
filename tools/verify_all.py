@@ -214,7 +214,64 @@ def check_save_flags(pins: list[dict]) -> None:
                 if pid not in pin_ids:
                     bad.append(pid)
     check("存档映射表点位 ID 全部有效", not bad, f"无效 {bad[:6]}")
-    check("存档映射点位数 ≥ 180", len(mapped) >= 180, f"实际 {len(mapped)}")
+    check("存档映射点位数 ≥ 320", len(mapped) >= 320, f"实际 {len(mapped)}")
+
+    # P1: quests / capabilities / stats checks
+    has_ext = all(k in sf for k in ("quests", "capabilities", "stats"))
+    check("存档映射含 quests/capabilities/stats", has_ext)
+    if has_ext:
+        q_txt = (APP / "data" / "quests_data.js").read_text(encoding="utf-8")
+        q_m = re.search(r"window\.OOT_QUESTS\s*=\s*(\[.*\]);", q_txt, re.S)
+        q_keys = {q["key"] for q in json.loads(q_m.group(1))} if q_m else set()
+        bad_q = [k for k in sf["quests"].keys() if k not in q_keys]
+        check("存档映射任务 key 全部有效", not bad_q, f"无效 {bad_q[:6]}")
+        check("存档映射任务数 ≥ 30", len(sf["quests"]) >= 30, f"实际 {len(sf['quests'])}")
+        check("存档映射能力码 ≥ 50", len(sf["capabilities"]) >= 50, f"实际 {len(sf['capabilities'])}")
+        check("存档映射 stats 字段完整", all(k in sf["stats"] for k in ("life", "maxLife", "rupees", "mp", "mpMax")))
+
+        # P2: capabilities.json & app/data/capabilities_data.js checks
+        cap_json_path = ROOT / "data" / "capabilities.json"
+        cap_js_path = APP / "data" / "capabilities_data.js"
+        check("能力真源 capabilities.json 存在", cap_json_path.exists())
+        check("能力编译产出 capabilities_data.js 存在", cap_js_path.exists())
+        if cap_json_path.exists() and cap_js_path.exists():
+            cj = json.loads(cap_json_path.read_text(encoding="utf-8"))
+            ctxt = cap_js_path.read_text(encoding="utf-8")
+            cm = re.search(r"window\.OOT_CAPABILITIES_DATA\s*=\s*(\{.*\});", ctxt, re.S)
+            check("capabilities_data.js 格式有效", bool(cm))
+            if cm:
+                cd = json.loads(cm.group(1))
+                caps = cd.get("capabilities", [])
+                cap_ids = {c["id"] for c in caps}
+                save_caps = set(sf["capabilities"].keys())
+                pin_reqs = cd.get("pinReqs", {})
+                missing_pins = [pid for pid in pin_ids if pid not in pin_reqs]
+                extra_pins = [pid for pid in pin_reqs.keys() if pid not in pin_ids]
+                check("能力前置 100% 覆盖全部点位", not missing_pins and not extra_pins, f"缺 {missing_pins[:4]} 多 {extra_pins[:4]}")
+
+                def _chk_dsl(node, pid):
+                    if node is None:
+                        return []
+                    if isinstance(node, str):
+                        return [] if node in cap_ids else [f"{pid}:{node}"]
+                    if isinstance(node, dict):
+                        if set(node.keys()) == {"all"} and isinstance(node["all"], list):
+                            return [e for x in node["all"] for e in _chk_dsl(x, pid)]
+                        if set(node.keys()) == {"any"} and isinstance(node["any"], list):
+                            return [e for x in node["any"] for e in _chk_dsl(x, pid)]
+                        if set(node.keys()) == {"byEra"} and isinstance(node["byEra"], dict):
+                            return [e for ek, ev in node["byEra"].items() for e in ([f"{pid}:era:{ek}"] if ek not in ("child", "adult") else _chk_dsl(ev, pid))]
+                    return [f"{pid}:BAD_NODE"]
+
+                dsl_errs = [e for pid, r in pin_reqs.items() for e in _chk_dsl(r.get("hardReq"), pid)]
+                check("全部 hardReq DSL 语法与能力码合法", not dsl_errs, f"错 {dsl_errs[:6]}")
+                bad_obt = [c["id"] for c in caps if c.get("obtainPinId") and c["obtainPinId"] not in pin_ids]
+                check("能力 obtainPinId 100% 有效", not bad_obt, f"无效 {bad_obt[:6]}")
+                bad_sc = [c["id"] for c in caps if c.get("saveCap") and c["saveCap"] not in save_caps]
+                check("能力 saveCap 100% 命中 save_flags.js", not bad_sc, f"无效 {bad_sc[:6]}")
+                bad_ico = [c["icon"] for c in caps if not (APP / "assets" / c["icon"]).exists()]
+                check("能力图标 0 断链", not bad_ico, f"断链 {bad_ico[:6]}")
+                check("能力真源 reqMap 非空", len(cj.get("reqMap", {})) >= 150, f"实际 {len(cj.get('reqMap', {}))}")
 
 
 def check_world_anchors() -> None:

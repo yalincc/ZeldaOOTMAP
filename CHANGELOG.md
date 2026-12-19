@@ -1,7 +1,17 @@
 # CHANGELOG
 
 > 只追加，不散落成新文件。版本号语义见 `开发手册.md` §3.2。
-> 当前状态：**正式版 V1.1.1 & OOTNavi v1.2.0 · 已上线**（`https://oot.yalin.site`）。
+> 当前状态：**正式版 V1.2.0 & OOTNavi v1.2.1 · 已本地 commit，待推送上线**（`https://oot.yalin.site`）。
+
+## [V1.2.0 & OOTNavi v1.2.1] · 2026-12-19 · 背包与能力雷达 + 全量存档同步扩容（已本地 commit，待推送上线）
+
+**新增与增强**
+- **存档同步全量扩容**（`tools/build_save_flags.py`、`app/data/save_flags.js`、`app/js/save_sync.js`、`app/js/quests.js`）：接入 `GameDataList` 官方校验，同步范围扩至 **327/485 点位**（含 24 个唯一事件宝箱、9/10 魔豆软土、3/3 猫头鹰像）、**39/60 任务**、**59 项能力码**及 **6 项玩家摘要**（生命 / 卢比 / MP / 潜水深度）。
+- **背包与能力雷达**（`tools/build_capabilities.py`、`data/capabilities.json`、`app/data/capabilities_data.js`、`app/js/radar.js`、`app/css/style.css`）：485 点 100% 显式标注 `hardReq`/`softReq`；59 张能力图标全部导出自 Switch 2 官方 RomFS（183.8 KB）；支持「实机手动 / 存档驱动 / 假设推演（What-if）」双模无缝切换、地图压暗红锁、「只看当前可拿」过滤及详情卡缺漏红标点击直跳获取点。
+- **OOTNavi 自动同步与定位联动修复**（`ootnavi-gui/save.go`、`app/js/save_sync.js`、`app/js/navi.js`）：`/save` 接口补齐 `gdValues` 返回玩家数值；前端 `pollAutoSave()` 升级为完整同步点位/任务/能力/仪表盘；明确「已连 OOTNavi · 请在桌面端点击开启定位」提示。
+
+**验收**
+- `go test -v ./...`、`wails build -clean -s`、`node --check`、`python tools/verify_all.py` 全 **PASS**；`release/OOTNavi-Debug/` 实机联调通过（未 commit / push）。
 
 ## [V1.1.1 & OOTNavi v1.2.0] · 2026-12-18 · OOTNavi 极简双模式新 UI + 全量 14 项进度 + 地图单勾与切层防抖
 

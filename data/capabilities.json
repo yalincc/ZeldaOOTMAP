@@ -1,0 +1,5602 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "item",
+      "zh": "核心道具",
+      "en": "Items"
+    },
+    {
+      "id": "magic",
+      "zh": "魔法与箭",
+      "en": "Magic & Arrows"
+    },
+    {
+      "id": "equip",
+      "zh": "装备与升级",
+      "en": "Equipment & Upgrades"
+    },
+    {
+      "id": "song",
+      "zh": "陶笛曲谱",
+      "en": "Ocarina Songs"
+    },
+    {
+      "id": "mask",
+      "zh": "面具与里程碑",
+      "en": "Masks & Milestones"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "slingshot",
+      "zh": "妖精弹弓",
+      "en": "Fairy Slingshot",
+      "group": "item",
+      "icon": "ui/items/Weapon_Range_SlingShot.webp",
+      "obtainPinId": "KI-009",
+      "saveCap": "slingshot",
+      "showInPanel": true
+    },
+    {
+      "id": "boomerang",
+      "zh": "回旋镖",
+      "en": "Boomerang",
+      "group": "item",
+      "icon": "ui/items/Item_Boomerang.webp",
+      "obtainPinId": "KI-008",
+      "saveCap": "boomerang",
+      "showInPanel": true
+    },
+    {
+      "id": "bomb_bag",
+      "zh": "炸弹袋",
+      "en": "Bomb Bag",
+      "group": "item",
+      "icon": "ui/items/Item_BombBag_Small.webp",
+      "obtainPinId": "KI-002",
+      "saveCap": "bomb_bag",
+      "showInPanel": true
+    },
+    {
+      "id": "bombchu",
+      "zh": "炸弹鼠",
+      "en": "Bombchu",
+      "group": "item",
+      "icon": "ui/items/Item_Bombchu.webp",
+      "obtainPinId": "ki-bombchu",
+      "saveCap": "bombchu",
+      "showInPanel": true
+    },
+    {
+      "id": "bow",
+      "zh": "妖精之弓",
+      "en": "Fairy Bow",
+      "group": "item",
+      "icon": "ui/items/Weapon_Range_Bow.webp",
+      "obtainPinId": "KI-005",
+      "saveCap": "bow",
+      "showInPanel": true
+    },
+    {
+      "id": "hookshot",
+      "zh": "钩索",
+      "en": "Hookshot",
+      "group": "item",
+      "icon": "ui/items/Item_Hookshot.webp",
+      "obtainPinId": "ki-hookshot",
+      "saveCap": "hookshot",
+      "showInPanel": true
+    },
+    {
+      "id": "longshot",
+      "zh": "长钩索",
+      "en": "Longshot",
+      "group": "item",
+      "icon": "ui/items/Item_Longshot.webp",
+      "obtainPinId": "KI-014",
+      "saveCap": "longshot",
+      "showInPanel": true
+    },
+    {
+      "id": "hammer",
+      "zh": "百万吨大锤",
+      "en": "Megaton Hammer",
+      "group": "item",
+      "icon": "ui/items/Item_Hammer.webp",
+      "obtainPinId": "KI-004",
+      "saveCap": "hammer",
+      "showInPanel": true
+    },
+    {
+      "id": "lens",
+      "zh": "真实之镜",
+      "en": "Lens of Truth",
+      "group": "item",
+      "icon": "ui/items/Armor_GlassTruth.webp",
+      "obtainPinId": "KI-001",
+      "saveCap": "lens",
+      "showInPanel": true
+    },
+    {
+      "id": "magic_bean",
+      "zh": "魔法豆",
+      "en": "Magic Bean",
+      "group": "item",
+      "icon": "ui/items/Item_MagicBean.webp",
+      "obtainPinId": "ki-bean",
+      "saveCap": "magic_bean",
+      "showInPanel": true
+    },
+    {
+      "id": "deku_stick",
+      "zh": "德库木棒",
+      "en": "Deku Stick",
+      "group": "item",
+      "icon": "ui/items/Item_DekuStick.webp",
+      "obtainPinId": "ki-stick",
+      "saveCap": "deku_stick",
+      "showInPanel": true
+    },
+    {
+      "id": "deku_nut",
+      "zh": "德库坚果",
+      "en": "Deku Nut",
+      "group": "item",
+      "icon": "ui/items/Item_DekuNut.webp",
+      "obtainPinId": "ki-nut",
+      "saveCap": "deku_nut",
+      "showInPanel": false
+    },
+    {
+      "id": "ocarina_fairy",
+      "zh": "妖精之笛",
+      "en": "Fairy Ocarina",
+      "group": "item",
+      "icon": "ui/items/Item_Ocarina_Fairy.webp",
+      "obtainPinId": "ki-fairy-ocarina",
+      "saveCap": "ocarina_fairy",
+      "showInPanel": true
+    },
+    {
+      "id": "ocarina_time",
+      "zh": "时之笛",
+      "en": "Ocarina of Time",
+      "group": "item",
+      "icon": "ui/items/Item_Ocarina_Time.webp",
+      "obtainPinId": "ki-ocarina-time",
+      "saveCap": "ocarina_time",
+      "showInPanel": true
+    },
+    {
+      "id": "bottle",
+      "zh": "空瓶",
+      "en": "Empty Bottle",
+      "group": "item",
+      "icon": "ui/items/Item_Bottle.webp",
+      "obtainPinId": "bottle-potion",
+      "saveCap": "bottle",
+      "showInPanel": true
+    },
+    {
+      "id": "magic_meter",
+      "zh": "魔力槽",
+      "en": "Magic Meter",
+      "group": "magic",
+      "icon": "ui/items/Item_FairyBless_MP.webp",
+      "obtainPinId": "GF-002",
+      "saveCap": "magic_meter",
+      "showInPanel": true
+    },
+    {
+      "id": "dins_fire",
+      "zh": "迪荧之火",
+      "en": "Din's Fire",
+      "group": "magic",
+      "icon": "ui/items/Item_DinFire.webp",
+      "obtainPinId": "GF-002",
+      "saveCap": "dins_fire",
+      "showInPanel": true
+    },
+    {
+      "id": "farores_wind",
+      "zh": "花柔之风",
+      "en": "Farore's Wind",
+      "group": "magic",
+      "icon": "ui/items/Item_FaroreWind.webp",
+      "obtainPinId": "GF-006",
+      "saveCap": "farores_wind",
+      "showInPanel": true
+    },
+    {
+      "id": "nayrus_love",
+      "zh": "娜如之爱",
+      "en": "Nayru's Love",
+      "group": "magic",
+      "icon": "ui/items/Item_NayruLove.webp",
+      "obtainPinId": "GF-003",
+      "saveCap": "nayrus_love",
+      "showInPanel": true
+    },
+    {
+      "id": "fire_arrow",
+      "zh": "火焰箭",
+      "en": "Fire Arrow",
+      "group": "magic",
+      "icon": "ui/items/Item_Arrow_Fire.webp",
+      "obtainPinId": "ki-fire-arrow",
+      "saveCap": "fire_arrow",
+      "showInPanel": true
+    },
+    {
+      "id": "ice_arrow",
+      "zh": "冰箭",
+      "en": "Ice Arrow",
+      "group": "magic",
+      "icon": "ui/items/Item_Arrow_Ice.webp",
+      "obtainPinId": "ki-ice-arrow",
+      "saveCap": "ice_arrow",
+      "showInPanel": true
+    },
+    {
+      "id": "light_arrow",
+      "zh": "光箭",
+      "en": "Light Arrow",
+      "group": "magic",
+      "icon": "ui/items/Item_Arrow_Light.webp",
+      "obtainPinId": "ki-light-arrow",
+      "saveCap": "light_arrow",
+      "showInPanel": true
+    },
+    {
+      "id": "kokiri_sword",
+      "zh": "科奇里之剑",
+      "en": "Kokiri Sword",
+      "group": "equip",
+      "icon": "ui/items/Weapon_Sword_Kokiri.webp",
+      "obtainPinId": "SH-005",
+      "saveCap": "kokiri_sword",
+      "showInPanel": false
+    },
+    {
+      "id": "master_sword",
+      "zh": "大师之剑",
+      "en": "Master Sword",
+      "group": "equip",
+      "icon": "ui/items/Weapon_Sword_Master.webp",
+      "obtainPinId": "song-prelude",
+      "saveCap": "master_sword",
+      "showInPanel": true
+    },
+    {
+      "id": "biggoron_sword",
+      "zh": "大鼓隆剑",
+      "en": "Biggoron's Sword",
+      "group": "equip",
+      "icon": "ui/items/Weapon_Sword_Biggoron.webp",
+      "obtainPinId": "npc-biggoron",
+      "saveCap": "biggoron_sword",
+      "showInPanel": false
+    },
+    {
+      "id": "deku_shield",
+      "zh": "德库盾",
+      "en": "Deku Shield",
+      "group": "equip",
+      "icon": "ui/items/Weapon_Shield_Deku.webp",
+      "obtainPinId": "SH-005",
+      "saveCap": "deku_shield",
+      "showInPanel": true
+    },
+    {
+      "id": "hylian_shield",
+      "zh": "海利亚盾",
+      "en": "Hylian Shield",
+      "group": "equip",
+      "icon": "ui/items/Weapon_Shield_Hylian.webp",
+      "obtainPinId": "SH-003",
+      "saveCap": "hylian_shield",
+      "showInPanel": true
+    },
+    {
+      "id": "mirror_shield",
+      "zh": "镜盾",
+      "en": "Mirror Shield",
+      "group": "equip",
+      "icon": "ui/items/Weapon_Shield_Mirror.webp",
+      "obtainPinId": "CH-080",
+      "saveCap": "mirror_shield",
+      "showInPanel": true
+    },
+    {
+      "id": "goron_tunic",
+      "zh": "耐火服",
+      "en": "Goron Tunic",
+      "group": "equip",
+      "icon": "ui/items/Armor_Adult_Goron.webp",
+      "obtainPinId": "SH-002",
+      "saveCap": "goron_tunic",
+      "showInPanel": true
+    },
+    {
+      "id": "zora_tunic",
+      "zh": "卓拉服",
+      "en": "Zora Tunic",
+      "group": "equip",
+      "icon": "ui/items/Armor_Adult_Zora.webp",
+      "obtainPinId": "SH-011",
+      "saveCap": "zora_tunic",
+      "showInPanel": true
+    },
+    {
+      "id": "iron_boots",
+      "zh": "重铁靴",
+      "en": "Iron Boots",
+      "group": "equip",
+      "icon": "ui/items/Armor_Adult_HeavyBoot.webp",
+      "obtainPinId": "KI-007",
+      "saveCap": "iron_boots",
+      "showInPanel": true
+    },
+    {
+      "id": "hover_boots",
+      "zh": "浮空靴",
+      "en": "Hover Boots",
+      "group": "equip",
+      "icon": "ui/items/Armor_Adult_HoverBoot.webp",
+      "obtainPinId": "KI-011",
+      "saveCap": "hover_boots",
+      "showInPanel": true
+    },
+    {
+      "id": "goron_bracelet",
+      "zh": "鼓隆手环",
+      "en": "Goron's Bracelet",
+      "group": "equip",
+      "icon": "ui/items/Armor_Child_Gauntlet_Goron.webp",
+      "obtainPinId": "upg-bracelet",
+      "saveCap": "goron_bracelet",
+      "showInPanel": true
+    },
+    {
+      "id": "silver_gauntlets",
+      "zh": "银手套",
+      "en": "Silver Gauntlets",
+      "group": "equip",
+      "icon": "ui/items/Armor_Adult_Gauntlet_Silver.webp",
+      "obtainPinId": "upg-glove-silver",
+      "saveCap": "silver_gauntlets",
+      "showInPanel": true
+    },
+    {
+      "id": "golden_gauntlets",
+      "zh": "金手套",
+      "en": "Golden Gauntlets",
+      "group": "equip",
+      "icon": "ui/items/Armor_Adult_Gauntlet_Gold.webp",
+      "obtainPinId": "upg-glove-gold",
+      "saveCap": "golden_gauntlets",
+      "showInPanel": true
+    },
+    {
+      "id": "silver_scale",
+      "zh": "银色鳞片",
+      "en": "Silver Scale",
+      "group": "equip",
+      "icon": "ui/items/Item_Scale_Silver.webp",
+      "obtainPinId": "upg-scale-silver",
+      "saveCap": "silver_scale",
+      "showInPanel": true
+    },
+    {
+      "id": "gold_scale",
+      "zh": "金色鳞片",
+      "en": "Golden Scale",
+      "group": "equip",
+      "icon": "ui/items/Item_Scale_Gold.webp",
+      "obtainPinId": "upg-scale-gold",
+      "saveCap": "gold_scale",
+      "showInPanel": true
+    },
+    {
+      "id": "wallet_adult",
+      "zh": "大人钱包",
+      "en": "Adult's Wallet",
+      "group": "equip",
+      "icon": "ui/items/Item_Wallet_Medium.webp",
+      "obtainPinId": "upg-wallet-500",
+      "saveCap": "wallet_adult",
+      "showInPanel": true
+    },
+    {
+      "id": "wallet_giant",
+      "zh": "巨人钱包",
+      "en": "Giant's Wallet",
+      "group": "equip",
+      "icon": "ui/items/Item_Wallet_Large.webp",
+      "obtainPinId": "upg-wallet-1000",
+      "saveCap": "wallet_giant",
+      "showInPanel": false
+    },
+    {
+      "id": "song_zelda",
+      "zh": "塞尔达摇篮曲",
+      "en": "Zelda's Lullaby",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_00.webp",
+      "obtainPinId": "song-zelda",
+      "saveCap": "song_zelda",
+      "showInPanel": true
+    },
+    {
+      "id": "song_epona",
+      "zh": "伊波娜之歌",
+      "en": "Epona's Song",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_01.webp",
+      "obtainPinId": "song-epona",
+      "saveCap": "song_epona",
+      "showInPanel": true
+    },
+    {
+      "id": "song_saria",
+      "zh": "莎莉亚之歌",
+      "en": "Saria's Song",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_02.webp",
+      "obtainPinId": "song-saria",
+      "saveCap": "song_saria",
+      "showInPanel": true
+    },
+    {
+      "id": "song_sun",
+      "zh": "太阳之歌",
+      "en": "Sun's Song",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_03.webp",
+      "obtainPinId": "song-sun",
+      "saveCap": "song_sun",
+      "showInPanel": true
+    },
+    {
+      "id": "song_time",
+      "zh": "时之歌",
+      "en": "Song of Time",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_04.webp",
+      "obtainPinId": "song-time",
+      "saveCap": "song_time",
+      "showInPanel": true
+    },
+    {
+      "id": "song_storms",
+      "zh": "暴风雨之歌",
+      "en": "Song of Storms",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_05.webp",
+      "obtainPinId": "song-storms",
+      "saveCap": "song_storms",
+      "showInPanel": true
+    },
+    {
+      "id": "song_minuet",
+      "zh": "森之小步舞曲",
+      "en": "Minuet of Forest",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_06.webp",
+      "obtainPinId": "song-minuet",
+      "saveCap": "song_minuet",
+      "showInPanel": true
+    },
+    {
+      "id": "song_bolero",
+      "zh": "火之波丽露",
+      "en": "Bolero of Fire",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_07.webp",
+      "obtainPinId": "song-bolero",
+      "saveCap": "song_bolero",
+      "showInPanel": true
+    },
+    {
+      "id": "song_serenade",
+      "zh": "水之小夜曲",
+      "en": "Serenade of Water",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_08.webp",
+      "obtainPinId": "song-serenade",
+      "saveCap": "song_serenade",
+      "showInPanel": true
+    },
+    {
+      "id": "song_nocturne",
+      "zh": "暗之梦幻曲",
+      "en": "Nocturne of Shadow",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_09.webp",
+      "obtainPinId": "song-nocturne",
+      "saveCap": "song_nocturne",
+      "showInPanel": true
+    },
+    {
+      "id": "song_requiem",
+      "zh": "魂之慰灵曲",
+      "en": "Requiem of Spirit",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_10.webp",
+      "obtainPinId": "song-requiem",
+      "saveCap": "song_requiem",
+      "showInPanel": true
+    },
+    {
+      "id": "song_prelude",
+      "zh": "光之前奏曲",
+      "en": "Prelude of Light",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_11.webp",
+      "obtainPinId": "song-prelude",
+      "saveCap": "song_prelude",
+      "showInPanel": true
+    },
+    {
+      "id": "song_scarecrow",
+      "zh": "稻草人之歌",
+      "en": "Scarecrow's Song",
+      "group": "song",
+      "icon": "ui/items/OcarinaMelodyIcon_12.webp",
+      "obtainPinId": "song-scarecrow",
+      "saveCap": "song_scarecrow",
+      "showInPanel": true
+    },
+    {
+      "id": "mask_keaton",
+      "zh": "奇坦面具",
+      "en": "Keaton Mask",
+      "group": "mask",
+      "icon": "ui/items/Armor_Child_Mask_Keaton.webp",
+      "obtainPinId": "mask-keaton",
+      "saveCap": "mask_keaton",
+      "showInPanel": true
+    },
+    {
+      "id": "mask_skull",
+      "zh": "骷髅面具",
+      "en": "Skull Mask",
+      "group": "mask",
+      "icon": "ui/items/Armor_Child_Mask_Skull.webp",
+      "obtainPinId": "mask-skull",
+      "saveCap": "mask_skull",
+      "showInPanel": true
+    },
+    {
+      "id": "mask_spooky",
+      "zh": "恐怖面具",
+      "en": "Spooky Mask",
+      "group": "mask",
+      "icon": "ui/items/Armor_Child_Mask_Spooky.webp",
+      "obtainPinId": "mask-spooky",
+      "saveCap": "mask_spooky",
+      "showInPanel": true
+    },
+    {
+      "id": "mask_bunny",
+      "zh": "兔子头箍",
+      "en": "Bunny Hood",
+      "group": "mask",
+      "icon": "ui/items/Armor_Child_Mask_Bunny.webp",
+      "obtainPinId": "mask-bunny",
+      "saveCap": "mask_bunny",
+      "showInPanel": true
+    },
+    {
+      "id": "mask_truth",
+      "zh": "真实面具",
+      "en": "Mask of Truth",
+      "group": "mask",
+      "icon": "ui/items/Armor_Child_Mask_Truth.webp",
+      "obtainPinId": "mask-truth",
+      "saveCap": "mask_truth",
+      "showInPanel": true
+    },
+    {
+      "id": "gerudo_pass",
+      "zh": "格鲁德许可证",
+      "en": "Gerudo's Card",
+      "group": "mask",
+      "icon": "ui/items/Item_Token_Gerudo.webp",
+      "obtainPinId": "IT-001",
+      "saveCap": "gerudo_pass",
+      "showInPanel": true
+    },
+    {
+      "id": "epona",
+      "zh": "伊波娜",
+      "en": "Epona",
+      "group": "mask",
+      "icon": "ui/items/MapIconMiniGameEpona_00.webp",
+      "obtainPinId": "MG-008",
+      "saveCap": "epona",
+      "showInPanel": true
+    }
+  ],
+  "reqMap": {
+    "无": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "无前置（幼年可进入）": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可进入"
+      ]
+    },
+    "无前置（成年期抵达卓拉之泉）": {
+      "hardReq": null,
+      "softReq": [
+        "成年期抵达卓拉之泉"
+      ]
+    },
+    "幼年": {
+      "hardReq": null,
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "成年": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "成年形态": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "成年林克": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "幼年夜晚": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚"
+      ]
+    },
+    "自由跳入": {
+      "hardReq": null,
+      "softReq": [
+        "自由跳入"
+      ]
+    },
+    "拉开墓碑": {
+      "hardReq": null,
+      "softReq": [
+        "拉开墓碑"
+      ]
+    },
+    "先见塞尔达": {
+      "hardReq": null,
+      "softReq": [
+        "先见塞尔达"
+      ]
+    },
+    "见塞尔达公主并拿英帕推荐后开业": {
+      "hardReq": null,
+      "softReq": [
+        "先见塞尔达公主并拿英帕推荐"
+      ]
+    },
+    "潜入城堡": {
+      "hardReq": null,
+      "softReq": [
+        "潜入海拉鲁城堡"
+      ]
+    },
+    "潜水小游戏": {
+      "hardReq": null,
+      "softReq": [
+        "潜水小游戏"
+      ]
+    },
+    "通关主线": {
+      "hardReq": null,
+      "softReq": [
+        "通关主线"
+      ]
+    },
+    "集齐三精灵石，能进入万魔殿": {
+      "hardReq": null,
+      "softReq": [
+        "集齐三精灵石"
+      ]
+    },
+    "打倒五座神殿头目": {
+      "hardReq": null,
+      "softReq": [
+        "打倒五座神殿头目"
+      ]
+    },
+    "六贤者全部觉醒": {
+      "hardReq": null,
+      "softReq": [
+        "六贤者全部觉醒"
+      ]
+    },
+    "成年 + 六贤者": {
+      "hardReq": null,
+      "softReq": [
+        "成年",
+        "六贤者全部觉醒"
+      ]
+    },
+    "救出四名木匠": {
+      "hardReq": null,
+      "softReq": [
+        "救出四名木匠"
+      ]
+    },
+    "先拿到丹培的掘墓之旅": {
+      "hardReq": null,
+      "softReq": [
+        "先拿到丹培的掘墓之旅"
+      ]
+    },
+    "成年 + 世界最速跑腿链": {
+      "hardReq": null,
+      "softReq": [
+        "成年",
+        "完成大鼓隆跑腿链"
+      ]
+    },
+    "大魄 ×10": {
+      "hardReq": null,
+      "softReq": [
+        "售出大魄 ×10"
+      ]
+    },
+    "黄金骷髅蜘蛛讨伐证明": {
+      "hardReq": null,
+      "softReq": [
+        "收集黄金骷髅蜘蛛讨伐证明"
+      ]
+    },
+    "黄金骷髅蜘蛛徽章 ×50": {
+      "hardReq": null,
+      "softReq": [
+        "黄金骷髅蜘蛛徽章 ×50"
+      ]
+    },
+    "10 枚徽章": {
+      "hardReq": null,
+      "softReq": [
+        "黄金骷髅蜘蛛徽章 ×10"
+      ]
+    },
+    "30 枚徽章": {
+      "hardReq": null,
+      "softReq": [
+        "黄金骷髅蜘蛛徽章 ×30"
+      ]
+    },
+    "卢比": {
+      "hardReq": null,
+      "softReq": [
+        "需要卢比"
+      ]
+    },
+    "5 卢比": {
+      "hardReq": null,
+      "softReq": [
+        "5 卢比"
+      ]
+    },
+    "10 卢比": {
+      "hardReq": null,
+      "softReq": [
+        "10 卢比"
+      ]
+    },
+    "10 卢比/局": {
+      "hardReq": null,
+      "softReq": [
+        "10 卢比/局"
+      ]
+    },
+    "10 卢比/颗": {
+      "hardReq": null,
+      "softReq": [
+        "10 卢比/颗"
+      ]
+    },
+    "20 卢比": {
+      "hardReq": null,
+      "softReq": [
+        "20 卢比"
+      ]
+    },
+    "20 卢比 · 幼年": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "20 卢比"
+      ]
+    },
+    "20 卢比/局": {
+      "hardReq": null,
+      "softReq": [
+        "20 卢比/局"
+      ]
+    },
+    "20 卢比/次": {
+      "hardReq": null,
+      "softReq": [
+        "20 卢比/次"
+      ]
+    },
+    "30 卢比/局": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局"
+      ]
+    },
+    "40 卢比": {
+      "hardReq": null,
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "40 卢比（买德库盾）": {
+      "hardReq": null,
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "幼年 · 10 卢比": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "10 卢比"
+      ]
+    },
+    "幼年 · 20 卢比": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "20 卢比"
+      ]
+    },
+    "幼年 · 卢比（首颗 10 卢比）": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "首颗 10 卢比"
+      ]
+    },
+    "幼年 · 夜晚 18:00-21:00 · 10 卢比/次": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚 18:00-21:00",
+        "10 卢比/次"
+      ]
+    },
+    "幼年 · 夜晚 · 真实之镜 · 10 卢比": {
+      "hardReq": "lens",
+      "softReq": [
+        "幼年",
+        "夜晚",
+        "10 卢比"
+      ]
+    },
+    "幼年夜晚 18:00-21:00 · 卢比若干": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚 18:00-21:00",
+        "卢比若干"
+      ]
+    },
+    "卢比若干（30 卢比/局）": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局"
+      ]
+    },
+    "卓拉领地": {
+      "hardReq": null,
+      "softReq": [
+        "抵达卓拉领地"
+      ]
+    },
+    "幼年 + 魂之神殿": {
+      "hardReq": null,
+      "softReq": [
+        "幼年进入魂之神殿"
+      ]
+    },
+    "幼年需停住滚动鼓隆打开店门 / 成年直接营业": {
+      "hardReq": null,
+      "softReq": [
+        "幼年需停住滚动鼓隆"
+      ]
+    },
+    "露朵的信": {
+      "hardReq": null,
+      "softReq": [
+        "需持有露朵的信"
+      ]
+    },
+    "奇怪蘑菇（大鼓隆剑交易链）": {
+      "hardReq": null,
+      "softReq": [
+        "大鼓隆剑交易链：奇怪蘑菇"
+      ]
+    },
+    "建议耐火服（或快进快出）": {
+      "hardReq": null,
+      "softReq": [
+        "推荐耐火服（或快进快出）"
+      ]
+    },
+    "太阳之歌（推荐）": {
+      "hardReq": null,
+      "softReq": [
+        "推荐太阳之歌切昼夜"
+      ]
+    },
+    "推荐成年完成丹培赛跑后顺路拿": {
+      "hardReq": null,
+      "softReq": [
+        "推荐成年完成丹培赛跑后顺路拿"
+      ]
+    },
+    "咕咕鸡（幼年）": {
+      "hardReq": null,
+      "softReq": [
+        "需借用咕咕鸡"
+      ]
+    },
+    "幼年先教，成年后用同一曲调": {
+      "hardReq": null,
+      "softReq": [
+        "幼年先教稻草人，成年再奏"
+      ]
+    },
+    "咕咕鸡（幼年）或 钩索（成年）": {
+      "hardReq": {
+        "byEra": {
+          "child": null,
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": [
+        "幼年可借咕咕鸡滑翔"
+      ]
+    },
+    "成年（推荐先拿钩索，可用长靴加速）": {
+      "hardReq": null,
+      "softReq": [
+        "成年",
+        "推荐先拿钩索"
+      ]
+    },
+    "30 卢比/局 / [[KI-002|炸弹袋]]": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局",
+        "或拥有炸弹袋"
+      ]
+    },
+    "炸弹（或炸弹花）": {
+      "hardReq": null,
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "炸弹（或幼年多东哥自爆）": {
+      "hardReq": null,
+      "softReq": [
+        "可用炸弹袋或场内炸弹花/多东哥自爆"
+      ]
+    },
+    "炸弹袋 / 炸弹花 · 德库盾或海利亚盾": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield",
+          "mirror_shield"
+        ]
+      },
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "炸弹袋（或多东哥洞窟炸弹花） · 德库木棒": {
+      "hardReq": "deku_stick",
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "德库木棒若干": {
+      "hardReq": "deku_stick",
+      "softReq": []
+    },
+    "[[mask-truth|获取真实面具]] / 陶笛演奏": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "[[song-storms|暴风雨之歌]]": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "[[song-sun|太阳之歌]]": {
+      "hardReq": "song_sun",
+      "softReq": []
+    },
+    "[[song-storms|暴风雨之歌]] / [[KI-001|真实之镜]]": {
+      "hardReq": {
+        "any": [
+          "song_storms",
+          "lens"
+        ]
+      },
+      "softReq": []
+    },
+    "[[song-storms|暴风雨之歌]] / [[song-time|时之歌]]": {
+      "hardReq": {
+        "any": [
+          "song_storms",
+          "song_time"
+        ]
+      },
+      "softReq": []
+    },
+    "[[song-storms|暴风雨之歌]] / 炸弹": {
+      "hardReq": {
+        "any": [
+          "song_storms",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "[[song-time|时之歌]] / 炸弹": {
+      "hardReq": {
+        "any": [
+          "song_time",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "幼年林克 / [[song-storms|暴风雨之歌]] / 炸弹": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可进",
+        "或用暴风雨之歌/炸弹"
+      ]
+    },
+    "幼年林克 / 炸弹": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可进",
+        "或用炸弹"
+      ]
+    },
+    "幼年 · 骷髅面具 / 真实面具": {
+      "hardReq": {
+        "any": [
+          "mask_skull",
+          "mask_truth"
+        ]
+      },
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "幼年林克 / [[mask-skull|骷髅面具]] / [[mask-truth|真实面具]]": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可直接进入（或戴面具）"
+      ]
+    },
+    "回旋镖": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "钩索": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "长钩索": {
+      "hardReq": "longshot",
+      "softReq": []
+    },
+    "钩索 / 长钩索": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "长钩索 / 钩索": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "长钩索或伊波娜过桥": {
+      "hardReq": {
+        "any": [
+          "longshot",
+          "epona"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "长钩索或过河道具": {
+      "hardReq": "longshot",
+      "softReq": [
+        "或用其他过河方式"
+      ]
+    },
+    "长钩索（或魔法豆）": {
+      "hardReq": {
+        "any": [
+          "longshot",
+          "magic_bean"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "成年（长钩索/伊波娜过断桥）": {
+      "hardReq": {
+        "any": [
+          "longshot",
+          "epona"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "搭山顶猫头鹰 或 长钩索": {
+      "hardReq": {
+        "byEra": {
+          "child": null,
+          "adult": "longshot"
+        }
+      },
+      "softReq": [
+        "幼年可搭山顶猫头鹰"
+      ]
+    },
+    "妖精弹弓": {
+      "hardReq": "slingshot",
+      "softReq": []
+    },
+    "弹弓": {
+      "hardReq": "slingshot",
+      "softReq": []
+    },
+    "弹弓或回旋镖": {
+      "hardReq": {
+        "any": [
+          "slingshot",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "妖精弹弓或回旋镖": {
+      "hardReq": {
+        "any": [
+          "slingshot",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "回旋镖或弹弓": {
+      "hardReq": {
+        "any": [
+          "boomerang",
+          "slingshot"
+        ]
+      },
+      "softReq": []
+    },
+    "回旋镖或钩索": {
+      "hardReq": {
+        "byEra": {
+          "child": "boomerang",
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": []
+    },
+    "钩索（或回旋镖）": {
+      "hardReq": {
+        "byEra": {
+          "child": "boomerang",
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": []
+    },
+    "妖精弹弓 · 德库木棒（推荐）": {
+      "hardReq": "slingshot",
+      "softReq": [
+        "推荐德库木棒"
+      ]
+    },
+    "妖精弹弓 · 鼓隆手环": {
+      "hardReq": {
+        "all": [
+          "slingshot",
+          "goron_bracelet"
+        ]
+      },
+      "softReq": []
+    },
+    "幼年 · 妖精弹弓 · 20 卢比": {
+      "hardReq": "slingshot",
+      "softReq": [
+        "幼年",
+        "20 卢比"
+      ]
+    },
+    "魔法豆": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "魔法豆（首颗 10 卢比）": {
+      "hardReq": "magic_bean",
+      "softReq": [
+        "首颗 10 卢比"
+      ]
+    },
+    "魔法豆（幼年种）": {
+      "hardReq": "magic_bean",
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "魔法豆（幼年种） · 火之波丽露舞曲": {
+      "hardReq": {
+        "all": [
+          "magic_bean",
+          "song_bolero"
+        ]
+      },
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "魔法豆（幼年种） · 钩索": {
+      "hardReq": {
+        "all": [
+          "magic_bean",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "魔法豆（幼年种） · 魂之慰灵曲": {
+      "hardReq": {
+        "all": [
+          "magic_bean",
+          "song_requiem"
+        ]
+      },
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "空瓶装虫": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "咕咕鸡 · 空瓶装虫": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需借咕咕鸡",
+        "需在瓶内装虫"
+      ]
+    },
+    "稻草人之歌 · 钩索": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "稻草人之歌 · 长钩索": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "成年 · 稻草人之歌 · 钩索": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "炸弹": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 / 百万吨大锤": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 / 百万吨大锤 / 10 卢比": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": [
+        "10 卢比"
+      ]
+    },
+    "炸弹 / 百万吨大锤 / 40 卢比": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "炸弹 / 百万吨大锤 / [[song-epona|伊波娜之歌]]": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer",
+          "song_epona"
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 / 百万吨大锤 / 火系手段": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer",
+          "dins_fire",
+          "fire_arrow"
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 / 百万吨大锤 / 铁靴或金色鳞片": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu",
+              "hammer"
+            ]
+          },
+          {
+            "any": [
+              "iron_boots",
+              "gold_scale"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 / 银手套": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "silver_gauntlets"
+        ]
+      },
+      "softReq": []
+    },
+    "银手套 / 炸弹": {
+      "hardReq": {
+        "any": [
+          "silver_gauntlets",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 · 钩索": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 · 回旋镖或钩索": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "byEra": {
+              "child": "boomerang",
+              "adult": {
+                "any": [
+                  "hookshot",
+                  "longshot"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 · 火焰（迪荧之火/木棒） · 回旋镖或钩索": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "any": [
+              "dins_fire",
+              "fire_arrow",
+              "deku_stick"
+            ]
+          },
+          {
+            "byEra": {
+              "child": "boomerang",
+              "adult": {
+                "any": [
+                  "hookshot",
+                  "longshot"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹 · 重铁靴或金色鳞片": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "any": [
+              "iron_boots",
+              "gold_scale"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "炸弹（或万吨锤） · 100 卢比 · 盾牌": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu",
+              "hammer"
+            ]
+          },
+          {
+            "any": [
+              "deku_shield",
+              "hylian_shield",
+              "mirror_shield"
+            ]
+          }
+        ]
+      },
+      "softReq": [
+        "100 卢比"
+      ]
+    },
+    "炸弹 · 塞尔达摇篮曲 · 25 卢比": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "25 卢比"
+      ]
+    },
+    "炸弹 · 塞尔达摇篮曲 · 50 卢比": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "50 卢比"
+      ]
+    },
+    "炸弹 · 塞尔达摇篮曲 · 100 卢比": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "100 卢比"
+      ]
+    },
+    "炸弹 · 塞尔达摇篮曲 · 300 卢比": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "300 卢比"
+      ]
+    },
+    "百万吨大锤": {
+      "hardReq": "hammer",
+      "softReq": []
+    },
+    "百万吨大锤 · 塞尔达摇篮曲 · 200 卢比": {
+      "hardReq": {
+        "all": [
+          "hammer",
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "200 卢比"
+      ]
+    },
+    "百万吨大锤 · 耐火服（鼓隆服）": {
+      "hardReq": {
+        "all": [
+          "hammer",
+          "goron_tunic"
+        ]
+      },
+      "softReq": []
+    },
+    "真实之镜": {
+      "hardReq": "lens",
+      "softReq": []
+    },
+    "真实之镜 · 小钥匙": {
+      "hardReq": "lens",
+      "softReq": [
+        "需迷宫小钥匙"
+      ]
+    },
+    "真实之镜 · 回旋镖": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "真实之镜 · 浮空靴": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "hover_boots"
+        ]
+      },
+      "softReq": []
+    },
+    "真实之镜 · 长钩索": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "真实之镜 · 妖精之弓 · 浮空靴（推荐）": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "bow"
+        ]
+      },
+      "softReq": [
+        "推荐浮空靴"
+      ]
+    },
+    "真实之镜（推荐） · 浮空靴": {
+      "hardReq": "hover_boots",
+      "softReq": [
+        "推荐真实之镜"
+      ]
+    },
+    "真实之镜（井底取得） · 10 卢比 · 夜晚": {
+      "hardReq": "lens",
+      "softReq": [
+        "10 卢比",
+        "夜晚"
+      ]
+    },
+    "银手套 · 长钩索 · 真实之镜（推荐）": {
+      "hardReq": {
+        "all": [
+          "silver_gauntlets",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐真实之镜"
+      ]
+    },
+    "长钩索 · 真实之镜（推荐）": {
+      "hardReq": "longshot",
+      "softReq": [
+        "推荐真实之镜"
+      ]
+    },
+    "真实面具": {
+      "hardReq": "mask_truth",
+      "softReq": []
+    },
+    "重铁靴 · 长钩索": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "长钩索 · 重铁靴": {
+      "hardReq": {
+        "all": [
+          "longshot",
+          "iron_boots"
+        ]
+      },
+      "softReq": []
+    },
+    "重铁靴 · 炸弹": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "重铁靴 · 钩索": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "重铁靴 · 卓拉服（推荐）": {
+      "hardReq": "iron_boots",
+      "softReq": [
+        "推荐卓拉服"
+      ]
+    },
+    "金色鳞片（钓鱼池）": {
+      "hardReq": "gold_scale",
+      "softReq": []
+    },
+    "金手套 · 大人钱包（500） · 塞尔达摇篮曲 · 500 卢比": {
+      "hardReq": {
+        "all": [
+          "golden_gauntlets",
+          "wallet_adult",
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "500 卢比"
+      ]
+    },
+    "镜盾 · 长钩索": {
+      "hardReq": {
+        "all": [
+          "mirror_shield",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "蓝色火焰 · 钩索": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "需用空瓶取蓝色火焰"
+      ]
+    },
+    "钩索 · 妖精之弓": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          },
+          "bow"
+        ]
+      },
+      "softReq": []
+    },
+    "钩索 或 妖精之弓": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot",
+          "bow"
+        ]
+      },
+      "softReq": []
+    },
+    "妖精之弓 / 钩索": {
+      "hardReq": {
+        "any": [
+          "bow",
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "钩索 · 妖精之弓（推荐）": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐妖精之弓"
+      ]
+    },
+    "弓": {
+      "hardReq": "bow",
+      "softReq": []
+    },
+    "弓 + 伊波娜": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "epona"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "弓 + 真实眼镜": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "lens"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "妖精之弓 · 大师之剑": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "master_sword"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "成年 · 妖精之弓 · 20 卢比": {
+      "hardReq": "bow",
+      "softReq": [
+        "成年",
+        "20 卢比"
+      ]
+    },
+    "成年 · 伊波娜 · 妖精之弓 · 空瓶": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "成年 · 弓 + 伊波娜 + 空瓶": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "epona",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "格鲁德许可证 · 伊波娜 · 妖精之弓 · 30 卢比": {
+      "hardReq": {
+        "all": [
+          "gerudo_pass",
+          "epona",
+          "bow"
+        ]
+      },
+      "softReq": [
+        "成年",
+        "30 卢比"
+      ]
+    },
+    "格鲁德许可证 · 长钩索": {
+      "hardReq": {
+        "all": [
+          "gerudo_pass",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "格鲁德许可证 · 30 卢比（重制版） · 推荐拿齐成年道具": {
+      "hardReq": "gerudo_pass",
+      "softReq": [
+        "成年",
+        "30 卢比",
+        "推荐拿齐成年道具"
+      ]
+    },
+    "成年 + 伊波娜之歌": {
+      "hardReq": "song_epona",
+      "softReq": [
+        "成年"
+      ]
+    },
+    "成年 · 伊波娜之歌 · 10~50 卢比": {
+      "hardReq": "song_epona",
+      "softReq": [
+        "成年",
+        "10~50 卢比"
+      ]
+    },
+    "先取得妖精之笛": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "妖精之笛 / 时之笛": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "幼年 · 妖精之笛/时之笛": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "6 首非传送曲": {
+      "hardReq": {
+        "all": [
+          "song_zelda",
+          "song_epona",
+          "song_saria",
+          "song_sun",
+          "song_time",
+          "song_storms"
+        ]
+      },
+      "softReq": []
+    },
+    "幼年 · 6 首非传送曲": {
+      "hardReq": {
+        "all": [
+          "song_zelda",
+          "song_epona",
+          "song_saria",
+          "song_sun",
+          "song_time",
+          "song_storms"
+        ]
+      },
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "塞尔达摇篮曲": {
+      "hardReq": "song_zelda",
+      "softReq": []
+    },
+    "莎莉亚之歌": {
+      "hardReq": "song_saria",
+      "softReq": []
+    },
+    "时之歌": {
+      "hardReq": "song_time",
+      "softReq": []
+    },
+    "时之歌 · 长钩索": {
+      "hardReq": {
+        "all": [
+          "song_time",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "暴风雨之歌 · 炸弹 · 回旋镖": {
+      "hardReq": {
+        "all": [
+          "song_storms",
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "暴风雨之歌（成年风车学完带回幼年）": {
+      "hardReq": "song_storms",
+      "softReq": [
+        "需成年风车学完带回幼年"
+      ]
+    },
+    "魂之慰灵曲 · 空瓶装虫": {
+      "hardReq": {
+        "all": [
+          "song_requiem",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "100 卢比 · 盾牌": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield",
+          "mirror_shield"
+        ]
+      },
+      "softReq": [
+        "100 卢比"
+      ]
+    }
+  },
+  "pinReqs": {
+    "HP-001": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield",
+          "mirror_shield"
+        ]
+      },
+      "softReq": [
+        "100 卢比"
+      ]
+    },
+    "HP-002": {
+      "hardReq": {
+        "all": [
+          "magic_bean",
+          "song_bolero"
+        ]
+      },
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "HP-003": {
+      "hardReq": null,
+      "softReq": [
+        "推荐耐火服（或快进快出）"
+      ]
+    },
+    "HP-004": {
+      "hardReq": "magic_bean",
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "HP-005": {
+      "hardReq": {
+        "all": [
+          "magic_bean",
+          "song_requiem"
+        ]
+      },
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "HP-006": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "HP-007": {
+      "hardReq": {
+        "all": [
+          "gerudo_pass",
+          "epona",
+          "bow"
+        ]
+      },
+      "softReq": [
+        "成年",
+        "30 卢比"
+      ]
+    },
+    "HP-008": {
+      "hardReq": {
+        "byEra": {
+          "child": null,
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": [
+        "幼年可借咕咕鸡滑翔"
+      ]
+    },
+    "HP-009": {
+      "hardReq": {
+        "byEra": {
+          "child": null,
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": [
+        "幼年可借咕咕鸡滑翔"
+      ]
+    },
+    "HP-010": {
+      "hardReq": "deku_stick",
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "HP-011": {
+      "hardReq": "magic_bean",
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "HP-012": {
+      "hardReq": null,
+      "softReq": [
+        "推荐太阳之歌切昼夜"
+      ]
+    },
+    "HP-013": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚 18:00-21:00",
+        "卢比若干"
+      ]
+    },
+    "HP-014": {
+      "hardReq": null,
+      "softReq": [
+        "成年",
+        "推荐先拿钩索"
+      ]
+    },
+    "HP-015": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "any": [
+              "iron_boots",
+              "gold_scale"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "HP-016": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu",
+              "hammer"
+            ]
+          },
+          {
+            "any": [
+              "deku_shield",
+              "hylian_shield",
+              "mirror_shield"
+            ]
+          }
+        ]
+      },
+      "softReq": [
+        "100 卢比"
+      ]
+    },
+    "HP-017": {
+      "hardReq": {
+        "byEra": {
+          "child": null,
+          "adult": "longshot"
+        }
+      },
+      "softReq": [
+        "幼年可搭山顶猫头鹰"
+      ]
+    },
+    "HP-018": {
+      "hardReq": {
+        "byEra": {
+          "child": null,
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": [
+        "幼年可借咕咕鸡滑翔"
+      ]
+    },
+    "HP-019": {
+      "hardReq": null,
+      "softReq": [
+        "推荐成年完成丹培赛跑后顺路拿"
+      ]
+    },
+    "HP-020": {
+      "hardReq": null,
+      "softReq": [
+        "黄金骷髅蜘蛛徽章 ×50"
+      ]
+    },
+    "HP-021": {
+      "hardReq": "gold_scale",
+      "softReq": []
+    },
+    "HP-022": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "20 卢比"
+      ]
+    },
+    "HP-023": {
+      "hardReq": "magic_bean",
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "HP-024": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可进入"
+      ]
+    },
+    "HP-025": {
+      "hardReq": "song_saria",
+      "softReq": []
+    },
+    "HP-026": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "HP-027": {
+      "hardReq": "lens",
+      "softReq": [
+        "10 卢比",
+        "夜晚"
+      ]
+    },
+    "HP-028": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚"
+      ]
+    },
+    "HP-029": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局"
+      ]
+    },
+    "HP-030": {
+      "hardReq": "deku_stick",
+      "softReq": []
+    },
+    "HP-031": {
+      "hardReq": "iron_boots",
+      "softReq": [
+        "推荐卓拉服"
+      ]
+    },
+    "HP-032": {
+      "hardReq": null,
+      "softReq": [
+        "成年期抵达卓拉之泉"
+      ]
+    },
+    "HP-033": {
+      "hardReq": null,
+      "softReq": [
+        "需借用咕咕鸡"
+      ]
+    },
+    "HP-034": {
+      "hardReq": "song_storms",
+      "softReq": [
+        "需成年风车学完带回幼年"
+      ]
+    },
+    "HP-035": {
+      "hardReq": null,
+      "softReq": [
+        "需借用咕咕鸡"
+      ]
+    },
+    "HP-036": {
+      "hardReq": {
+        "all": [
+          "song_zelda",
+          "song_epona",
+          "song_saria",
+          "song_sun",
+          "song_time",
+          "song_storms"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-001": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-003": {
+      "hardReq": null,
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "GS-004": {
+      "hardReq": "hammer",
+      "softReq": []
+    },
+    "GS-005": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-006": {
+      "hardReq": "hammer",
+      "softReq": []
+    },
+    "GS-007": {
+      "hardReq": {
+        "all": [
+          "song_requiem",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-008": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-009": {
+      "hardReq": {
+        "any": [
+          "longshot",
+          "magic_bean"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-010": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-011": {
+      "hardReq": "longshot",
+      "softReq": []
+    },
+    "GS-012": {
+      "hardReq": {
+        "all": [
+          "gerudo_pass",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-013": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需借咕咕鸡",
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-014": {
+      "hardReq": {
+        "any": [
+          "longshot",
+          "epona"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-015": {
+      "hardReq": "longshot",
+      "softReq": []
+    },
+    "GS-016": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-017": {
+      "hardReq": null,
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "GS-018": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-019": {
+      "hardReq": {
+        "byEra": {
+          "child": "boomerang",
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": []
+    },
+    "GS-020": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-021": {
+      "hardReq": "longshot",
+      "softReq": [
+        "或用其他过河方式"
+      ]
+    },
+    "GS-022": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-023": {
+      "hardReq": {
+        "all": [
+          "song_storms",
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-024": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-025": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "any": [
+              "dins_fire",
+              "fire_arrow",
+              "deku_stick"
+            ]
+          },
+          {
+            "byEra": {
+              "child": "boomerang",
+              "adult": {
+                "any": [
+                  "hookshot",
+                  "longshot"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GS-026": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "byEra": {
+              "child": "boomerang",
+              "adult": {
+                "any": [
+                  "hookshot",
+                  "longshot"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GS-027": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-028": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-029": {
+      "hardReq": {
+        "any": [
+          "slingshot",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-030": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-031": {
+      "hardReq": {
+        "any": [
+          "slingshot",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-032": {
+      "hardReq": {
+        "any": [
+          "slingshot",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-033": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-034": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-035": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-036": {
+      "hardReq": "longshot",
+      "softReq": []
+    },
+    "GS-037": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-038": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GS-039": {
+      "hardReq": {
+        "byEra": {
+          "child": "boomerang",
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": []
+    },
+    "GS-040": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-041": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-042": {
+      "hardReq": {
+        "byEra": {
+          "child": "boomerang",
+          "adult": {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        }
+      },
+      "softReq": []
+    },
+    "GS-043": {
+      "hardReq": {
+        "any": [
+          "boomerang",
+          "slingshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-044": {
+      "hardReq": {
+        "all": [
+          "magic_bean",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": [
+        "需幼年提前种下"
+      ]
+    },
+    "GS-045": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-046": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-047": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-048": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-049": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-050": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-051": {
+      "hardReq": {
+        "all": [
+          "silver_gauntlets",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐真实之镜"
+      ]
+    },
+    "GS-052": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GS-053": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-054": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-055": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-056": {
+      "hardReq": "bottle",
+      "softReq": [
+        "需在瓶内装虫"
+      ]
+    },
+    "GS-057": {
+      "hardReq": "lens",
+      "softReq": [
+        "需迷宫小钥匙"
+      ]
+    },
+    "GS-058": {
+      "hardReq": "lens",
+      "softReq": [
+        "需迷宫小钥匙"
+      ]
+    },
+    "GS-059": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "boomerang"
+        ]
+      },
+      "softReq": []
+    },
+    "BS-001": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield",
+          "mirror_shield"
+        ]
+      },
+      "softReq": [
+        "可用炸弹袋或场内炸弹花"
+      ]
+    },
+    "GS-060": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-061": {
+      "hardReq": null,
+      "softReq": [
+        "可用炸弹袋或场内炸弹花/多东哥自爆"
+      ]
+    },
+    "GS-062": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-063": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-064": {
+      "hardReq": {
+        "all": [
+          "slingshot",
+          "goron_bracelet"
+        ]
+      },
+      "softReq": []
+    },
+    "BS-002": {
+      "hardReq": {
+        "all": [
+          "hammer",
+          "goron_tunic"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-065": {
+      "hardReq": "song_time",
+      "softReq": []
+    },
+    "GS-066": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GS-067": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-068": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GS-069": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "BS-003": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "master_sword"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-070": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-071": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-072": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot",
+          "bow"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-073": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          },
+          "bow"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-074": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-075": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-076": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "需用空瓶取蓝色火焰"
+      ]
+    },
+    "GS-077": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-078": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-079": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-080": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "BS-004": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-081": {
+      "hardReq": {
+        "any": [
+          "boomerang",
+          "slingshot"
+        ]
+      },
+      "softReq": []
+    },
+    "BS-005": {
+      "hardReq": "slingshot",
+      "softReq": [
+        "推荐德库木棒"
+      ]
+    },
+    "GS-082": {
+      "hardReq": "slingshot",
+      "softReq": []
+    },
+    "GS-083": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-084": {
+      "hardReq": "slingshot",
+      "softReq": []
+    },
+    "GS-085": {
+      "hardReq": "slingshot",
+      "softReq": []
+    },
+    "BS-006": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "bow"
+        ]
+      },
+      "softReq": [
+        "推荐浮空靴"
+      ]
+    },
+    "GS-086": {
+      "hardReq": "longshot",
+      "softReq": [
+        "推荐真实之镜"
+      ]
+    },
+    "GS-087": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-088": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "hover_boots"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-089": {
+      "hardReq": "lens",
+      "softReq": []
+    },
+    "GS-090": {
+      "hardReq": {
+        "all": [
+          "lens",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-091": {
+      "hardReq": {
+        "all": [
+          "song_time",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GS-092": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-093": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "BS-007": {
+      "hardReq": {
+        "all": [
+          "mirror_shield",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-094": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-095": {
+      "hardReq": "boomerang",
+      "softReq": []
+    },
+    "GS-096": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GS-097": {
+      "hardReq": {
+        "all": [
+          "longshot",
+          "iron_boots"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-098": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "GS-099": {
+      "hardReq": {
+        "all": [
+          "iron_boots",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "BS-008": {
+      "hardReq": "longshot",
+      "softReq": []
+    },
+    "GS-100": {
+      "hardReq": "longshot",
+      "softReq": []
+    },
+    "GF-001": {
+      "hardReq": {
+        "all": [
+          "hammer",
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "200 卢比"
+      ]
+    },
+    "GF-002": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "25 卢比"
+      ]
+    },
+    "GF-003": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "300 卢比"
+      ]
+    },
+    "GF-004": {
+      "hardReq": {
+        "all": [
+          "golden_gauntlets",
+          "wallet_adult",
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "500 卢比"
+      ]
+    },
+    "DG-001": {
+      "hardReq": "gerudo_pass",
+      "softReq": [
+        "成年",
+        "30 卢比",
+        "推荐拿齐成年道具"
+      ]
+    },
+    "MG-001": {
+      "hardReq": {
+        "all": [
+          "gerudo_pass",
+          "epona",
+          "bow"
+        ]
+      },
+      "softReq": [
+        "成年",
+        "30 卢比"
+      ]
+    },
+    "IT-001": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐妖精之弓"
+      ]
+    },
+    "IT-002": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐妖精之弓"
+      ]
+    },
+    "IT-003": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐妖精之弓"
+      ]
+    },
+    "IT-004": {
+      "hardReq": {
+        "any": [
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": [
+        "推荐妖精之弓"
+      ]
+    },
+    "MG-002": {
+      "hardReq": {
+        "any": [
+          "longshot",
+          "epona"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "SH-001": {
+      "hardReq": null,
+      "softReq": [
+        "幼年需停住滚动鼓隆"
+      ]
+    },
+    "MG-003": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "MG-004": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚 18:00-21:00",
+        "10 卢比/次"
+      ]
+    },
+    "GF-005": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "50 卢比"
+      ]
+    },
+    "SH-002": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "SH-003": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "MG-005": {
+      "hardReq": "bow",
+      "softReq": [
+        "成年",
+        "20 卢比"
+      ]
+    },
+    "IT-005": {
+      "hardReq": null,
+      "softReq": [
+        "收集黄金骷髅蜘蛛讨伐证明"
+      ]
+    },
+    "SH-004": {
+      "hardReq": null,
+      "softReq": [
+        "大鼓隆剑交易链：奇怪蘑菇"
+      ]
+    },
+    "SH-005": {
+      "hardReq": null,
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "MG-006": {
+      "hardReq": null,
+      "softReq": [
+        "20 卢比"
+      ]
+    },
+    "MG-007": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "10 卢比"
+      ]
+    },
+    "MG-008": {
+      "hardReq": "song_epona",
+      "softReq": [
+        "成年",
+        "10~50 卢比"
+      ]
+    },
+    "MG-009": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "MG-010": {
+      "hardReq": {
+        "any": [
+          "mask_skull",
+          "mask_truth"
+        ]
+      },
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "SH-006": {
+      "hardReq": null,
+      "softReq": [
+        "先见塞尔达公主并拿英帕推荐"
+      ]
+    },
+    "SH-007": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "夜晚"
+      ]
+    },
+    "SH-008": {
+      "hardReq": null,
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "SH-009": {
+      "hardReq": null,
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "MG-011": {
+      "hardReq": "slingshot",
+      "softReq": [
+        "幼年",
+        "20 卢比"
+      ]
+    },
+    "MG-012": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局",
+        "或拥有炸弹袋"
+      ]
+    },
+    "MG-013": {
+      "hardReq": "lens",
+      "softReq": [
+        "幼年",
+        "夜晚",
+        "10 卢比"
+      ]
+    },
+    "SH-010": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "epona",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "SH-011": {
+      "hardReq": null,
+      "softReq": [
+        "抵达卓拉领地"
+      ]
+    },
+    "MG-014": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "20 卢比"
+      ]
+    },
+    "GF-006": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu"
+            ]
+          },
+          "song_zelda"
+        ]
+      },
+      "softReq": [
+        "100 卢比"
+      ]
+    },
+    "MG-015": {
+      "hardReq": {
+        "all": [
+          "song_zelda",
+          "song_epona",
+          "song_saria",
+          "song_sun",
+          "song_time",
+          "song_storms"
+        ]
+      },
+      "softReq": [
+        "幼年"
+      ]
+    },
+    "SH-012": {
+      "hardReq": null,
+      "softReq": [
+        "幼年",
+        "首颗 10 卢比"
+      ]
+    },
+    "GR-001": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-002": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-001": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-002": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "WP-001": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GR-003": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer",
+          "song_epona"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-004": {
+      "hardReq": {
+        "any": [
+          "song_storms",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-003": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-004": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-005": {
+      "hardReq": {
+        "any": [
+          "silver_gauntlets",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-005": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "WP-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GR-006": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GR-007": {
+      "hardReq": {
+        "any": [
+          "song_storms",
+          "lens"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-008": {
+      "hardReq": {
+        "any": [
+          "silver_gauntlets",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-006": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-009": {
+      "hardReq": {
+        "any": [
+          "song_time",
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-007": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-008": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-010": {
+      "hardReq": null,
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GR-011": {
+      "hardReq": null,
+      "softReq": [
+        "拉开墓碑"
+      ]
+    },
+    "GR-012": {
+      "hardReq": null,
+      "softReq": [
+        "拉开墓碑"
+      ]
+    },
+    "GR-013": {
+      "hardReq": "song_sun",
+      "softReq": []
+    },
+    "ST-009": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "WP-003": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GR-014": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可进",
+        "或用暴风雨之歌/炸弹"
+      ]
+    },
+    "ST-010": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-011": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-012": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "BP-001": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-002": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-003": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-004": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-005": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-006": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-007": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-008": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-009": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "BP-010": {
+      "hardReq": {
+        "all": [
+          "epona",
+          "bow",
+          "bottle"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "GR-015": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer",
+          "dins_fire",
+          "fire_arrow"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-016": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-017": {
+      "hardReq": {
+        "all": [
+          {
+            "any": [
+              "bomb_bag",
+              "bombchu",
+              "hammer"
+            ]
+          },
+          {
+            "any": [
+              "iron_boots",
+              "gold_scale"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "GR-018": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可进",
+        "或用炸弹"
+      ]
+    },
+    "GR-019": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-020": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": [
+        "10 卢比"
+      ]
+    },
+    "GR-021": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer",
+          "dins_fire",
+          "fire_arrow"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-022": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-023": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-013": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-014": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-015": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-024": {
+      "hardReq": null,
+      "softReq": [
+        "自由跳入"
+      ]
+    },
+    "GR-025": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-016": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-017": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-026": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "ST-018": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-019": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-020": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-021": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-027": {
+      "hardReq": null,
+      "softReq": [
+        "幼年可直接进入（或戴面具）"
+      ]
+    },
+    "GR-028": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "GR-029": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-022": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-023": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-024": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-025": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-026": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-030": {
+      "hardReq": null,
+      "softReq": [
+        "自由跳入"
+      ]
+    },
+    "GR-031": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "hammer"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-032": {
+      "hardReq": {
+        "any": [
+          "song_storms",
+          "song_time"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-027": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-028": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-029": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-030": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "WP-004": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "GR-033": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "ST-031": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-032": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-033": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "GR-034": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "silver_gauntlets"
+        ]
+      },
+      "softReq": []
+    },
+    "GR-035": {
+      "hardReq": null,
+      "softReq": [
+        "自由跳入"
+      ]
+    },
+    "GR-036": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu",
+          "silver_gauntlets"
+        ]
+      },
+      "softReq": []
+    },
+    "ST-034": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-035": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-036": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "ST-037": {
+      "hardReq": {
+        "any": [
+          "mask_truth",
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": [
+        "戴真实面具读传闻，或吹陶笛触发"
+      ]
+    },
+    "CH-001": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-001": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-003": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-004": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-005": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-006": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-007": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-008": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-009": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-010": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-011": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-012": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-013": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-014": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-015": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-016": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-017": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-018": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-019": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-020": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-021": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-022": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-003": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-023": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-024": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-025": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-026": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-027": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-028": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-029": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-030": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-031": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-032": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-033": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-034": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-035": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "CH-036": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "CH-037": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-004": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-038": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-039": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-040": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-041": {
+      "hardReq": {
+        "any": [
+          "bow",
+          "hookshot",
+          "longshot"
+        ]
+      },
+      "softReq": []
+    },
+    "CH-042": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-043": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-044": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-005": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-045": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-046": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-047": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-048": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-049": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-006": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-050": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-051": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-052": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-007": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-053": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-054": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-055": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-056": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-057": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-008": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-058": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-059": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-060": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-009": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-061": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-062": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-063": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-064": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-065": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-066": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-010": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-067": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-068": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-069": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-070": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-071": {
+      "hardReq": "hover_boots",
+      "softReq": [
+        "推荐真实之镜"
+      ]
+    },
+    "CH-072": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-073": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-074": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-075": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-076": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-011": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-077": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-078": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-079": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-080": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-081": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-082": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-083": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-084": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-085": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-086": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-087": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-088": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-089": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-090": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-012": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-091": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-092": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-093": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-094": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-095": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-013": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-096": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-097": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-098": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-099": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "CH-100": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "KI-014": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-zelda": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-epona": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-saria": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-sun": {
+      "hardReq": "song_zelda",
+      "softReq": []
+    },
+    "song-time": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-storms": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-minuet": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-bolero": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-serenade": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-nocturne": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-requiem": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-prelude": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "song-scarecrow": {
+      "hardReq": null,
+      "softReq": [
+        "幼年先教稻草人，成年再奏"
+      ]
+    },
+    "bottle-potion": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "bottle-cucco": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "bottle-supercucco": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "bottle-ruto": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "bottle-poe": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "mask-keaton": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "mask-skull": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "mask-spooky": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "mask-bunny": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "mask-truth": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-emerald": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-ruby": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-sapphire": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-light": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-forest": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-fire": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-water": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-shadow": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "medal-spirit": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "owl-stone": {
+      "hardReq": null,
+      "softReq": [
+        "集齐三精灵石"
+      ]
+    },
+    "owl-silver": {
+      "hardReq": null,
+      "softReq": [
+        "打倒五座神殿头目"
+      ]
+    },
+    "owl-gold": {
+      "hardReq": null,
+      "softReq": [
+        "通关主线"
+      ]
+    },
+    "soil-zora-river": {
+      "hardReq": "magic_bean",
+      "softReq": [
+        "首颗 10 卢比"
+      ]
+    },
+    "soil-kokiri-shop": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-lostwood-bridge": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-lostwood-stage": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-graveyard-dampe": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-dodongo-entrance": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-crater-warp": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-lake-lab": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-gerudo-bridge": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "soil-spirit-entrance": {
+      "hardReq": "magic_bean",
+      "softReq": []
+    },
+    "ki-stick": {
+      "hardReq": null,
+      "softReq": [
+        "10 卢比"
+      ]
+    },
+    "ki-nut": {
+      "hardReq": null,
+      "softReq": [
+        "5 卢比"
+      ]
+    },
+    "ki-fairy-ocarina": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "ki-ocarina-time": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "ki-bombchu": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局"
+      ]
+    },
+    "ki-bean": {
+      "hardReq": null,
+      "softReq": [
+        "10 卢比/颗"
+      ]
+    },
+    "ki-hookshot": {
+      "hardReq": null,
+      "softReq": [
+        "先拿到丹培的掘墓之旅"
+      ]
+    },
+    "ki-fire-arrow": {
+      "hardReq": "bow",
+      "softReq": []
+    },
+    "ki-ice-arrow": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "lens"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "ki-light-arrow": {
+      "hardReq": null,
+      "softReq": [
+        "六贤者全部觉醒"
+      ]
+    },
+    "npc-dekutree": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-mido": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-saria": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-zelda": {
+      "hardReq": null,
+      "softReq": [
+        "潜入海拉鲁城堡"
+      ]
+    },
+    "npc-impa": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-malon": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-talon": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-ingo": {
+      "hardReq": "song_epona",
+      "softReq": [
+        "成年"
+      ]
+    },
+    "npc-dampe": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-ruto": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-kingzora": {
+      "hardReq": null,
+      "softReq": [
+        "需持有露朵的信"
+      ]
+    },
+    "npc-darunia": {
+      "hardReq": null,
+      "softReq": [
+        "先见塞尔达"
+      ]
+    },
+    "npc-nabooru": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-sheik": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-rauru": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-skullkid": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-mask-salesman": {
+      "hardReq": null,
+      "softReq": [
+        "需要卢比"
+      ]
+    },
+    "npc-poe-collector": {
+      "hardReq": null,
+      "softReq": [
+        "售出大魄 ×10"
+      ]
+    },
+    "npc-bombchu-merchant": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-biggoron": {
+      "hardReq": null,
+      "softReq": [
+        "成年",
+        "完成大鼓隆跑腿链"
+      ]
+    },
+    "npc-carpenter-boss": {
+      "hardReq": null,
+      "softReq": [
+        "救出四名木匠"
+      ]
+    },
+    "npc-kaepora": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "upg-wallet-500": {
+      "hardReq": null,
+      "softReq": [
+        "黄金骷髅蜘蛛徽章 ×10"
+      ]
+    },
+    "upg-wallet-1000": {
+      "hardReq": null,
+      "softReq": [
+        "黄金骷髅蜘蛛徽章 ×30"
+      ]
+    },
+    "upg-bombbag-30": {
+      "hardReq": {
+        "any": [
+          "bomb_bag",
+          "bombchu"
+        ]
+      },
+      "softReq": []
+    },
+    "upg-bombbag-40": {
+      "hardReq": null,
+      "softReq": [
+        "30 卢比/局"
+      ]
+    },
+    "upg-seed-40": {
+      "hardReq": null,
+      "softReq": [
+        "10 卢比/局"
+      ]
+    },
+    "upg-seed-50": {
+      "hardReq": "slingshot",
+      "softReq": []
+    },
+    "upg-quiver-40": {
+      "hardReq": null,
+      "softReq": [
+        "20 卢比/局"
+      ]
+    },
+    "upg-quiver-50": {
+      "hardReq": {
+        "all": [
+          "bow",
+          "epona"
+        ]
+      },
+      "softReq": [
+        "成年"
+      ]
+    },
+    "upg-stick-20": {
+      "hardReq": null,
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "upg-nut-30": {
+      "hardReq": null,
+      "softReq": [
+        "40 卢比"
+      ]
+    },
+    "upg-nut-40": {
+      "hardReq": "mask_truth",
+      "softReq": []
+    },
+    "upg-scale-silver": {
+      "hardReq": null,
+      "softReq": [
+        "潜水小游戏"
+      ]
+    },
+    "upg-scale-gold": {
+      "hardReq": null,
+      "softReq": [
+        "20 卢比/次"
+      ]
+    },
+    "upg-bracelet": {
+      "hardReq": null,
+      "softReq": [
+        "先见塞尔达"
+      ]
+    },
+    "upg-glove-silver": {
+      "hardReq": null,
+      "softReq": [
+        "幼年进入魂之神殿"
+      ]
+    },
+    "upg-glove-gold": {
+      "hardReq": null,
+      "softReq": [
+        "成年",
+        "六贤者全部觉醒"
+      ]
+    },
+    "HC-001": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-003": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-004": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-005": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-006": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-007": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "HC-008": {
+      "hardReq": null,
+      "softReq": []
+    }
+  }
+}

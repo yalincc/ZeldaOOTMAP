@@ -19,12 +19,23 @@ const (
 
 // SaveSnapshot 为前端 /save 接口返回的轻量只读存档摘要。
 type SaveSnapshot struct {
-	OK      bool     `json:"ok"`
-	Path    string   `json:"path,omitempty"`
-	Mtime   string   `json:"mtime,omitempty"`
-	GD32    []string `json:"gd32,omitempty"`
-	Actor64 []string `json:"actor64,omitempty"`
-	Error   string   `json:"error,omitempty"`
+	OK       bool              `json:"ok"`
+	Path     string            `json:"path,omitempty"`
+	Mtime    string            `json:"mtime,omitempty"`
+	GD32     []string          `json:"gd32,omitempty"`
+	GDValues map[string]uint32 `json:"gdValues,omitempty"`
+	Actor64  []string          `json:"actor64,omitempty"`
+	Error    string            `json:"error,omitempty"`
+}
+
+// 与 app/data/save_flags.js stats 对齐的 PlayerStatus.* 哈希
+var trackedStatHashes = map[uint32]bool{
+	0x31ab5580: true, // PlayerStatus.Life
+	0xfbe01da1: true, // PlayerStatus.MaxLife
+	0xa77921d7: true, // PlayerStatus.CurrentRupee
+	0x76b18200: true, // PlayerStatus.MP
+	0x12d63a97: true, // PlayerStatus.MPMax
+	0x61466c21: true, // PlayerStatus.DiveDepth
 }
 
 type SaveWatcher struct {
@@ -131,12 +142,16 @@ func parseProgressSav(buf []byte, path string, mtime time.Time) SaveSnapshot {
 	}
 
 	var gd32 []string
+	gdValues := make(map[string]uint32, len(trackedStatHashes))
 	var actorPtr int
 	for off := 0x28; off+8 <= endTable; off += 8 {
 		h := binary.LittleEndian.Uint32(buf[off : off+4])
 		v := binary.LittleEndian.Uint32(buf[off+4 : off+8])
 		if h == hashActorSetFlag {
 			actorPtr = int(v)
+		}
+		if trackedStatHashes[h] {
+			gdValues[fmt.Sprintf("%08x", h)] = v
 		}
 		if v != 0 {
 			gd32 = append(gd32, fmt.Sprintf("%08x", h))
@@ -153,11 +168,12 @@ func parseProgressSav(buf []byte, path string, mtime time.Time) SaveSnapshot {
 	}
 
 	return SaveSnapshot{
-		OK:      true,
-		Path:    path,
-		Mtime:   mtime.UTC().Format(time.RFC3339Nano),
-		GD32:    gd32,
-		Actor64: actor64,
+		OK:       true,
+		Path:     path,
+		Mtime:    mtime.UTC().Format(time.RFC3339Nano),
+		GD32:     gd32,
+		GDValues: gdValues,
+		Actor64:  actor64,
 	}
 }
 

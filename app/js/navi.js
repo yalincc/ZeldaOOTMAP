@@ -891,7 +891,11 @@
         stEl.textContent = "等待 ootnavi-pc (:8766)…";
       } else if (!naviState.lastPos || !naviState.lastPos.ok) {
         stEl.className = "navi-badge warn";
-        stEl.textContent = "已连服务 · 等待游戏 3D 画面";
+        if (naviState.lastPos && naviState.lastPos.source === "已关闭") {
+          stEl.textContent = "已连 OOTNavi · 请在桌面端点击开启定位";
+        } else {
+          stEl.textContent = "已连服务 · 等待游戏 3D 画面";
+        }
       } else {
         stEl.className = "navi-badge ok";
         var p = naviState.lastPos;
@@ -974,6 +978,9 @@
     var panel = $("naviPanel");
     if (!panel) return;
     naviState.panelOpen = force !== undefined ? !!force : panel.hidden;
+    if (naviState.panelOpen && window.OOT_RADAR && window.OOT_RADAR.togglePanel) {
+      window.OOT_RADAR.togglePanel(false);
+    }
     panel.hidden = !naviState.panelOpen;
     if (naviState.panelOpen && !naviState.enabled) {
       setEnabled(true);

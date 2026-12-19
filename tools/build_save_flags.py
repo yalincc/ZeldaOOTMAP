@@ -1,9 +1,15 @@
 # -*- coding: utf-8 -*-
 """Generate app/data/save_flags.js from official Switch 2 OoT RomFS.
 
-Maps ZeldaOOTMAP pin IDs to Switch 2 progress.sav identifiers:
+Maps ZeldaOOTMAP pin IDs, quests, capabilities, and player stats to Switch 2
+progress.sav identifiers:
   - actor64: 64-bit Banc Actor.Hash (hex string, stored in progress.sav 0xa3db7114 array)
   - gd32:    32-bit MurmurHash3_32(GameDataName, seed=0) (hex string, stored in 0x28..end_table)
+  - quests:  questKey -> { gd32?: string[], actor64?: string[], mode?: "any"|"all" }
+  - capabilities: capId -> { gd32: string[] }
+  - stats:   statKey -> 8-hex gd32 hash string
+
+All gd32 hashes are validated against GameDataList.Product.110.byml.zs when available.
 
 Outputs:
   - app/data/save_flags.js (window.OOT_SAVE_FLAGS)
@@ -16,6 +22,7 @@ import math
 import re
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +32,10 @@ sys.path.append(str(ROOT / "tools" / "_vendor"))
 import byml  # noqa: E402
 
 ROMFS = Path(r"F:\SWITCH2\ZeldaOOT-RomFS")
+GDL_PATH = Path(r"F:\SWITCH2\Longshot\LongshotLauncher-data\builds\stable\v3.2.0\romfs\GameData\GameDataList.Product.110.byml.zs")
+ZSDICT_PATH = ROOT / "tools" / "zsdict" / "zs.zsdic"
 PINS_JS = ROOT / "app" / "data" / "pins_data.js"
+QUESTS_JS = ROOT / "app" / "data" / "quests_data.js"
 OUT_JS = ROOT / "app" / "data" / "save_flags.js"
 
 
@@ -72,12 +82,56 @@ def load_pins() -> list[dict]:
     return json.loads(m.group(1))
 
 
+def load_quests() -> list[dict]:
+    txt = QUESTS_JS.read_text(encoding="utf-8")
+    m = re.search(r"window\.OOT_QUESTS\s*=\s*(\[.*\]);", txt, re.S)
+    if not m:
+        raise RuntimeError("Cannot parse window.OOT_QUESTS from quests_data.js")
+    return json.loads(m.group(1))
+
+
+def load_valid_gdl_hashes() -> tuple[set[int], set[int]] | tuple[None, None]:
+    if not GDL_PATH.exists() or not ZSDICT_PATH.exists():
+        return None, None
+    from compression import zstd
+    dic = zstd.ZstdDict(ZSDICT_PATH.read_bytes())
+    raw = zstd.decompress(GDL_PATH.read_bytes(), zstd_dict=dic)
+    gdl = byml.Byml(raw).parse()
+    h32: set[int] = set()
+    h64: set[int] = set()
+    for sec_name, lst in gdl.get("Data", {}).items():
+        if not isinstance(lst, list):
+            continue
+        if sec_name == "Bool64bitKey":
+            for item in lst:
+                if isinstance(item, dict) and "Hash" in item:
+                    h64.add(int(item["Hash"]))
+        else:
+            for item in lst:
+                if isinstance(item, dict) and "Hash" in item:
+                    h32.add(int(item["Hash"]) & 0xFFFFFFFF)
+    return h32, h64
+
+
 def main() -> None:
     pins = load_pins()
+    quests = load_quests()
     pin_by_id = {p["id"]: p for p in pins}
+    quest_keys = {q["key"] for q in quests}
+    valid_h32, valid_h64 = load_valid_gdl_hashes()
+    if valid_h32 is not None:
+        print(f"Loaded GameDataList validator: h32={len(valid_h32)}, bool64={len(valid_h64)}")
 
     actor64: dict[str, list[str]] = {}
     gd32: dict[str, list[str]] = {}
+    skipped_gd: list[str] = []
+
+    def is_valid_gd(name: str) -> bool:
+        if not name:
+            return False
+        if valid_h32 is None:
+            return True
+        return murmur3_32(name.encode("utf-8"), 0) in valid_h32
 
     def add_actor64(h: int, pid: str) -> None:
         if not h or pid not in pin_by_id:
@@ -89,6 +143,9 @@ def main() -> None:
 
     def add_gd32(name: str, pid: str) -> None:
         if not name or pid not in pin_by_id:
+            return
+        if not is_valid_gd(name):
+            skipped_gd.append(f"{pid}:{name}")
             return
         h = murmur3_32(name.encode("utf-8"), 0)
         k = f"{h:08x}"
@@ -278,28 +335,43 @@ def main() -> None:
         "upg-glove-silver": ["IsGet.Armor_Adult_Gauntlet_Silver", "IsGet.Item_Gauntlet_Silver"],
         "upg-glove-gold": ["IsGet.Armor_Adult_Gauntlet_Gold", "IsGet.Item_Gauntlet_Gold"],
         # Key Items
-        "KI-001": ["IsGet.Armor_Adult_GlassTruth", "IsGet.Armor_Child_GlassTruth", "IsGet.Item_GlassTruth"],
+        "KI-001": ["IsGet.Armor_GlassTruth"],
         "KI-002": ["IsGet.Item_BombBag_Small"],
-        "KI-004": ["IsGet.Weapon_Hammer", "IsGet.Item_Hammer"],
-        "KI-005": ["IsGet.Weapon_Range_Bow", "IsGet.Item_Range_Bow", "IsGet.Pouch_Range_BowAndArrow_Normal"],
-        "KI-007": ["IsGet.Armor_Adult_HeavyBoot", "IsGet.Item_HeavyBoot"],
-        "KI-008": ["IsGet.Weapon_Boomerang", "IsGet.Item_Boomerang"],
-        "KI-009": ["IsGet.Weapon_Range_SlingShot", "IsGet.Item_Range_SlingShot"],
-        "KI-011": ["IsGet.Armor_Adult_HoverBoot", "IsGet.Item_HoverBoot"],
-        "KI-014": ["IsGet.Item_Longshot", "IsGet.Pouch_Longshot"],
+        "KI-004": ["IsGet.Item_Hammer"],
+        "KI-005": ["IsGet.Weapon_Range_Bow"],
+        "KI-007": ["IsGet.Armor_Adult_HeavyBoot"],
+        "KI-008": ["IsGet.Item_Boomerang"],
+        "KI-009": ["IsGet.Weapon_Range_SlingShot"],
+        "KI-011": ["IsGet.Armor_Adult_HoverBoot"],
+        "KI-014": ["IsGet.Item_Longshot"],
         "ki-stick": ["IsGet.Item_DekuStick"],
         "ki-nut": ["IsGet.Item_DekuNut"],
         "ki-fairy-ocarina": ["IsGet.Item_Ocarina_Fairy"],
         "ki-ocarina-time": ["IsGet.Item_Ocarina_Time"],
         "ki-bombchu": ["IsGet.Item_Bombchu"],
         "ki-bean": ["IsGet.Item_MagicBean"],
-        "ki-hookshot": ["IsGet.Item_Hookshot", "IsGet.Pouch_Hookshot"],
+        "ki-hookshot": ["IsGet.Item_Hookshot"],
         "ki-fire-arrow": ["IsGet.Item_Arrow_Fire"],
         "ki-ice-arrow": ["IsGet.Item_Arrow_Ice"],
         "ki-light-arrow": ["IsGet.Item_Arrow_Light"],
-        # Bottles
+        # Bottles (3 verified; CatchCucco / FindOutCucco have no verified single completion flag)
         "bottle-ruto": ["IsGet.Item_Bottle_Letter"],
         "bottle-poe": ["HaveTalked_Special.Npc_Hylia_048_BottleShop_Talk_Event5", "IsGet.Item_Bottle_BigPoe"],
+        "bottle-potion": ["Market_Item_Bottle_TutorialEvent_Cleared"],
+        # Magic Bean Soft Soils (9/10 verified in GameDataList; LostWood stage has no distinct gd flag found)
+        "soil-kokiri-shop": ["Gimmick_MagicBeanSoil_KokiriForest"],
+        "soil-lostwood-bridge": ["Gimmick_MagicBeanSoil_KokiriForest_LostWood"],
+        "soil-zora-river": ["Gimmick_MagicBeanSoil_ZoraRiver"],
+        "soil-graveyard-dampe": ["Gimmick_MagicBeanSoil_Graveyard"],
+        "soil-dodongo-entrance": ["Gimmick_MagicBeanSoil_DeathMountainTrail"],
+        "soil-crater-warp": ["Gimmick_MagicBeanSoil_DeathMountainCrater"],
+        "soil-lake-lab": ["Gimmick_MagicBeanSoil_LakeHylia"],
+        "soil-gerudo-bridge": ["Gimmick_MagicBeanSoil_GerudoValley"],
+        "soil-spirit-entrance": ["Gimmick_MagicBeanSoil_DesertColossus"],
+        # Owl Statues / Pandemonium Boss Rush (3 verified)
+        "owl-stone": ["DreamBossStage_HaveRecordedTime_BossRush"],
+        "owl-silver": ["DreamBossStage_HaveRecordedTime_BossRush_01"],
+        "owl-gold": ["DreamBossStage_HaveRecordedTime_BossRush_02"],
         # Dungeon
         "DG-001": ["GerudoTrainingGround_MapIcon_Flag"],
     }
@@ -307,12 +379,181 @@ def main() -> None:
         for nm in names:
             add_gd32(nm, pid)
 
+    # 6. Match UNIQUE named dungeon TBox events (HavePlayedEvent.<GetEventName>, count==1 across Banc)
+    ev_tbox_counts: Counter[str] = Counter()
+    ev_tbox_list: list[tuple[str, list[float], str]] = []
+    for fn in sorted(glob.glob(str(ROMFS / "Banc" / "*" / "*.bcett.byml"))):
+        scene = Path(fn).parent.name
+        with open(fn, "rb") as f:
+            b = byml.Byml(f.read()).parse()
+        for a in b.get("Actors", []):
+            if "TBox" not in a.get("Gyaml", ""):
+                continue
+            ev = (a.get("Dynamic") or {}).get("GetEventName")
+            tr = a.get("Translate")
+            if ev and tr and is_valid_gd("HavePlayedEvent." + ev):
+                ev_tbox_counts[ev] += 1
+                ev_tbox_list.append((scene, tr, ev))
+    unique_ev_tboxes = [x for x in ev_tbox_list if ev_tbox_counts[x[2]] == 1]
+    ch_matched = 0
+    for p in pins:
+        if p["cat"] == "chest" and p.get("world"):
+            best = min(
+                ((dist3(p["world"], t[1]), t) for t in unique_ev_tboxes if t[0] == p.get("map")),
+                key=lambda x: x[0],
+                default=None,
+            )
+            if best and best[0] < 3.0:
+                add_gd32("HavePlayedEvent." + best[1][2], p["id"])
+                ch_matched += 1
+
+    # 7. Quest auto-completion mappings (all names validated against GameDataList)
+    def gd_hashes(names: list[str]) -> list[str]:
+        return [f"{murmur3_32(nm.encode('utf-8'), 0):08x}" for nm in names if is_valid_gd(nm)]
+
+    quest_defs: dict[str, dict] = {
+        # Main Quests (verified flags)
+        "linkWakesUp": {"gd32": gd_hashes(["IsGet.Weapon_Sword_Kokiri", "IsGet.Weapon_Shield_Deku"]), "mode": "all"},
+        "greatDekuTree": {"gd32": gd_hashes(["IsGet.Item_Stone_Forest"])},
+        "spiritualStoneOfFire": {"gd32": gd_hashes(["IsGet.Item_Stone_Fire"])},
+        "spiritualStoneOfWater": {"gd32": gd_hashes(["IsGet.Item_Stone_Water"])},
+        "threeSpiritualStones": {"gd32": gd_hashes(["IsGet.Item_Stone_Forest", "IsGet.Item_Stone_Fire", "IsGet.Item_Stone_Water"]), "mode": "all"},
+        "princessOfHyruleCastle": {"gd32": gd_hashes(["IsGet.Item_Melody_ZeldaLullaby"])},
+        "malonsFriend": {"gd32": gd_hashes(["IsGet.Item_Melody_EponaSong"])},
+        "aSongOfTheRoyalFamily": {"gd32": gd_hashes(["IsGet.Item_Melody_SunSong"])},
+        "happyMaskShopkeeper": {"gd32": gd_hashes(["IsGet.Armor_Child_Mask_Truth"])},
+        "toTheGreatFairy": {"gd32": gd_hashes(["HavePlayedEvent.Dm_FairyFountain_Din"])},
+        "forestTempleMysteries": {"gd32": gd_hashes(["IsGet.Item_Medal_Forest"])},
+        "disasterInGoronCity": {"gd32": gd_hashes(["IsGet.Item_Medal_Fire"])},
+        "disasterInZoraDomain": {"gd32": gd_hashes(["IsGet.Item_Medal_Water"])},
+        "creatureOfDarkness": {"gd32": gd_hashes(["IsGet.Item_Medal_Shadow"])},
+        "missingInTheDesert": {"gd32": gd_hashes(["IsGet.Item_Medal_Spirit"])},
+        "awakeningTheFiveSages": {"gd32": gd_hashes(["IsGet.Item_Medal_Forest", "IsGet.Item_Medal_Fire", "IsGet.Item_Medal_Water", "IsGet.Item_Medal_Shadow", "IsGet.Item_Medal_Spirit"]), "mode": "all"},
+        "stirTheScarecrowsSoul": {"gd32": gd_hashes(["IsGet.Item_Melody_ScarecrowSong"])},
+        "brokenWindmillDryWell": {"gd32": gd_hashes(["IsGet.Armor_GlassTruth"])},
+        "lightAndDarkness": {"gd32": gd_hashes(["HavePlayedEvent.Dm_FinalBattle_BossOut"])},
+        # Side Quests (verified flags)
+        "biggoronSwordTrading": {"gd32": gd_hashes(["IsGet.Weapon_Sword_Biggoron"])},
+        "giantsKnife": {"gd32": gd_hashes(["IsGet.Weapon_Sword_Giant", "IsGet.Weapon_Sword_BrokenGiant"])},
+        "maskTradingChain": {"gd32": gd_hashes(["IsGet.Armor_Child_Mask_Truth"])},
+        "bigPoeHunt": {"gd32": gd_hashes(["HaveTalked_Special.Npc_Hylia_048_BottleShop_Talk_Event5"])},
+        "gerudoProvingGrounds": {"gd32": gd_hashes(["IsGet.Item_Arrow_Ice"])},
+        "bottlesCollection": {"gd32": gd_hashes(["IsGet.Item_Bottle_Letter", "Market_Item_Bottle_TutorialEvent_Cleared", "HaveTalked_Special.Npc_Hylia_048_BottleShop_Talk_Event5"]), "mode": "all"},
+        "ingoHorseRaces": {"gd32": gd_hashes(["HavePlayedEvent.Dm_LonLon_0040"])},
+        "hallOfFallenFoes": {"gd32": gd_hashes(["DreamBossStage_HaveRecordedTime_BossRush_02"])},
+        # Dungeons (12)
+        "dekuTree": {"actor64": [f"{cont_by_scene['InsideTheDekuTree']:016x}"]} if "InsideTheDekuTree" in cont_by_scene else {"gd32": gd_hashes(["IsGet.Item_Stone_Forest"])},
+        "dodongoCavern": {"actor64": [f"{cont_by_scene['DodongoCavern']:016x}"]} if "DodongoCavern" in cont_by_scene else {"gd32": gd_hashes(["IsGet.Item_Stone_Fire"])},
+        "jabuJabusBelly": {"actor64": [f"{cont_by_scene['InsideJabuJabuBelly']:016x}"]} if "InsideJabuJabuBelly" in cont_by_scene else {"gd32": gd_hashes(["IsGet.Item_Stone_Water"])},
+        "templeOfTime": {"gd32": gd_hashes(["IsGet.Weapon_Sword_Master"])},
+        "forestTemple": {"gd32": gd_hashes(["IsGet.Item_Medal_Forest"])},
+        "fireTemple": {"gd32": gd_hashes(["IsGet.Item_Medal_Fire"])},
+        "iceCavern": {"gd32": gd_hashes(["IsGet.Armor_Adult_HeavyBoot"])},
+        "waterTemple": {"gd32": gd_hashes(["IsGet.Item_Medal_Water"])},
+        "bottomOfTheWell": {"gd32": gd_hashes(["IsGet.Armor_GlassTruth"])},
+        "shadowTemple": {"gd32": gd_hashes(["IsGet.Item_Medal_Shadow"])},
+        "spiritTemple": {"gd32": gd_hashes(["IsGet.Item_Medal_Spirit"])},
+        "ganonsCastle": {"gd32": gd_hashes(["HavePlayedEvent.Dm_FinalBattle_BossOut"])},
+    }
+    quests_out: dict[str, dict] = {}
+    for qk, qspec in quest_defs.items():
+        if qk not in quest_keys:
+            continue
+        if qspec.get("gd32") or qspec.get("actor64"):
+            quests_out[qk] = qspec
+
+    # 8. Standard Capability Profile mappings (validated against GameDataList)
+    cap_defs: dict[str, list[str]] = {
+        # Core Items
+        "slingshot": ["IsGet.Weapon_Range_SlingShot"],
+        "boomerang": ["IsGet.Item_Boomerang"],
+        "bomb_bag": ["IsGet.Item_BombBag_Small", "IsGet.Item_BombBag_Medium", "IsGet.Item_BombBag_Large"],
+        "bombchu": ["IsGet.Item_Bombchu"],
+        "bow": ["IsGet.Weapon_Range_Bow"],
+        "hookshot": ["IsGet.Item_Hookshot", "IsGet.Item_Longshot"],
+        "longshot": ["IsGet.Item_Longshot"],
+        "hammer": ["IsGet.Item_Hammer"],
+        "lens": ["IsGet.Armor_GlassTruth"],
+        "magic_bean": ["IsGet.Item_MagicBean"],
+        "deku_stick": ["IsGet.Item_DekuStick"],
+        "deku_nut": ["IsGet.Item_DekuNut"],
+        "ocarina_fairy": ["IsGet.Item_Ocarina_Fairy"],
+        "ocarina_time": ["IsGet.Item_Ocarina_Time"],
+        "bottle": ["IsGet.Item_Bottle"],
+        # Magic & Arrows
+        "magic_meter": ["HavePlayedEvent.Dm_FairyFountain_Din"],
+        "dins_fire": ["IsGet.Item_DinFire"],
+        "farores_wind": ["IsGet.Item_FaroreWind"],
+        "nayrus_love": ["IsGet.Item_NayruLove"],
+        "fire_arrow": ["IsGet.Item_Arrow_Fire"],
+        "ice_arrow": ["IsGet.Item_Arrow_Ice"],
+        "light_arrow": ["IsGet.Item_Arrow_Light"],
+        # Equipment & Upgrades
+        "kokiri_sword": ["IsGet.Weapon_Sword_Kokiri"],
+        "master_sword": ["IsGet.Weapon_Sword_Master"],
+        "biggoron_sword": ["IsGet.Weapon_Sword_Biggoron"],
+        "deku_shield": ["IsGet.Weapon_Shield_Deku"],
+        "hylian_shield": ["IsGet.Weapon_Shield_Hylian"],
+        "mirror_shield": ["IsGet.Weapon_Shield_Mirror"],
+        "goron_tunic": ["IsGet.Armor_Adult_Goron"],
+        "zora_tunic": ["IsGet.Armor_Adult_Zora"],
+        "iron_boots": ["IsGet.Armor_Adult_HeavyBoot"],
+        "hover_boots": ["IsGet.Armor_Adult_HoverBoot"],
+        "goron_bracelet": ["IsGet.Armor_Child_Gauntlet_Goron", "IsGet.Armor_Adult_Gauntlet_Silver", "IsGet.Armor_Adult_Gauntlet_Gold"],
+        "silver_gauntlets": ["IsGet.Armor_Adult_Gauntlet_Silver", "IsGet.Armor_Adult_Gauntlet_Gold"],
+        "golden_gauntlets": ["IsGet.Armor_Adult_Gauntlet_Gold"],
+        "silver_scale": ["IsGet.Item_Scale_Silver", "IsGet.Item_Scale_Gold"],
+        "gold_scale": ["IsGet.Item_Scale_Gold"],
+        "wallet_adult": ["IsGet.Item_Wallet_Medium", "IsGet.Item_Wallet_Large"],
+        "wallet_giant": ["IsGet.Item_Wallet_Large"],
+        # Songs (13)
+        "song_zelda": ["IsGet.Item_Melody_ZeldaLullaby"],
+        "song_epona": ["IsGet.Item_Melody_EponaSong"],
+        "song_saria": ["IsGet.Item_Melody_SariaSong"],
+        "song_sun": ["IsGet.Item_Melody_SunSong"],
+        "song_time": ["IsGet.Item_Melody_TimeSong"],
+        "song_storms": ["IsGet.Item_Melody_StormSong"],
+        "song_minuet": ["IsGet.Item_Melody_ForestMinuet"],
+        "song_bolero": ["IsGet.Item_Melody_FireBolero"],
+        "song_serenade": ["IsGet.Item_Melody_WaterSerenade"],
+        "song_nocturne": ["IsGet.Item_Melody_ShadowNocturne"],
+        "song_requiem": ["IsGet.Item_Melody_SpiritRequiem"],
+        "song_prelude": ["IsGet.Item_Melody_LightPrelude"],
+        "song_scarecrow": ["IsGet.Item_Melody_ScarecrowSong"],
+        # Masks (5)
+        "mask_keaton": ["IsGet.Armor_Child_Mask_Keaton"],
+        "mask_skull": ["IsGet.Armor_Child_Mask_Skull"],
+        "mask_spooky": ["IsGet.Armor_Child_Mask_Spooky"],
+        "mask_bunny": ["IsGet.Armor_Child_Mask_Bunny"],
+        "mask_truth": ["IsGet.Armor_Child_Mask_Truth"],
+        # Milestones
+        "epona": ["HavePlayedEvent.Dm_LonLon_0040"],
+        "gerudo_pass": ["IsGet.Item_Token_Gerudo"],
+    }
+    capabilities_out = {cid: {"gd32": hs} for cid, names in cap_defs.items() if (hs := gd_hashes(names))}
+
+    # 9. Player stats hashes (all verified in real progress.sav)
+    stats_defs = {
+        "life": "PlayerStatus.Life",
+        "maxLife": "PlayerStatus.MaxLife",
+        "rupees": "PlayerStatus.CurrentRupee",
+        "mp": "PlayerStatus.MP",
+        "mpMax": "PlayerStatus.MPMax",
+        "diveDepth": "PlayerStatus.DiveDepth",
+    }
+    stats_out = {k: f"{murmur3_32(nm.encode('utf-8'), 0):08x}" for k, nm in stats_defs.items() if is_valid_gd(nm)}
+
     payload = {
-        "version": 1,
+        "version": 2,
         "actor64Count": len(actor64),
         "gd32Count": len(gd32),
+        "questCount": len(quests_out),
+        "capabilityCount": len(capabilities_out),
         "actor64": actor64,
         "gd32": gd32,
+        "quests": quests_out,
+        "capabilities": capabilities_out,
+        "stats": stats_out,
     }
     OUT_JS.write_text(
         "/* Auto-generated by tools/build_save_flags.py — DO NOT EDIT */\n"
@@ -327,7 +568,15 @@ def main() -> None:
         mapped_pins.update(lst)
     for lst in gd32.values():
         mapped_pins.update(lst)
-    print(f"Generated {OUT_JS.relative_to(ROOT)}: actor64={len(actor64)}, gd32={len(gd32)}, unique_pins={len(mapped_pins)}")
+    print(
+        f"Generated {OUT_JS.relative_to(ROOT)}: "
+        f"actor64={len(actor64)}, gd32={len(gd32)}, unique_pins={len(mapped_pins)} "
+        f"(chests={ch_matched}), quests={len(quests_out)}, capabilities={len(capabilities_out)}, stats={len(stats_out)}"
+    )
+    if skipped_gd:
+        print(f"Skipped {len(skipped_gd)} invalid gd32 names (not in GameDataList):")
+        for s in skipped_gd[:20]:
+            print("  SKIP:", s)
 
 
 if __name__ == "__main__":

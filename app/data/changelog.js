@@ -9,6 +9,24 @@
 
   window.OOT_CHANGELOG = [
     {
+      version: "V1.2.0",
+      date: "2026-12-19",
+      title: "新增背包与能力雷达 & 全量存档同步升级",
+      titleEn: "V1.2.0 · Bag & Capability Radar + Expanded Save Sync",
+      items: [
+        "新增「🎒 背包与雷达」面板：收录 59 项官方道具与曲谱图标。",
+        "地图支持「只看当前可拿」，点开详情还能直接跳去获取缺少的道具。",
+        "存档模式下支持「假设推演」，临时勾选道具即可预览会解锁哪些收集点。",
+        "存档同步新增迷宫宝箱、魔豆软土、猫头鹰像与任务进度，并实时显示当前心数、卢比与魔力值。"
+      ],
+      itemsEn: [
+        "Added the \"🎒 Bag & Radar\" panel with 59 official item and song icons.",
+        "Filter the map to \"Available Only\", and click missing requirements in detail cards to jump directly to where to obtain them.",
+        "Added \"What-if\" simulation in save mode to preview which collectibles unlock before changing your real save.",
+        "Expanded save sync to cover dungeon chests, soft soil beans, owl statues, and quest progress, with live hearts, rupees, and MP stats."
+      ]
+    },
+    {
       version: "V1.1.1",
       date: "2026-12-18",
       title: "图标单勾统一 & 迷宫切层防抖优化",

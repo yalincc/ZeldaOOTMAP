@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18110b">
 <title>塞尔达传说：时之笛 全能互动地图 · Zelda OoT Interactive Map</title>
-<link rel="stylesheet" href="css/style.css?v=35">
+<link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body>
 
@@ -172,6 +172,12 @@
         </div>
         <div class="progress-bar-bg"><div class="progress-bar-fill" id="progBar"></div></div>
       </div>
+      <!-- 触发条 3：背包与能力雷达 -->
+      <button type="button" class="foot-trigger radar-trigger" id="radarPanelToggle" aria-expanded="false" title="管理当前拥有道具与能力雷达筛选">
+        <span class="foot-trigger-title" id="radarTriggerTitle">🎒 背包与雷达</span>
+        <span class="foot-trigger-sub radar-trigger-sub" id="radarTriggerSub">未开启</span>
+        <span class="foot-trigger-caret">▸</span>
+      </button>
       <div class="save-cta-row">
         <input type="file" id="saveFileInput" accept=".sav" hidden>
         <button type="button" class="save-cta-btn" id="saveSyncBtn" title="直接选择 Switch 2 / Longshot 的 progress.sav 同步收集进度（仅本机内存解析）">加载存档</button>
@@ -289,6 +295,10 @@
       </div>
       <div class="dc-group-tabs" id="cardGroupTabs" hidden></div>
       <div class="dc-slots" id="cardSlots">
+        <div class="dc-slot dc-slot-radar" id="slot-radar" data-slot="radar" hidden>
+          <span class="dc-slot-k" id="slotRadarK">雷达</span>
+          <div class="dc-slot-v" id="slotRadarV"></div>
+        </div>
         <div class="dc-slot" id="slot-req" data-slot="req" hidden>
           <span class="dc-slot-k" id="slotReqK">前置</span>
           <div class="dc-slot-v" id="slotReqV"></div>
@@ -454,6 +464,27 @@
         </div>
       </div>
     </div>
+    <!-- 背包与能力雷达面板 -->
+    <div class="radar-panel" id="radarPanel" hidden>
+      <div class="radar-head">
+        <div class="radar-head-left">
+          <span class="radar-title" id="radarPanelTitle">🎒 背包与能力雷达</span>
+          <span class="radar-mode-badge manual" id="radarModeBadge">实机手动</span>
+        </div>
+        <button type="button" class="radar-close" id="radarCloseBtn" aria-label="关闭背包与雷达">×</button>
+      </div>
+      <div class="radar-dash" id="radarDashboard"></div>
+      <div class="radar-whatif-bar" id="radarWhatIfBar" hidden>
+        <span id="radarWhatIfText"></span>
+        <button type="button" class="radar-whatif-reset" id="radarWhatIfResetBtn">还原真实存档</button>
+      </div>
+      <div class="radar-ctrl-row">
+        <label class="radar-chk"><input type="checkbox" id="radarEnableChk"><span id="radarEnableLbl">开启能力雷达</span></label>
+        <label class="radar-chk"><input type="checkbox" id="radarOnlyAvailChk"><span id="radarOnlyAvailLbl">只看当前可拿</span></label>
+        <button type="button" class="radar-quick-btn" id="radarQuickBtn">清空</button>
+      </div>
+      <div class="radar-body" id="radarGrid"></div>
+    </div>
     <!-- 浮动目标导航栏 -->
     <div class="navi-hud" id="naviHud" hidden>
       <div class="navi-hud-main">
@@ -553,13 +584,15 @@
 <script src="data/projections.js?v=2"></script>
 <script src="data/world_data.js?v=2"></script>
 <script src="data/pins_data.js?v=7"></script>
-<script src="data/save_flags.js?v=2"></script>
+<script src="data/save_flags.js?v=4"></script>
+<script src="data/capabilities_data.js?v=2"></script>
 <script src="data/quests_data.js?v=3"></script>
-<script src="data/changelog.js?v=4"></script>
+<script src="data/changelog.js?v=5"></script>
 <script src="js/qrcode.js?v=1"></script>
-<script src="js/app.js?v=33"></script>
-<script src="js/navi.js?v=12"></script>
-<script src="js/save_sync.js?v=4"></script>
-<script src="js/quests.js?v=8"></script>
+<script src="js/app.js?v=36"></script>
+<script src="js/navi.js?v=14"></script>
+<script src="js/save_sync.js?v=6"></script>
+<script src="js/quests.js?v=9"></script>
+<script src="js/radar.js?v=1"></script>
 </body>
 </html>

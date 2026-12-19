@@ -16,7 +16,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const guiVersion = "v1.2.0"
+const guiVersion = "v1.2.1"
 const onlineMapURL = "https://oot.yalin.site/"
 
 type GuiConfig struct {

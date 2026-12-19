@@ -758,10 +758,32 @@
     renderRegionGuideBtn();
     renderRegionQuestFlow();
 
+    function mergeDoneQuests(keys) {
+      if (!Array.isArray(keys) || !keys.length) return { added: 0, total: Object.keys(state.done).length };
+      var added = 0;
+      keys.forEach(function (k) {
+        if (k && QUEST_BY_KEY[k] && !state.done[k]) {
+          state.done[k] = true;
+          added++;
+        }
+      });
+      if (added > 0) {
+        saveDone();
+        renderSidebarQuestGroup();
+        renderAreaQuests();
+        var card = $("questCard");
+        if (state.activeKey && QUEST_BY_KEY[state.activeKey] && card && !card.hidden) {
+          renderQuestCard(QUEST_BY_KEY[state.activeKey]);
+        }
+      }
+      return { added: added, total: Object.keys(state.done).length };
+    }
+
     window.OOT_QUESTS_API = {
       selectQuest: selectQuest,
       closeQuest: closeQuest,
       closeCardOnly: function () { closeQuest(false); },
+      mergeDoneQuests: mergeDoneQuests,
       getState: function () { return state; }
     };
   }

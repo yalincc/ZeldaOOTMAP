@@ -7,7 +7,7 @@
   "use strict";
 
   // 版本号单一真源：页脚徽章与更新公告由此驱动，不在 index.html 另写一处
-  var APP_VERSION = "1.1.1";
+  var APP_VERSION = "1.2.0";
 
   var TOPOLOGY = window.OOT_TOPOLOGY;
   var NODES = TOPOLOGY.nodes;
@@ -804,16 +804,20 @@
         });
 
     list.forEach(function (pin) {
+      var isDone = !!state.donePins[pin.id];
+      var isLocked = !!(window.OOT_RADAR && window.OOT_RADAR.isEnabled() && !isDone && window.OOT_RADAR.evaluatePin(pin, state.era, isDone).state === "locked");
       var el = document.createElement("div");
       el.className = "map-pin" +
         pinDoneClass(pin) +
+        (isLocked ? " pin-locked" : "") +
         (state.selectedPinId === pin.id ? " selected" : "");
       el.id = "rpin-" + pin.id;
       el.style.left = pin.x + "%";
       el.style.top = pin.y + "%";
       var gCnt = visibleSubPinCount(pin);
-      el.innerHTML = ICONS.html(pin.cat, pinIconSize(), !!state.donePins[pin.id], pin.id) +
-        (gCnt > 0 ? '<span class="pin-group-badge">' + (gCnt + 1) + '</span>' : '');
+      el.innerHTML = ICONS.html(pin.cat, pinIconSize(), isDone, pin.id) +
+        (gCnt > 0 ? '<span class="pin-group-badge">' + (gCnt + 1) + '</span>' : '') +
+        (isLocked ? '<span class="pin-lock-badge" aria-hidden="true"><svg viewBox="0 0 12 12" width="8" height="8"><path fill="currentColor" d="M3.5 5V3.5a2.5 2.5 0 0 1 5 0V5h.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5zm1.5 0h2V3.5a1 1 0 0 0-2 0V5z"/></svg></span>' : '');
 
       el.addEventListener("mousedown", function (e) {
         if (calState.active) {
@@ -2144,6 +2148,7 @@
     }
     if (!state.activeCats.has(pin.cat)) return false;
     if (state.hideDone && state.donePins[pin.id]) return false;
+    if (window.OOT_RADAR && window.OOT_RADAR.shouldHidePin(pin, state.era, !!state.donePins[pin.id])) return false;
     return true;
   }
 
@@ -2171,17 +2176,21 @@
       }
       if (!targetBox) return;
 
+      var isDone = !!state.donePins[pin.id];
+      var isLocked = !!(window.OOT_RADAR && window.OOT_RADAR.isEnabled() && !isDone && window.OOT_RADAR.evaluatePin(pin, state.era, isDone).state === "locked");
       var el = document.createElement("div");
       el.className = "map-pin" +
                      pinDoneClass(pin) +
+                     (isLocked ? " pin-locked" : "") +
                      (state.selectedPinId === pin.id ? " selected" : "");
       el.id = "pin-" + pin.id;
       el.style.left = pin.x + "%";
       el.style.top = pin.y + "%";
 
       var gCnt = visibleSubPinCount(pin);
-      el.innerHTML = ICONS.html(pin.cat, pinIconSize(true), !!state.donePins[pin.id], pin.id) +
-        (gCnt > 0 ? '<span class="pin-group-badge">' + (gCnt + 1) + '</span>' : '');
+      el.innerHTML = ICONS.html(pin.cat, pinIconSize(true), isDone, pin.id) +
+        (gCnt > 0 ? '<span class="pin-group-badge">' + (gCnt + 1) + '</span>' : '') +
+        (isLocked ? '<span class="pin-lock-badge" aria-hidden="true"><svg viewBox="0 0 12 12" width="8" height="8"><path fill="currentColor" d="M3.5 5V3.5a2.5 2.5 0 0 1 5 0V5h.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5zm1.5 0h2V3.5a1 1 0 0 0-2 0V5z"/></svg></span>' : '');
 
       // 点位拖拽微调支持
       el.addEventListener("mousedown", function (e) {
@@ -2606,6 +2615,23 @@
         firstVisibleAssigned = true;
       }
     });
+
+    // 能力雷达提示槽位（置于顶部，缺漏项红标可点击直跳获取点）
+    var radarSlot = $("slot-radar");
+    var radarV = $("slotRadarV");
+    var radarK = $("slotRadarK");
+    if (radarSlot && radarV) {
+      if (radarK) radarK.textContent = isZh ? "雷达" : "Radar";
+      var hasRadar = !!(window.OOT_RADAR && window.OOT_RADAR.renderDetailNotice(radarV, pin, state.era, !!state.donePins[pin.id], isZh));
+      radarSlot.hidden = !hasRadar;
+      if (hasRadar) {
+        slotsWrap.insertBefore(radarSlot, slotsWrap.firstChild);
+        radarSlot.classList.add("is-first");
+        slotsWrap.querySelectorAll(".dc-slot").forEach(function (el) {
+          if (el !== radarSlot) el.classList.remove("is-first");
+        });
+      }
+    }
 
     // 底部 40px 金色主操作按钮 + 导航按钮
     var navBtn = $("cardNavBtn");
@@ -3410,6 +3436,9 @@
         if (willOpen && window.OOT_NAVI && window.OOT_NAVI.togglePanel) {
           window.OOT_NAVI.togglePanel(false);
         }
+        if (willOpen && window.OOT_RADAR && window.OOT_RADAR.togglePanel) {
+          window.OOT_RADAR.togglePanel(false);
+        }
         settingsPanel.hidden = !willOpen;
         settingsBtn.classList.toggle("active", willOpen);
       });
@@ -3512,6 +3541,7 @@
             e.target.closest(".region-gw") || e.target.closest(".world-seal") ||
             e.target.closest(".world-entry") || e.target.closest(".quest-step-bubble") ||
             e.target.closest(".settings-panel") || e.target.closest(".navi-panel") ||
+            e.target.closest(".radar-panel") ||
             e.target.closest(".zoom-controls") || e.target.closest("button")) return;
         var dc = $("detailCard");
         if (dc && !dc.hidden) closeDetailCard();
@@ -4064,6 +4094,22 @@
         if (window.OOT_NAVI && window.OOT_NAVI.onViewChanged) window.OOT_NAVI.onViewChanged();
       },
       closeDetailCard: closeDetailCard,
+      closeSettingsPanel: function () {
+        var sp = $("settingsPanel");
+        var sb = $("settingsBtn");
+        if (sp && !sp.hidden) {
+          sp.hidden = true;
+          if (sb) sb.classList.remove("active");
+        }
+      },
+      refreshPins: function () {
+        renderAllPins();
+        updateCategoriesCount();
+        var card = $("detailCard");
+        if (state.selectedPinId && card && !card.hidden && PIN_BY_ID[state.selectedPinId]) {
+          selectPin(PIN_BY_ID[state.selectedPinId]);
+        }
+      },
       setCatPanelOpen: setAreaDrawerOpen,
       makeDraggable: makeDetailCardDraggable,
       positionDetailCard: positionDetailCard,

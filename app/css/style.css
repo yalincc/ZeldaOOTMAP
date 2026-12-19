@@ -3495,3 +3495,366 @@ body.side-collapsed .world-caption { left: 64px; }
     padding: 9px 11px;
   }
 }
+
+/* ==========================================================================
+   P3: 背包与能力雷达面板 + 锁定角标 + 详情卡缺漏红标
+   ========================================================================== */
+.radar-trigger {
+  margin-top: 6px;
+}
+.radar-trigger.active {
+  border-color: rgba(234, 179, 8, .55);
+  background: rgba(234, 179, 8, .12);
+}
+.radar-trigger-sub.is-on {
+  color: #4ade80;
+  font-weight: 600;
+}
+.radar-trigger-sub.is-whatif {
+  color: #fbbf24;
+}
+
+.radar-panel {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 92;
+  width: 348px;
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(234, 179, 8, .38);
+  border-radius: 10px;
+  background: rgba(22, 13, 8, .97);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-main);
+  overflow: hidden;
+}
+.radar-panel[hidden] { display: none; }
+.radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .02);
+  flex-shrink: 0;
+}
+.radar-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.radar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.radar-mode-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.radar-mode-badge.manual {
+  background: rgba(56, 189, 248, .15);
+  border-color: rgba(56, 189, 248, .4);
+  color: #7dd3fc;
+}
+.radar-mode-badge.save {
+  background: rgba(74, 222, 128, .15);
+  border-color: rgba(74, 222, 128, .4);
+  color: #86efac;
+}
+.radar-mode-badge.whatif {
+  background: rgba(251, 191, 36, .18);
+  border-color: rgba(251, 191, 36, .5);
+  color: #fde68a;
+}
+.radar-close {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 18px;
+  line-height: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.radar-close:hover {
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+}
+
+.radar-dash {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(255, 255, 255, .02);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rd-stats-row,
+.rd-reach-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rd-stat { color: #f3e8c8; font-weight: 600; }
+.rd-reach.avail { color: #4ade80; font-weight: 600; }
+.rd-reach.locked { color: #f87171; font-weight: 600; }
+.rd-done { color: var(--text-dim); margin-left: auto; }
+
+.radar-whatif-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(251, 191, 36, .12);
+  border-bottom: 1px solid rgba(251, 191, 36, .3);
+  color: #fde68a;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+.radar-whatif-bar[hidden] { display: none; }
+.radar-whatif-reset {
+  border: 1px solid rgba(251, 191, 36, .5);
+  background: rgba(251, 191, 36, .16);
+  color: #fef3c7;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.radar-whatif-reset:hover {
+  background: rgba(251, 191, 36, .3);
+}
+
+.radar-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  flex-shrink: 0;
+  font-size: 12.5px;
+}
+.radar-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.radar-chk input { accent-color: #eab308; cursor: pointer; }
+.radar-chk input:disabled + span { color: var(--text-dim); opacity: .6; }
+.radar-quick-btn {
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text-main);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.radar-quick-btn:hover {
+  border-color: rgba(234, 179, 8, .55);
+  color: var(--gold);
+}
+
+.radar-body {
+  padding: 8px 10px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.radar-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 2px 5px;
+}
+.radar-group-head em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.radar-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.radar-cap-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  background: rgba(255, 255, 255, .03);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: transform .1s, border-color .12s, background .12s, opacity .12s;
+}
+.radar-cap-btn img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  opacity: .34;
+  filter: grayscale(85%);
+  transition: opacity .12s, filter .12s;
+  pointer-events: none;
+}
+.radar-cap-name {
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.radar-cap-btn:hover {
+  border-color: rgba(234, 179, 8, .45);
+  background: rgba(255, 255, 255, .07);
+}
+.radar-cap-btn.owned {
+  border-color: rgba(234, 179, 8, .72);
+  background: rgba(234, 179, 8, .15);
+  color: #fef3c7;
+}
+.radar-cap-btn.owned img {
+  opacity: 1;
+  filter: none;
+}
+.radar-cap-btn.whatif-diff {
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, .85) inset;
+}
+
+/* 地图锁定点位压暗 + 小锁角标 */
+.map-pin.pin-locked {
+  opacity: .42;
+  filter: grayscale(65%);
+}
+.map-pin.pin-locked:hover,
+.map-pin.pin-locked.selected {
+  opacity: .92;
+  filter: none;
+}
+.pin-lock-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(153, 27, 27, .96);
+  border: 1px solid rgba(254, 202, 202, .85);
+  color: #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 详情卡雷达提示槽 */
+.dc-slot-radar .dc-slot-v {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.radar-detail-miss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.radar-detail-lbl {
+  color: #fca5a5;
+  font-weight: 700;
+}
+.radar-detail-or,
+.radar-detail-sep {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.radar-miss-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px 2px 3px;
+  border-radius: 5px;
+  border: 1px solid rgba(248, 113, 113, .55);
+  background: rgba(153, 27, 27, .28);
+  color: #fecaca;
+  font-size: 11.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.radar-miss-chip:hover {
+  background: rgba(185, 28, 28, .48);
+  border-color: #fca5a5;
+  color: #fff;
+}
+.radar-miss-chip img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.radar-detail-soft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.radar-soft-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(251, 191, 36, .35);
+  background: rgba(251, 191, 36, .1);
+  color: #fde68a;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .radar-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: 72vh;
+  }
+  .radar-cap-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
