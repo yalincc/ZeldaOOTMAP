@@ -9,6 +9,26 @@
 
   window.OOT_CHANGELOG = [
     {
+      version: "V1.3.0",
+      date: "2026-12-19",
+      title: "Switch 2 重制版独家全要素上线 & 攻略库四大专题",
+      titleEn: "V1.3.0 · Switch 2 Remake Exclusives & 4 Guide Tabs",
+      items: [
+        "新增 23 处「妖精的思绪」、16 处稻草人召唤点、7 处挤奶奶牛与 15 处商业德库 / 小贩果商贩。",
+        "攻略库新增「万魔殿」「妖精的思绪全集」「钓鱼全指南」「小贩果·奶牛·稻草人速查」，支持地图定位。",
+        "导入存档可自动同步妖精的思绪、稻草人、万魔殿再战/连战及钓鱼成就。",
+        "背包雷达新增「小贩果坚果」，共 60 项官方道具。",
+        "任务 NPC 定位更完整：补全波努鲁、音乐叔叔、中鼓隆、咕咕鸡姐姐等 10 名关键任务 NPC 位置。"
+      ],
+      itemsEn: [
+        "Added 23 Fairy's Notes, 16 Scarecrow spots, 7 Cows, and 15 Business Scrubs.",
+        "Added 4 guide tabs: Pandemonium, Fairy's Notes, Fishing Guide, and Scrub/Cow/Scarecrow lookup with map jumps.",
+        "Save sync now tracks Fairy's Notes, Scarecrows, Pandemonium rematches/Boss Rush, and fishing achievements.",
+        "Bag & Radar now includes the Business Scrub Seed (60 official items total).",
+        "Added 10 missing quest NPCs including Bonooru, Guru-Guru, Medigoron, and the Cucco Lady."
+      ]
+    },
+    {
       version: "V1.2.0",
       date: "2026-12-19",
       title: "新增背包与能力雷达 & 全量存档同步升级",

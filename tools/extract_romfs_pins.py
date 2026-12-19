@@ -71,15 +71,18 @@ CATEGORY_META = [
     ("stone", "八卦石", "Gossip Stone", "#94a3b8"),
     ("soil", "松软土地（魔豆）", "Soft Soil", "#10b981"),
     ("warp", "时之歌传送点", "Warp Point", "#0284c7"),
+    ("fairynote", "妖精的思绪", "Fairy's Note", "#38bdf8"),
+    ("scarecrow", "稻草人点位", "Scarecrow Spot", "#a3e635"),
     ("sign", "告示牌", "Signboard", "#a8a29e"),
     ("shop", "商店与商人", "Shop & Merchant", "#f97316"),
     ("minigame", "迷你小游戏", "Mini-game", "#ec4899"),
     ("fairy", "大妖精之泉", "Great Fairy", "#c084fc"),
+    ("cow", "奶牛", "Cow", "#fde68a"),
     ("training", "训练场", "Training Ground", "#b45309"),
     ("item", "关键设施 / NPC", "Key Facility & NPC", "#14b8a6"),
     ("npc", "主线 NPC", "Story NPC", "#38bdf8"),
     ("carpenter", "木匠", "Carpenter", "#b45309"),
-    ("merchant", "商人", "Merchant", "#facc15"),
+    ("merchant", "商业德库 / 小贩果", "Business Scrub", "#facc15"),
 ]
 
 # Boss 房（MapParam Floor.Facility IconType 0）→ 名称与奖励
@@ -760,6 +763,161 @@ def main() -> int:
             curated_added += 1
 
     # ------------------------------------------------------------------
+    # 6.4 Switch 2 重制版 L1 独家要素 (data/romfs_raw/remake_l1_data.json)
+    # ------------------------------------------------------------------
+    remake_path = ROOT / "data" / "romfs_raw" / "remake_l1_data.json"
+    remake_added = 0
+    if remake_path.exists():
+        rdata = json.loads(remake_path.read_text(encoding="utf-8"))
+        # 1) 妖精的思绪 (FN-001..FN-023)
+        for n in rdata.get("fairyNotes", []):
+            num = n["num"]
+            loc_str = "王家之墓内部（锚定至墓穴入口）" if n["id"] == "FN-023" else f"{n['areaZh']}"
+            if n["map"] != "hyrule" and n["pinArea"] != "All":
+                loc_str = f"{n['areaZh']} ({n['pinArea']})"
+            howto = "靠近发光处调查，由娜薇念出妖精留下的思绪。"
+            req = ""
+            links = []
+            if num == "07":
+                howto = "靠近调查妖精的思绪，内容揭示暗号小贩果的口令是「卖点东西呗」。"
+                links = [{"label": "关联：妖精的思绪 #11（心碎线索）", "pinId": "FN-011"}]
+            elif num == "11":
+                howto = "靠近调查妖精的思绪，提示附近宝箱已开锁（含心之碎片）。"
+                links = [{"label": "关联：妖精的思绪 #07（暗号线索）", "pinId": "FN-007"}]
+            elif num == "12":
+                howto = "靠近调查妖精的思绪；共有 3 个动态阶段文本（见下方传闻）。"
+            elif num == "19":
+                req = "迪荧之火"
+            elif num == "20":
+                req = "迪荧之火"
+            elif num == "21":
+                req = "迪荧之火"
+            elif num == "22":
+                req = "迪荧之火"
+            elif num == "23":
+                req = "暴风雨之歌"
+            elif num == "24":
+                req = "暴风雨之歌"
+            elif num == "25":
+                req = "暴风雨之歌"
+            elif num == "26":
+                req = "太阳之歌"
+            entry = {
+                "id": n["id"],
+                "cat": "fairynote",
+                "map": n["map"],
+                "area": n["pinArea"],
+                "x": n["x"],
+                "y": n["y"],
+                "world": n["world"],
+                "era": n["era"],
+                "time": "Any",
+                "zh": f"{n['areaZh']} · 妖精的思绪 #{num}",
+                "en": f"{n['area']} Fairy's Note #{num}",
+                "loc": loc_str,
+                "howto": howto,
+                "req": req,
+                "rumor": n["rumor"],
+                "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+            }
+            if links:
+                entry["links"] = links
+            pins.append(entry)
+            cat_counters["fairynote"] += 1
+            remake_added += 1
+
+        # 2) 稻草人召唤点 (SC-001..SC-016)
+        for s in rdata.get("scarecrows", []):
+            is_demo = s["area"] == "LakeHylia"
+            req = "稻草人之歌" if is_demo else "稻草人之歌、钩索或长钩索"
+            loc_str = f"{s['areaZh']}" + (f" ({s['pinArea']})" if s["map"] != "hyrule" and s["pinArea"] != "All" else "")
+            if s.get("inSubArea"):
+                loc_str = f"{s['areaZh']}（入口锚定）"
+            entry = {
+                "id": s["id"],
+                "cat": "scarecrow",
+                "map": s["map"],
+                "area": s["pinArea"],
+                "x": s["x"],
+                "y": s["y"],
+                "world": s["world"],
+                "era": s["era"],
+                "time": "Any",
+                "zh": f"{s['areaZh']} · 稻草人召唤点",
+                "en": f"{s['area']} Scarecrow Spot",
+                "loc": loc_str,
+                "howto": s["desc"],
+                "req": req,
+                "reward": s["link"] or "捷径 / 高台通行",
+                "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+            }
+            pins.append(entry)
+            cat_counters["scarecrow"] += 1
+            remake_added += 1
+
+        # 3) 奶牛 (CW-001..CW-007)
+        for c in rdata.get("cows", []):
+            req = "伊波娜之歌、空瓶" if c["area"] != "KokiriForest" else "伊波娜之歌、空瓶、伊波娜"
+            entry = {
+                "id": c["id"],
+                "cat": "cow",
+                "map": "hyrule",
+                "area": c["area"],
+                "x": c["x"],
+                "y": c["y"],
+                "world": c["world"],
+                "era": c["era"],
+                "time": "Any",
+                "zh": c["title"],
+                "en": f"{c['area']} Cow",
+                "loc": c["areaZh"],
+                "howto": c["desc"],
+                "req": req,
+                "reward": "荣蓉牛奶（满瓶）",
+                "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+            }
+            pins.append(entry)
+            cat_counters["cow"] += 1
+            remake_added += 1
+
+        # 4) 商业德库 / 小贩果 (MS-001..MS-015)
+        for m in rdata.get("businessScrubs", []):
+            items_txt = "、".join(m["itemsZh"]) if m["itemsZh"] else "常见补给 / 交易"
+            tag = "（★ 售卖小贩果坚果）" if m["sellsSeed"] else ""
+            if "Heart_01" in m["talk"]:
+                tag = "（心之碎片 · 暗号）"
+            elif "Heart_02" in m["talk"]:
+                tag = "（心之碎片）"
+            elif "DekuStickPouch" in m["talk"]:
+                tag = "（木棒袋升级）"
+            elif "DekuNutsPouch" in m["talk"]:
+                tag = "（坚果袋升级）"
+            elif "SellBug" in m["talk"]:
+                tag = "（收购虫子）"
+            loc_str = f"{m['areaZh']}" + (f" ({m['pinArea']})" if m["map"] != "hyrule" and m["pinArea"] != "All" else "")
+            entry = {
+                "id": m["id"],
+                "cat": "merchant",
+                "map": m["map"],
+                "area": m["pinArea"],
+                "x": m["x"],
+                "y": m["y"],
+                "world": m["world"],
+                "era": m["era"],
+                "time": "Any",
+                "zh": f"{m['areaZh']} · 小贩果{tag}",
+                "en": f"{m['area']} Business Scrub",
+                "loc": loc_str,
+                "howto": f"用盾牌弹回它吐出的树果即可停战交易。商品：{items_txt}。",
+                "req": "德库盾或海利亚盾" if m["sellsSeed"] else "",
+                "reward": items_txt,
+                "note": "★ 售卖「小贩果坚果」后可随时在野外呼唤流浪小贩果！" if m["sellsSeed"] else "部分洞穴内商业德库见对应秘密洞穴说明。",
+            }
+            pins.append(entry)
+            cat_counters["merchant"] += 1
+            remake_added += 1
+
+    # ------------------------------------------------------------------
     # 6.5 卡片攻略口径（P3）：去掉 RomFS 样板句，补「怎么拿 / 奖励 / 备注」
     # ------------------------------------------------------------------
     CHEST_NOTE = {
@@ -952,16 +1110,29 @@ def main() -> int:
         "WP-001": ["soil-crater-warp"],
         "HP-025": ["npc-skullkid"],
         "ki-hookshot": ["npc-dampe"],
+        # L1 remake + missing NPC co-located folds
+        "GR-003": ["CW-004"],
+        "GR-015": ["CW-002"],
+        "HP-001": ["MS-002"],
+        "upg-nut-30": ["MS-011"],
+        "upg-stick-20": ["MS-012"],
+        "HP-015": ["FN-010"],
+        "HP-021": ["SC-010", "npc-lakeside-prof"],
+        "dream-pandemonium": ["owl-stone", "owl-silver", "owl-gold", "CW-007"],
+        "song-scarecrow": ["npc-bonooru", "npc-pierre"],
+        "song-storms": ["npc-windmill-man"],
+        "SH-004": ["npc-cucco-lady"],
+        "SH-012": ["ki-bean", "soil-zora-river", "npc-bean-seller"],
     }
     for hid, sids in FACILITY_GROUPS.items():
         _bind_group(hid, sids)
 
     # 模板分配 + 精简去重标题 shortZh
-    FACILITY_CATS = {"fairy", "dungeon"}
-    LANDMARK_CATS = {"grotto", "soil", "warp", "npc", "item"}
+    FACILITY_CATS = {"fairy", "dungeon", "cow"}
+    LANDMARK_CATS = {"grotto", "soil", "warp", "npc", "item", "scarecrow", "merchant"}
     for p in pins:
         cat = p["cat"]
-        if cat == "stone":
+        if cat in ("stone", "fairynote"):
             p["tpl"] = "gossip"
         elif cat == "minigame":
             p["tpl"] = "minigame"

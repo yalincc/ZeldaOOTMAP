@@ -7,7 +7,7 @@
   "use strict";
 
   // 版本号单一真源：页脚徽章与更新公告由此驱动，不在 index.html 另写一处
-  var APP_VERSION = "1.2.0";
+  var APP_VERSION = "1.3.0";
 
   var TOPOLOGY = window.OOT_TOPOLOGY;
   var NODES = TOPOLOGY.nodes;
@@ -2516,7 +2516,10 @@
     var tpl = pin.tpl || "collect";
     var rewardTokens = [];
     if (tpl === "gossip") {
-      if (isZh && pin.rumor) rewardTokens.push("石碑传闻：「" + pin.rumor + "」");
+      if (isZh && pin.rumor) {
+        var rumorPrefix = pin.cat === "fairynote" ? "妖精的思绪：「" : "石碑传闻：「";
+        rewardTokens.push(rumorPrefix + pin.rumor + "」");
+      }
     } else if (!pin.hostPinId && Array.isArray(pin.subPins) && pin.subPins.length) {
       var nonNpcSubs = pin.subPins.map(function (sid) { return PIN_BY_ID[sid]; }).filter(function (sp) {
         return sp && sp.cat !== "npc";
@@ -2597,6 +2600,31 @@
         tipEl.innerHTML = "";
         if (tipText) {
           appendRichText(tipEl, tipText);
+          hasContent = true;
+        }
+        var spHref = "";
+        var spLbl = "";
+        if (pin.id === "dream-pandemonium" || pin.cat === "owl") {
+          spHref = "guide.html#tab=pandemonium";
+          spLbl = isZh ? "📖 查看万魔殿全攻略 →" : "📖 Pandemonium Guide →";
+        } else if (pin.id === "MG-006") {
+          spHref = "guide.html#tab=fishing";
+          spLbl = isZh ? "📖 查看钓鱼全指南 & 沉水假饵图 →" : "📖 Fishing & Lure Guide →";
+        } else if (pin.cat === "fairynote") {
+          spHref = "guide.html#tab=fairynote";
+          spLbl = isZh ? "📖 查看全部 23 条妖精的思绪 →" : "📖 All 23 Fairy's Notes →";
+        } else if (pin.cat === "scarecrow" || pin.cat === "cow" || pin.cat === "merchant") {
+          spHref = "guide.html#tab=remake-misc";
+          spLbl = isZh ? "📖 查看小贩果·奶牛·稻草人速查 →" : "📖 Scrub · Cow · Scarecrow →";
+        }
+        if (spHref) {
+          if (hasContent) tipEl.appendChild(document.createElement("br"));
+          var spA = document.createElement("a");
+          spA.href = spHref;
+          spA.className = "dc-inline-link";
+          spA.style.cssText = "display:inline-block;margin-top:4px;color:#f3dd97;font-weight:600;text-decoration:none;";
+          spA.textContent = spLbl;
+          tipEl.appendChild(spA);
           hasContent = true;
         }
       } else if (cfg.id === "coord") {

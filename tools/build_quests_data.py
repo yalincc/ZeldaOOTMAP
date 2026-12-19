@@ -113,7 +113,7 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
     ],
     "disasterInGoronCity": [
         ("GoronCity", "SH-001"),
-        ("GoronCity", None),
+        ("GoronCity", "npc-darunia-jr"),
         ("FireTemple", None),
         ("FireTemple", "KI-004"),
         ("FireTemple", "BS-002"),
@@ -141,23 +141,23 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
         ("SpiritTemple", "BS-007"),
     ],
     "stirTheScarecrowsSoul": [
+        ("LakeHylia", "npc-pierre"),
+        ("LakeHylia", "npc-bonooru"),
         ("LakeHylia", "song-scarecrow"),
-        ("LakeHylia", "song-scarecrow"),
-        ("LakeHylia", None),
-        ("LakeHylia", "song-scarecrow"),
-        ("LakeHylia", "song-scarecrow"),
+        ("LakeHylia", "npc-bonooru"),
+        ("LakeHylia", "SC-008"),
     ],
     "brokenWindmillDryWell": [
-        ("KakarikoVillage", None),
+        ("KakarikoVillage", "npc-windmill-man"),
         ("KakarikoVillage", "song-storms"),
         ("Market", None),
-        ("KakarikoVillage", "song-storms"),
+        ("KakarikoVillage", "npc-windmill-man"),
         ("BottomOfTheWell", None),
         ("BottomOfTheWell", "KI-001"),
     ],
     "fromAPocketEggComes": [
-        ("KakarikoVillage", "npc-talon"),
-        ("LostWood", None),
+        ("KakarikoVillage", "npc-cucco-lady"),
+        ("LostWood", "npc-carpenter-son"),
         ("GerudoValley", "npc-carpenter-boss"),
         ("KakarikoVillage", "SH-004"),
         ("ZoraDomain", "npc-kingzora"),
@@ -174,8 +174,8 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
 
     # --- Side / Chain / Minigame (28) ---
     "biggoronSwordTrading": [
-        ("KakarikoVillage", "bottle-cucco"),
-        ("LostWood", None),
+        ("KakarikoVillage", "npc-cucco-lady"),
+        ("LostWood", "npc-carpenter-son"),
         ("KakarikoVillage", "SH-004"),
         ("GerudoValley", "npc-carpenter-boss"),
         ("ZoraDomain", "npc-kingzora"),
@@ -183,9 +183,9 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
     ],
     "giantsKnife": [
         ("DeathMountainCrater", "song-bolero"),
-        ("GoronCity", None),
-        ("GoronCity", None),
-        ("GoronCity", None),
+        ("GoronCity", "npc-medigoron"),
+        ("GoronCity", "npc-medigoron"),
+        ("GoronCity", "npc-medigoron"),
         ("DeathMountainTrail", "npc-biggoron"),
     ],
     "maskTradingChain": [
@@ -236,9 +236,9 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
     "lonLonRanchLapCourse": [
         ("LonLonRanch", "song-epona"),
         ("LonLonRanch", "HP-024"),
-        ("LonLonRanch", None),
-        ("LonLonRanch", None),
-        ("LonLonRanch", None),
+        ("LonLonRanch", "MG-008"),
+        ("LonLonRanch", "MG-008"),
+        ("KokiriForest", "CW-007"),
     ],
     "bombchuBowling": [
         ("Market", "MG-012"),
@@ -323,7 +323,7 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
         ("Market", "bottle-poe"),
     ],
     "magicBeansSoftSoil": [
-        ("ZoraRiver", "SH-012"),
+        ("ZoraRiver", "npc-bean-seller"),
         ("ZoraRiver", "soil-zora-river"),
         ("KokiriForest", "soil-kokiri-shop"),
         ("DeathMountainCrater", "soil-crater-warp"),
@@ -349,7 +349,7 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
         ("ZoraDomain", "MG-014"),
         ("ZoraDomain", "MG-014"),
         ("ZoraDomain", "upg-scale-silver"),
-        ("LakeHylia", None),
+        ("LakeHylia", "npc-lakeside-prof"),
     ],
     "lostWoodsTargetGame": [
         ("LostWood", "MG-010"),
@@ -358,7 +358,7 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
         ("LostWood", "MG-010"),
     ],
     "cuccoLadysCuccos": [
-        ("KakarikoVillage", "bottle-cucco"),
+        ("KakarikoVillage", "npc-cucco-lady"),
         ("KakarikoVillage", "bottle-cucco"),
         ("KakarikoVillage", "bottle-cucco"),
         ("KakarikoVillage", "bottle-cucco"),
@@ -372,12 +372,12 @@ QUEST_FLOW_MAP: dict[str, list[tuple[str, str | None]]] = {
         ("LonLonRanch", "bottle-supercucco"),
     ],
     "hallOfFallenFoes": [
-        ("KakarikoVillage", None),
-        ("LakeHylia", None),
+        ("KokiriForest", "dream-pandemonium"),
+        ("KokiriForest", "dream-pandemonium"),
         ("InsideTheDekuTree", "BS-005"),
         ("ForestTemple", "BS-003"),
         ("SpiritTemple", "BS-007"),
-        ("GanonCastle", None),
+        ("KokiriForest", "owl-gold"),
     ],
 
     # --- Dungeon (12) ---

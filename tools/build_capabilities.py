@@ -120,6 +120,7 @@ CAPABILITY_DEFS = [
     ("mask_truth",   "真实面具",     "Mask of Truth","mask", "Armor_Child_Mask_Truth.png",  "mask-truth", True),
     ("gerudo_pass",  "格鲁德许可证", "Gerudo's Card","mask", "Item_Token_Gerudo.png",       "IT-001", True),
     ("epona",        "伊波娜",       "Epona",        "mask", "ui:MapIconMiniGameEpona_00.png", "MG-008", True),
+    ("scrub_seed",   "小贩果坚果",   "Business Scrub Seed", "item", "Item_ScrubBusinessSeed.png", "GR-002", True),
 ]
 
 # Explicit mapping for EVERY non-empty req string in pins_data.js (0 silent fallback!).
@@ -133,6 +134,23 @@ REQ_MAP = {
     "幼年": R(None, ["幼年"]),
     "成年": R(None, ["成年"]),
     "成年形态": R(None, ["成年"]),
+    # L1 Remake + Missing NPC req strings
+    "10 / 30 卢比（普通假饵）": R(None, ["10 / 30 卢比", "使用普通假饵"]),
+    "伊波娜之歌、空瓶": R({"all": ["song_epona", "bottle"]}, []),
+    "伊波娜之歌、空瓶、伊波娜": R({"all": ["song_epona", "bottle", "epona"]}, []),
+    "太阳之歌": R("song_sun", []),
+    "妖精之笛或时之笛": R(OCARINA, []),
+    "德库盾或海利亚盾": R({"any": ["deku_shield", "hylian_shield"]}, []),
+    "怪药水（Odd Potion）": R(None, ["需完成大鼓隆之剑交易链至怪药水"]),
+    "时之笛": R("ocarina_time", []),
+    "暴风雨之歌": R("song_storms", []),
+    "炸弹袋": R("bomb_bag", []),
+    "眼球蛙（交易链）": R(None, ["需完成大鼓隆之剑交易链至眼球蛙"]),
+    "科吉罗（蓝鸡）": R(None, ["需完成大鼓隆之剑交易链至科吉罗"]),
+    "稻草人之歌": R("song_scarecrow", []),
+    "稻草人之歌、钩索或长钩索": R({"all": ["song_scarecrow", HOOK]}, []),
+    "解锁万魔殿": R(None, ["主线推进后在任意床铺入梦"]),
+    "迪荧之火": R("dins_fire", []),
     "成年林克": R(None, ["成年"]),
     "幼年夜晚": R(None, ["幼年", "夜晚"]),
     "自由跳入": R(None, ["自由跳入"]),

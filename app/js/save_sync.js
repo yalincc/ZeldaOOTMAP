@@ -184,8 +184,42 @@
       pins: Object.keys(matchedPins),
       quests: matchedQuests,
       capabilities: capabilities,
-      stats: stats
+      stats: stats,
+      remake: extractRemakeProgress(gdValues, flags)
     };
+  }
+
+  function extractRemakeProgress(gdValues, flags) {
+    var rm = (flags && flags.remake) || {};
+    var out = {
+      bossRush: {},
+      rematches: {},
+      dreamWorld: {},
+      fishing: {},
+      scrubSeed: {},
+      fairyNotes: {},
+      scarecrows: {}
+    };
+    var sections = ["bossRush", "rematches", "dreamWorld", "fishing", "scrubSeed", "fairyNotes", "scarecrows"];
+    for (var si = 0; si < sections.length; si++) {
+      var sec = sections[si];
+      var tbl = rm[sec] || {};
+      var keys = Object.keys(tbl);
+      for (var ki = 0; ki < keys.length; ki++) {
+        var k = keys[ki];
+        var val = tbl[k];
+        if (Array.isArray(val)) {
+          var hit = false;
+          for (var ai = 0; ai < val.length; ai++) {
+            if ((gdValues[val[ai]] || 0) !== 0) { hit = true; break; }
+          }
+          if (hit) out[sec][k] = true;
+        } else if (val && (gdValues[val] || 0) !== 0) {
+          out[sec][k] = true;
+        }
+      }
+    }
+    return out;
   }
 
   function parseProgressSav(buf) {
@@ -225,6 +259,12 @@
         stats: detail.stats || {},
         updatedAt: Date.now()
       }));
+      if (detail.remake) {
+        localStorage.setItem("oot_map_remake_save_v1", JSON.stringify({
+          remake: detail.remake,
+          updatedAt: Date.now()
+        }));
+      }
     } catch (e) {}
     try {
       window.dispatchEvent(new CustomEvent("oot:saveParsed", { detail: detail }));
@@ -627,7 +667,8 @@
             pins: Object.keys(matchedPins),
             quests: matchedQuests,
             capabilities: capabilities,
-            stats: stats
+            stats: stats,
+            remake: extractRemakeProgress(gdValues, flags)
           },
           "助手自动同步存档",
           !needNotify

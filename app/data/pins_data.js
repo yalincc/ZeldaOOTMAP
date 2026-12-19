@@ -117,6 +117,18 @@
     "badge": "#0284c7"
   },
   {
+    "id": "fairynote",
+    "zh": "妖精的思绪",
+    "en": "Fairy's Note",
+    "badge": "#38bdf8"
+  },
+  {
+    "id": "scarecrow",
+    "zh": "稻草人点位",
+    "en": "Scarecrow Spot",
+    "badge": "#a3e635"
+  },
+  {
     "id": "sign",
     "zh": "告示牌",
     "en": "Signboard",
@@ -139,6 +151,12 @@
     "zh": "大妖精之泉",
     "en": "Great Fairy",
     "badge": "#c084fc"
+  },
+  {
+    "id": "cow",
+    "zh": "奶牛",
+    "en": "Cow",
+    "badge": "#fde68a"
   },
   {
     "id": "training",
@@ -166,8 +184,8 @@
   },
   {
     "id": "merchant",
-    "zh": "商人",
-    "en": "Merchant",
+    "zh": "商业德库 / 小贩果",
+    "en": "Business Scrub",
     "badge": "#facc15"
   }
 ];
@@ -195,6 +213,9 @@
     "reward": "心之碎片（1/4 颗心）",
     "note": "全 36 片；Switch 2 重制版火山口商贩果点位。",
     "loc": "火山口内斜坡商贩果处",
+    "subPins": [
+      "MS-002"
+    ],
     "tpl": "collect",
     "shortZh": "心之碎片（商贩果）",
     "seq": 1
@@ -625,6 +646,9 @@
         "pinId": "upg-scale-gold"
       }
     ],
+    "subPins": [
+      "FN-010"
+    ],
     "tpl": "collect",
     "shortZh": "心之碎片（西北地洞深水）",
     "seq": 15
@@ -800,6 +824,10 @@
         "label": "前置：钓鱼拿金色鳞片",
         "pinId": "upg-scale-gold"
       }
+    ],
+    "subPins": [
+      "SC-010",
+      "npc-lakeside-prof"
     ],
     "tpl": "collect",
     "shortZh": "心之碎片（研究所深池）",
@@ -4856,6 +4884,9 @@
         "pinId": "npc-biggoron"
       }
     ],
+    "subPins": [
+      "npc-cucco-lady"
+    ],
     "tpl": "shop",
     "shortZh": "婆婆药水屋",
     "seq": 4
@@ -4902,13 +4933,14 @@
     ],
     "era": "Both",
     "time": "Any",
-    "req": "20 卢比",
+    "req": "10 / 30 卢比（普通假饵）",
     "zh": "海利亚湖畔 · 海利亚湖钓鱼场",
     "en": "Lake Hylia: Fishing Pond",
     "instanceId": "17051785726507345499",
-    "loc": "海利亚湖东岸钓鱼池",
-    "howto": "20 卢比入场钓鱼：幼年钓 10 磅以上大鱼换心之碎片；成年钓 60cm/15 磅以上大鱼换金色鳞片（沉入池底 9m）。",
-    "reward": "心之碎片 #6（幼年） / 金色鳞片（成年）",
+    "loc": "海利亚湖畔东侧钓鱼池",
+    "howto": "幼年钓上 50cm 以上大鱼获 [[HP-022|心之碎片 #22]]；成年钓上 60cm 以上大鱼获 [[upg-scale-gold|金色鳞片]]。★ Switch 2 重制版细节：早晚及下雨天更容易咬钩；池内藏有 5 处「沉水假饵」刷新点与稀罕鱼种「海拉鲁泥鳅」（精确坐标图见攻略库「钓鱼全指南」Tab）；甩竿还能钓走老板帽子触发彩蛋！",
+    "reward": "[[HP-022|心之碎片]] / [[upg-scale-gold|金色鳞片]]",
+    "note": "切记：使用沉水假饵属于违规，不会发放 50cm/60cm 豪华奖品！",
     "subPins": [
       "HP-022",
       "upg-scale-gold"
@@ -5425,7 +5457,8 @@
     "reward": "魔法豆（全 10 个软土通用）",
     "subPins": [
       "ki-bean",
-      "soil-zora-river"
+      "soil-zora-river",
+      "npc-bean-seller"
     ],
     "tpl": "shop",
     "shortZh": "魔豆商人",
@@ -5596,6 +5629,9 @@
     "reward": "隆隆牛奶（吹伊波娜之歌） / 妖精",
     "note": "进洞前备好炸弹与火把，部分洞穴有蜘蛛或敌人。",
     "loc": "登山道上段岩石下方",
+    "subPins": [
+      "CW-004"
+    ],
     "tpl": "landmark",
     "shortZh": "秘密洞穴（奶牛洞）",
     "seq": 3
@@ -6578,6 +6614,9 @@
     "reward": "隆隆牛奶（吹伊波娜之歌） / 妖精",
     "note": "进洞前备好炸弹与火把，部分洞穴有蜘蛛或敌人。",
     "loc": "平原西北侧巨石圈下",
+    "subPins": [
+      "CW-002"
+    ],
     "tpl": "landmark",
     "shortZh": "秘密洞穴（西北蛛网奶牛洞）",
     "seq": 15
@@ -10982,6 +11021,9 @@
     "descEn": "",
     "howto": "成年进入卡卡利科风车小屋，与音乐叔叔对话习得（时间悖论）。",
     "reward": "召唤暴雨；幼年在井边吹可提前打开井底",
+    "subPins": [
+      "npc-windmill-man"
+    ],
     "tpl": "collect",
     "shortZh": "暴风雨之歌",
     "seq": 10
@@ -11155,6 +11197,10 @@
     "howto": "幼年在海利亚湖畔找到稻草人波努鲁，吹一段自定义曲调让他记住。",
     "reward": "成年可在各地稻草人处召唤钩索锚点",
     "note": "曲调由 8 个音符自由组合。",
+    "subPins": [
+      "npc-bonooru",
+      "npc-pierre"
+    ],
     "tpl": "collect",
     "shortZh": "稻草人之歌",
     "seq": 8
@@ -11747,6 +11793,7 @@
     "howto": "在万魔殿通过「三块精灵石」连战试炼。",
     "reward": "石像送到科奇里森林林克家陈列",
     "note": "三种试炼各有一次首通奖励。",
+    "hostPinId": "dream-pandemonium",
     "tpl": "collect",
     "shortZh": "猫头鹰石像",
     "seq": 3
@@ -11773,6 +11820,7 @@
     "howto": "在万魔殿通过「五贤者的觉醒」连战试炼。",
     "reward": "银像送到林克家",
     "note": "五神殿 = 森/火/水/暗/魂。",
+    "hostPinId": "dream-pandemonium",
     "tpl": "collect",
     "shortZh": "猫头鹰银像",
     "seq": 2
@@ -11799,6 +11847,7 @@
     "howto": "在万魔殿通过「时之勇者的觉醒～决战」连战。",
     "reward": "金像送到林克家",
     "note": "三座像都在林克家屋内。",
+    "hostPinId": "dream-pandemonium",
     "tpl": "collect",
     "shortZh": "猫头鹰金像",
     "seq": 1
@@ -12337,7 +12386,7 @@
     "note": "树内长老本体不单独建模，落在树外坐标。",
     "tpl": "landmark",
     "shortZh": "德库树长老",
-    "seq": 6
+    "seq": 11
   },
   {
     "id": "npc-mido",
@@ -12363,7 +12412,7 @@
     "note": "成年后可在迷失森林再遇。",
     "tpl": "landmark",
     "shortZh": "米多",
-    "seq": 13
+    "seq": 21
   },
   {
     "id": "npc-saria",
@@ -12389,7 +12438,7 @@
     "note": "与「妖精之笛」同点，已上移错开；成年在圣域再见。",
     "tpl": "landmark",
     "shortZh": "莎莉亚",
-    "seq": 18
+    "seq": 27
   },
   {
     "id": "npc-zelda",
@@ -12411,7 +12460,7 @@
     "note": "与「塞尔达摇篮曲」点相近，已错开。",
     "tpl": "landmark",
     "shortZh": "塞尔达",
-    "seq": 22
+    "seq": 32
   },
   {
     "id": "npc-impa",
@@ -12433,7 +12482,7 @@
     "note": "地图上为庭院内位置，实际沿城堡外墙巡逻。",
     "tpl": "landmark",
     "shortZh": "英帕",
-    "seq": 7
+    "seq": 13
   },
   {
     "id": "npc-malon",
@@ -12459,7 +12508,7 @@
     "note": "成年后在城堡市场卖牛奶。",
     "tpl": "landmark",
     "shortZh": "玛蓉",
-    "seq": 11
+    "seq": 18
   },
   {
     "id": "npc-talon",
@@ -12486,7 +12535,7 @@
     "hostPinId": "MG-007",
     "tpl": "landmark",
     "shortZh": "塔隆",
-    "seq": 21
+    "seq": 30
   },
   {
     "id": "npc-ingo",
@@ -12513,7 +12562,7 @@
     "hostPinId": "MG-008",
     "tpl": "landmark",
     "shortZh": "英戈",
-    "seq": 8
+    "seq": 14
   },
   {
     "id": "npc-dampe",
@@ -12540,7 +12589,7 @@
     "hostPinId": "ki-hookshot",
     "tpl": "landmark",
     "shortZh": "丹培",
-    "seq": 4
+    "seq": 8
   },
   {
     "id": "npc-ruto",
@@ -12566,7 +12615,7 @@
     "note": "与「露朵的信」瓶子点相邻，已错开。",
     "tpl": "landmark",
     "shortZh": "露朵",
-    "seq": 17
+    "seq": 26
   },
   {
     "id": "npc-kingzora",
@@ -12598,7 +12647,7 @@
     ],
     "tpl": "landmark",
     "shortZh": "佐拉王",
-    "seq": 10
+    "seq": 16
   },
   {
     "id": "npc-darunia",
@@ -12624,7 +12673,7 @@
     "note": "成年后成为火之贤者。",
     "tpl": "landmark",
     "shortZh": "达鲁尼亚",
-    "seq": 5
+    "seq": 9
   },
   {
     "id": "npc-nabooru",
@@ -12650,7 +12699,7 @@
     "note": "落在魂之神殿 1F，需从沙漠巨像入口进入。",
     "tpl": "landmark",
     "shortZh": "娜波露",
-    "seq": 14
+    "seq": 22
   },
   {
     "id": "npc-sheik",
@@ -12672,7 +12721,7 @@
     "note": "时之神殿在地图边界外，点位落在城下町东北角示意。",
     "tpl": "landmark",
     "shortZh": "希克",
-    "seq": 19
+    "seq": 28
   },
   {
     "id": "npc-rauru",
@@ -12694,7 +12743,7 @@
     "note": "与希克同区域，已左移错开。",
     "tpl": "landmark",
     "shortZh": "劳鲁",
-    "seq": 16
+    "seq": 25
   },
   {
     "id": "npc-skullkid",
@@ -12721,7 +12770,7 @@
     "hostPinId": "HP-025",
     "tpl": "landmark",
     "shortZh": "骷髅小子",
-    "seq": 20
+    "seq": 29
   },
   {
     "id": "npc-mask-salesman",
@@ -12748,7 +12797,7 @@
     "hostPinId": "SH-006",
     "tpl": "landmark",
     "shortZh": "面具商",
-    "seq": 12
+    "seq": 19
   },
   {
     "id": "npc-poe-collector",
@@ -12775,7 +12824,7 @@
     "hostPinId": "SH-010",
     "tpl": "landmark",
     "shortZh": "怨灵收购商",
-    "seq": 15
+    "seq": 24
   },
   {
     "id": "npc-bombchu-merchant",
@@ -12802,7 +12851,7 @@
     "hostPinId": "MG-012",
     "tpl": "landmark",
     "shortZh": "炸弹鼠商人",
-    "seq": 2
+    "seq": 3
   },
   {
     "id": "npc-biggoron",
@@ -12838,7 +12887,7 @@
     ],
     "tpl": "landmark",
     "shortZh": "大鼓隆",
-    "seq": 1
+    "seq": 2
   },
   {
     "id": "npc-carpenter-boss",
@@ -12874,7 +12923,7 @@
     ],
     "tpl": "landmark",
     "shortZh": "木匠头目",
-    "seq": 3
+    "seq": 5
   },
   {
     "id": "npc-kaepora",
@@ -12900,7 +12949,7 @@
     "note": "全地图多处出现，这里只标平原主点位。",
     "tpl": "landmark",
     "shortZh": "卡佩拉猫头鹰",
-    "seq": 9
+    "seq": 15
   },
   {
     "id": "upg-wallet-500",
@@ -13182,6 +13231,9 @@
     "howto": "迷失森林里的德库小贩，花 40 卢比买木棒袋扩容。",
     "reward": "木棒上限 20",
     "note": "森林里有两个小贩果，认准桥边这个。",
+    "subPins": [
+      "MS-012"
+    ],
     "tpl": "collect",
     "shortZh": "德库木棒袋（20）",
     "seq": 14
@@ -13213,6 +13265,9 @@
         "label": "洞穴：迷途森林坚果袋洞",
         "pinId": "GR-028"
       }
+    ],
+    "subPins": [
+      "MS-011"
     ],
     "tpl": "collect",
     "shortZh": "德库坚果袋（30）",
@@ -13397,6 +13452,1849 @@
     "tpl": "collect",
     "shortZh": "金手套",
     "seq": 4
+  },
+  {
+    "id": "dream-pandemonium",
+    "map": "hyrule",
+    "area": "KokiriForest",
+    "cat": "dungeon",
+    "x": 33.73,
+    "y": 62.96,
+    "world": [
+      -48.1,
+      118.6,
+      15.1
+    ],
+    "era": "Both",
+    "time": "Any",
+    "req": "解锁万魔殿",
+    "zh": "万魔殿（入口 · 林克家床铺）",
+    "en": "Pandemonium (Dream World Entrance)",
+    "descZh": "",
+    "descEn": "",
+    "howto": "解锁后在林克家（或卡卡利科村大宅等全图 11 处床铺）选择「去万魔殿」即可进入。含 172 种怪物雕像、24 场强敌单挑再战与 3 档连战试炼（3/5/10 连战）。",
+    "reward": "石像／银像／金像 3 座奖杯",
+    "note": "★ Switch 2 重制版独家要素！完成后林克家会出现对应奖杯；详细列表见攻略库「万魔殿」Tab。",
+    "subPins": [
+      "owl-stone",
+      "owl-silver",
+      "owl-gold",
+      "CW-007"
+    ],
+    "tpl": "facility",
+    "shortZh": "林克家床铺）",
+    "seq": 2
+  },
+  {
+    "id": "npc-bonooru",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "cat": "npc",
+    "x": 74.33,
+    "y": 29.53,
+    "world": [
+      -108.8,
+      132.4,
+      439.2
+    ],
+    "era": "Both",
+    "time": "Any",
+    "req": "妖精之笛或时之笛",
+    "zh": "波努鲁（稻草人）",
+    "en": "Bonooru (Scarecrow)",
+    "descZh": "",
+    "descEn": "",
+    "howto": "幼年在海利亚湖畔对波努鲁吹奏自定义 8 音符旋律，成年后再次吹奏同一旋律即可学会稻草人之歌并解锁全图 16 处召唤点。",
+    "reward": "稻草人之歌",
+    "note": "与皮埃尔同在海利亚湖畔东岸；详表见攻略库「小贩果·奶牛·稻草人」Tab。",
+    "hostPinId": "song-scarecrow",
+    "tpl": "landmark",
+    "shortZh": "波努鲁（稻草人）",
+    "seq": 4
+  },
+  {
+    "id": "npc-pierre",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "cat": "npc",
+    "x": 77.98,
+    "y": 27.62,
+    "world": [
+      -96.7,
+      133.5,
+      434.2
+    ],
+    "era": "Child",
+    "time": "Any",
+    "req": "妖精之笛或时之笛",
+    "zh": "皮埃尔（流浪稻草人）",
+    "en": "Pierre (Wandering Scarecrow)",
+    "descZh": "",
+    "descEn": "",
+    "howto": "幼年在海利亚湖畔与皮埃尔对话并吹奏陶笛，他会请你也为波努鲁演奏。学会稻草人之歌后，在全图 16 处可召唤他并用钩索飞跃。",
+    "reward": "解锁召唤机制",
+    "note": "成年后会在各处稻草人召唤点现身。",
+    "hostPinId": "song-scarecrow",
+    "tpl": "landmark",
+    "shortZh": "皮埃尔（流浪稻草人）",
+    "seq": 23
+  },
+  {
+    "id": "npc-windmill-man",
+    "map": "hyrule",
+    "area": "KakarikoVillage",
+    "cat": "npc",
+    "x": 80.08,
+    "y": 53.63,
+    "world": [
+      1.2,
+      105.1,
+      51.3
+    ],
+    "era": "Both",
+    "time": "Any",
+    "req": "时之笛",
+    "zh": "音乐叔叔（风车屋）",
+    "en": "Guru-Guru (Windmill Man)",
+    "descZh": "",
+    "descEn": "",
+    "howto": "成年在卡卡利科村风车屋内拿出时之笛，音乐叔叔会教你暴风雨之歌；随后回到幼年吹奏暴风雨之歌即可抽干枯井。",
+    "reward": "[[song-storms|暴风雨之歌]]",
+    "note": "与风车屋暴风雨之歌同址，方便任务直跳定位。",
+    "hostPinId": "song-storms",
+    "tpl": "landmark",
+    "shortZh": "音乐叔叔（风车屋）",
+    "seq": 31
+  },
+  {
+    "id": "npc-darunia-jr",
+    "map": "hyrule",
+    "area": "GoronCity",
+    "cat": "npc",
+    "x": 59.25,
+    "y": 43.4,
+    "world": [
+      5.8,
+      109.9,
+      -12.1
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "req": "炸弹袋",
+    "zh": "小鼓隆（达鲁尼亚之子）",
+    "en": "Link the Goron (Darunia's Son)",
+    "descZh": "",
+    "descEn": "",
+    "howto": "成年鼓隆城内用炸弹炸停不断滚动的小鼓隆，对话获得耐火服并得知火之神殿与族长去向。",
+    "reward": "耐火服（Goron Tunic）",
+    "note": "主线「鼓隆城的灾难」关键 NPC。",
+    "tpl": "landmark",
+    "shortZh": "小鼓隆（达鲁尼亚之子）",
+    "seq": 10
+  },
+  {
+    "id": "npc-medigoron",
+    "map": "hyrule",
+    "area": "GoronCity",
+    "cat": "npc",
+    "x": 86.99,
+    "y": 61.07,
+    "world": [
+      36.2,
+      115.7,
+      6.7
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "req": "炸弹袋",
+    "zh": "中鼓隆（梅迪鼓隆）",
+    "en": "Medigoron",
+    "descZh": "",
+    "descEn": "",
+    "howto": "成年在鼓隆城 2F 东北角炸开墙壁见到中鼓隆，花 200 卢比可购买巨人之刃（容易断刃，非大鼓隆之剑）。",
+    "reward": "巨人之刃（Giant's Knife）",
+    "note": "支线「巨人之刃」关键 NPC。",
+    "tpl": "landmark",
+    "shortZh": "中鼓隆（梅迪鼓隆）",
+    "seq": 20
+  },
+  {
+    "id": "npc-carpenter-son",
+    "map": "hyrule",
+    "area": "LostWood",
+    "cat": "npc",
+    "x": 42.0,
+    "y": 22.8,
+    "world": [
+      -32.8,
+      100.5,
+      -3.8
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "req": "科吉罗（蓝鸡）",
+    "zh": "木匠儿子",
+    "en": "Carpenter's Son",
+    "descZh": "",
+    "descEn": "",
+    "howto": "成年在迷途森林从科奇里森林入口左转第一房间找到木匠儿子。将科吉罗交给他换取怪蘑菇；后续大鼓隆之剑交易中还会返回此地。",
+    "reward": "怪蘑菇（Odd Mushroom）",
+    "note": "支线「大鼓隆之剑交易链」关键 NPC。",
+    "tpl": "landmark",
+    "shortZh": "木匠儿子",
+    "seq": 6
+  },
+  {
+    "id": "npc-fado",
+    "map": "hyrule",
+    "area": "KokiriForest",
+    "cat": "npc",
+    "x": 41.97,
+    "y": 47.31,
+    "world": [
+      -23.6,
+      116.2,
+      -9.6
+    ],
+    "era": "Both",
+    "time": "Any",
+    "req": "怪药水（Odd Potion）",
+    "zh": "法德（科奇里少女）",
+    "en": "Fado",
+    "descZh": "",
+    "descEn": "",
+    "howto": "幼年在科奇里森林中。成年在大鼓隆之剑交易链中，她会出现在迷途森林原木匠儿子位置，交出偷猎者之锯。",
+    "reward": "偷猎者之锯（Poacher's Saw）",
+    "note": "主线「从口袋蛋中孵化」与大鼓隆之剑交易链相关 NPC。",
+    "tpl": "landmark",
+    "shortZh": "法德（科奇里少女）",
+    "seq": 12
+  },
+  {
+    "id": "npc-cucco-lady",
+    "map": "hyrule",
+    "area": "KakarikoVillage",
+    "cat": "npc",
+    "x": 39.79,
+    "y": 65.96,
+    "world": [
+      -72.1,
+      99.3,
+      73.1
+    ],
+    "era": "Both",
+    "time": "Any",
+    "req": "",
+    "zh": "咕咕鸡姐姐（母鸡夫人）",
+    "en": "Cucco Lady (Anju)",
+    "descZh": "",
+    "descEn": "",
+    "howto": "幼年帮忙把 7 只咕咕鸡全部放回栅栏可获空瓶；成年则可从她这里拿到口袋蛋开启大鼓隆之剑交易链。",
+    "reward": "空瓶 / 口袋蛋",
+    "note": "支线「库克夫人的库克鸡」与「大鼓隆之剑交易链」起点 NPC。",
+    "hostPinId": "SH-004",
+    "tpl": "landmark",
+    "shortZh": "咕咕鸡姐姐（母鸡夫人）",
+    "seq": 7
+  },
+  {
+    "id": "npc-bean-seller",
+    "map": "hyrule",
+    "area": "ZoraRiver",
+    "cat": "npc",
+    "x": 22.57,
+    "y": 49.11,
+    "world": [
+      -53.0,
+      100.8,
+      -12.2
+    ],
+    "era": "Child",
+    "time": "Any",
+    "req": "卢比",
+    "zh": "魔豆商人",
+    "en": "Magic Bean Seller",
+    "descZh": "",
+    "descEn": "",
+    "howto": "幼年在卓拉河入口左侧即可遇见魔豆商人，总共可购买 10 颗魔豆（价格每次递增 10 卢比，共 550 卢比）。",
+    "reward": "魔豆（×10）",
+    "note": "支线「魔豆与软土」关键 NPC。",
+    "hostPinId": "SH-012",
+    "tpl": "landmark",
+    "shortZh": "魔豆商人",
+    "seq": 1
+  },
+  {
+    "id": "npc-lakeside-prof",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "cat": "npc",
+    "x": 54.54,
+    "y": 23.07,
+    "world": [
+      -174.5,
+      137.8,
+      422.3
+    ],
+    "era": "Both",
+    "time": "Any",
+    "req": "眼球蛙（交易链）",
+    "zh": "湖畔博士",
+    "en": "Lakeside Professor",
+    "descZh": "",
+    "descEn": "",
+    "howto": "在海利亚湖实验室中。大鼓隆之剑交易链里可将眼球蛙交给他调制眼药水；室内水池潜水达标还能获得心之碎片。",
+    "reward": "眼药水 / 心之碎片",
+    "note": "支线「大鼓隆之剑交易链」关键 NPC。",
+    "hostPinId": "HP-021",
+    "tpl": "landmark",
+    "shortZh": "湖畔博士",
+    "seq": 17
+  },
+  {
+    "id": "FN-001",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 81.88,
+    "y": 13.87,
+    "world": [
+      152.24,
+      155.13,
+      27.44
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #00",
+    "en": "HyruleField Fairy's Note #00",
+    "loc": "海拉鲁平原",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“这里乍看都是杂草，对吧？其实呀，这里住着好多好多 那些孩子呢！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #00",
+    "seq": 1
+  },
+  {
+    "id": "FN-002",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "LonLonRanch",
+    "x": 49.38,
+    "y": 29.87,
+    "world": [
+      -89.25,
+      151.19,
+      207.02
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "荣蓉牧场 · 妖精的思绪 #01",
+    "en": "LonLonRanch Fairy's Note #01",
+    "loc": "荣蓉牧场",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“那孩子的歌听着好治愈～ 牛牛也说自己非常喜欢！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #01",
+    "seq": 2
+  },
+  {
+    "id": "FN-003",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 49.2,
+    "y": 11.8,
+    "world": [
+      -51.96,
+      146.21,
+      17.12
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #02",
+    "en": "HyruleField Fairy's Note #02",
+    "loc": "海拉鲁平原",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“我可能是天才！肯定谁都想不到 我的所有财产都藏在这个木箱里！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #02",
+    "seq": 3
+  },
+  {
+    "id": "FN-004",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 71.18,
+    "y": 17.3,
+    "world": [
+      85.41,
+      153.47,
+      44.5
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #04",
+    "en": "HyruleField Fairy's Note #04",
+    "loc": "海拉鲁平原",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“摇一摇树，会有东西掉下来，对吧？ 可别以为那是巧合哦……因为那些东西 就是我放上去的！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #04",
+    "seq": 4
+  },
+  {
+    "id": "FN-005",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "x": 18.01,
+    "y": 75.95,
+    "world": [
+      -295.72,
+      132.21,
+      560.61
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海利亚湖畔 · 妖精的思绪 #06",
+    "en": "LakeHylia Fairy's Note #06",
+    "loc": "海利亚湖畔",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“这里最适合捉迷藏！至少别的妖精 都没法扔呀砸呀！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #06",
+    "seq": 5
+  },
+  {
+    "id": "FN-006",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 65.58,
+    "y": 12.03,
+    "world": [
+      50.36,
+      149.38,
+      18.26
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #07",
+    "en": "HyruleField Fairy's Note #07",
+    "loc": "海拉鲁平原",
+    "howto": "靠近调查妖精的思绪，内容揭示暗号小贩果的口令是「卖点东西呗」。",
+    "req": "",
+    "rumor": "“终于买到了！ 暗号是‘卖点东西呗’！‘最近发财没’和‘凑合着过咧’ 居然都是错的……”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "links": [
+      {
+        "label": "关联：妖精的思绪 #11（心碎线索）",
+        "pinId": "FN-011"
+      }
+    ],
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #07",
+    "seq": 6
+  },
+  {
+    "id": "FN-007",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 56.55,
+    "y": 89.83,
+    "world": [
+      -6.04,
+      147.11,
+      405.59
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #08",
+    "en": "HyruleField Fairy's Note #08",
+    "loc": "海拉鲁平原",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“绝对绝对不可以 用木棒打蝴蝶！也绝对绝对不可以 拿木棒对着蝴蝶静止不动！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #08",
+    "seq": 7
+  },
+  {
+    "id": "FN-008",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 87.47,
+    "y": 45.76,
+    "world": [
+      187.15,
+      158.09,
+      186.17
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #09",
+    "en": "HyruleField Fairy's Note #09",
+    "loc": "海拉鲁平原",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“把漂亮的卢比摆起来！ 水塘里、洞穴底……因为用不到， 被拿也不慌！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #09",
+    "seq": 8
+  },
+  {
+    "id": "FN-009",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 34.84,
+    "y": 14.32,
+    "world": [
+      -141.71,
+      147.83,
+      29.69
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #10",
+    "en": "HyruleField Fairy's Note #10",
+    "loc": "海拉鲁平原",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“盘踞在海拉鲁平原上的匹哈特太嚣张！ 想靠近它们非常难……但它们是植物，所以据说很怕火～ 知道了有用的情报呢！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #10",
+    "seq": 9
+  },
+  {
+    "id": "FN-010",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 23.66,
+    "y": 36.2,
+    "world": [
+      -211.51,
+      135.01,
+      138.6
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #11",
+    "en": "HyruleField Fairy's Note #11",
+    "loc": "海拉鲁平原",
+    "howto": "靠近调查妖精的思绪，提示附近宝箱已开锁（含心之碎片）。",
+    "req": "",
+    "rumor": "“戴着尖帽子的你！ 趁别人还没来，快把宝箱里的东西拿走吧！锁我已经打开了！ 希望你能收到这颗闪闪发亮的心心！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "links": [
+      {
+        "label": "关联：妖精的思绪 #07（暗号线索）",
+        "pinId": "FN-007"
+      }
+    ],
+    "hostPinId": "HP-015",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #11",
+    "seq": 10
+  },
+  {
+    "id": "FN-011",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 65.51,
+    "y": 77.9,
+    "world": [
+      49.96,
+      126.6,
+      346.22
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 妖精的思绪 #12",
+    "en": "HyruleField Fairy's Note #12",
+    "loc": "海拉鲁平原",
+    "howto": "靠近调查妖精的思绪；共有 3 个动态阶段文本（见下方传闻）。",
+    "req": "",
+    "rumor": "“我在这里发现了金闪闪的生物！ 本来想去抓的……可是墙上那家伙好吓人，害我抓不着…… 谁能把那家伙弄走呀……”\n阶段2（错过）：“我在这里发现了金闪闪的生物， 可却没抓住……墙上那家伙太吓人了，我不敢靠近…… 那个时候如果能想办法赶走那家伙……”\n阶段3（赶走怪物后）：“呀——！抓住金闪闪的生物啦！得亏墙上那家伙不在了！ 虽然不知道是谁，谢谢赶走那家伙的人！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #12",
+    "seq": 11
+  },
+  {
+    "id": "FN-012",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "ZoraRiver",
+    "x": 32.1,
+    "y": 34.86,
+    "world": [
+      -27.17,
+      105.17,
+      -30.93
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "卓拉河 · 妖精的思绪 #13",
+    "en": "ZoraRiver Fairy's Note #13",
+    "loc": "卓拉河",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“在松软土洞里的孩子， 和石头底下的孩子能成为好朋友吗？”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #13",
+    "seq": 12
+  },
+  {
+    "id": "FN-013",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "DeathMountainTrail",
+    "x": 66.08,
+    "y": 57.5,
+    "world": [
+      -9.96,
+      121.22,
+      -20.0
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "死亡之山登山道 · 妖精的思绪 #14",
+    "en": "DeathMountainTrail Fairy's Note #14",
+    "loc": "死亡之山登山道",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“在地面慢慢转的叶片， 到了暴风雨的日子会转得特别快！感觉就像要飞起来了似的， 看着特别有意思！”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #14",
+    "seq": 13
+  },
+  {
+    "id": "FN-014",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "LonLonRanch",
+    "x": 13.2,
+    "y": 62.67,
+    "world": [
+      -152.82,
+      151.22,
+      259.12
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "荣蓉牧场 · 妖精的思绪 #15",
+    "en": "LonLonRanch Fairy's Note #15",
+    "loc": "荣蓉牧场",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“我喜欢从这里眺望海拉鲁平原！ 无论白天还是晚上，景色都好美。要是能反复欣赏就好啦～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #15",
+    "seq": 14
+  },
+  {
+    "id": "FN-015",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "Graveyard",
+    "x": 69.64,
+    "y": 47.82,
+    "world": [
+      50.83,
+      107.44,
+      2.64
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "墓地 · 妖精的思绪 #16",
+    "en": "Graveyard Fairy's Note #16",
+    "loc": "墓地",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "",
+    "rumor": "“掉到坟墓底下，遇见了可怕的怪物！不过我拼命唱歌，怪物就不追我了。 我唱的是什么歌来着～？”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #16",
+    "seq": 15
+  },
+  {
+    "id": "FN-016",
+    "cat": "fairynote",
+    "map": "ForestTemple",
+    "area": "3F",
+    "x": 90.07,
+    "y": 18.5,
+    "world": [
+      55.01,
+      119.9,
+      -53.86
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "森之神殿 · 妖精的思绪 #19",
+    "en": "ForestTemple Fairy's Note #19",
+    "loc": "森之神殿 (3F)",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "迪荧之火",
+    "rumor": "“这个房间安静舒适， 可惜有点潮潮的……能不能来点柔和的光照， 把房间里晒得干燥一些呀～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #19",
+    "seq": 16
+  },
+  {
+    "id": "FN-017",
+    "cat": "fairynote",
+    "map": "FireTemple",
+    "area": "4F",
+    "x": 15.13,
+    "y": 65.4,
+    "world": [
+      -63.75,
+      194.3,
+      10.79
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "火之神殿 · 妖精的思绪 #20",
+    "en": "FireTemple Fairy's Note #20",
+    "loc": "火之神殿 (4F)",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "迪荧之火",
+    "rumor": "“我最喜欢明亮的地方！因为有熔岩，这里也算明亮。 要是能再亮一点就更好啦～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #20",
+    "seq": 17
+  },
+  {
+    "id": "FN-018",
+    "cat": "fairynote",
+    "map": "IceCavern",
+    "area": "0F",
+    "x": 90.4,
+    "y": 44.05,
+    "world": [
+      79.08,
+      104.18,
+      -3.6
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "冰之洞窟 · 妖精的思绪 #21",
+    "en": "IceCavern Fairy's Note #21",
+    "loc": "冰之洞窟 (0F)",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "迪荧之火",
+    "rumor": "“我虽然喜欢冰雪， 可实在有点太冷了。要是有暖暖的光照下来， 我都不知道会有多开心～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #21",
+    "seq": 18
+  },
+  {
+    "id": "FN-019",
+    "cat": "fairynote",
+    "map": "WaterTemple",
+    "area": "2F",
+    "x": 46.59,
+    "y": 66.98,
+    "world": [
+      -54.09,
+      105.67,
+      -11.5
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "水之神殿 · 妖精的思绪 #22",
+    "en": "WaterTemple Fairy's Note #22",
+    "loc": "水之神殿 (2F)",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "迪荧之火",
+    "rumor": "“玩水虽然开心， 可这里湿气太重了。我开始有点怀念 爽朗明亮的阳光啦。”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #22",
+    "seq": 19
+  },
+  {
+    "id": "FN-020",
+    "cat": "fairynote",
+    "map": "BottomOfTheWell",
+    "area": "B1",
+    "x": 45.68,
+    "y": 54.54,
+    "world": [
+      -54.27,
+      101.0,
+      -24.66
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "井底 · 妖精的思绪 #23",
+    "en": "BottomOfTheWell Fairy's Note #23",
+    "loc": "井底 (B1)",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "暴风雨之歌",
+    "rumor": "“那个转啊转大叔哼的歌， 我又想听了呢。可是去那边的路好远， 我现在就想听呀～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #23",
+    "seq": 20
+  },
+  {
+    "id": "FN-021",
+    "cat": "fairynote",
+    "map": "ShadowTemple",
+    "area": "B3",
+    "x": 58.81,
+    "y": 86.25,
+    "world": [
+      16.91,
+      57.37,
+      86.55
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "暗之神殿 · 妖精的思绪 #24",
+    "en": "ShadowTemple Fairy's Note #24",
+    "loc": "暗之神殿 (B3)",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "暴风雨之歌",
+    "rumor": "“其他地方都有风， 吹着可舒服了。真希望在这里 也能刮一场大风呀～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #24",
+    "seq": 21
+  },
+  {
+    "id": "FN-022",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "DesertColossus",
+    "x": 26.8,
+    "y": 49.5,
+    "world": [
+      -159.19,
+      110.86,
+      10.3
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "沙漠巨像 · 妖精的思绪 #25",
+    "en": "DesertColossus Fairy's Note #25",
+    "loc": "沙漠巨像",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "暴风雨之歌",
+    "rumor": "“我喜欢这里的景色， 可惜就是太干燥了。能不能下场雨呀～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #25",
+    "seq": 22
+  },
+  {
+    "id": "FN-023",
+    "cat": "fairynote",
+    "map": "hyrule",
+    "area": "Graveyard",
+    "x": 74.5,
+    "y": 49.0,
+    "world": [
+      142.35,
+      98.31,
+      5.52
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "墓地 · 妖精的思绪 #26",
+    "en": "Graveyard Fairy's Note #26",
+    "loc": "王家之墓内部（锚定至墓穴入口）",
+    "howto": "靠近发光处调查，由娜薇念出妖精留下的思绪。",
+    "req": "太阳之歌",
+    "rumor": "“那块石碑上刻的曲子 是怎么样的来着？有没有人能让我再听一次呢～”",
+    "note": "★ Switch 2 重制版独家要素！存档可逐条自动同步已读状态。",
+    "tpl": "gossip",
+    "shortZh": "妖精的思绪 #26",
+    "seq": 23
+  },
+  {
+    "id": "SC-001",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "DeathMountainCrater",
+    "x": 81.49,
+    "y": 39.15,
+    "world": [
+      29.22,
+      110.75,
+      -5.78
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "死亡之山火山口 · 稻草人召唤点",
+    "en": "DeathMountainCrater Scarecrow Spot",
+    "loc": "死亡之山火山口",
+    "howto": "成年火山口西侧断崖（通往火山口高台心之碎片附近）",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "[[HP-003|火山口心之碎片]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 1
+  },
+  {
+    "id": "SC-002",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "DeathMountainCrater",
+    "x": 74.82,
+    "y": 52.96,
+    "world": [
+      20.69,
+      115.78,
+      12.73
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "死亡之山火山口 · 稻草人召唤点",
+    "en": "DeathMountainCrater Scarecrow Spot",
+    "loc": "死亡之山火山口",
+    "howto": "成年火山口东侧壁崖（通往 [[GS-004|黄金蜘蛛]] 或高台）",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "[[GS-004|火山口蜘蛛]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 2
+  },
+  {
+    "id": "SC-003",
+    "cat": "scarecrow",
+    "map": "DodongoCavern",
+    "area": "1F",
+    "x": 66.41,
+    "y": 62.52,
+    "world": [
+      55.61,
+      103.47,
+      -14.93
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "多东哥洞窟 · 稻草人召唤点",
+    "en": "DodongoCavern Scarecrow Spot",
+    "loc": "多东哥洞窟 (1F)",
+    "howto": "多东哥洞窟 1F 大厅东侧高台，召唤皮埃尔钩索飞上取得 [[GS-062|黄金蜘蛛]]",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "[[GS-062|稻草人高台蜘蛛]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 3
+  },
+  {
+    "id": "SC-004",
+    "cat": "scarecrow",
+    "map": "FireTemple",
+    "area": "3F",
+    "x": 62.37,
+    "y": 50.93,
+    "world": [
+      41.87,
+      157.0,
+      -10.51
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "火之神殿 · 稻草人召唤点",
+    "en": "FireTemple Scarecrow Spot",
+    "loc": "火之神殿 (3F)",
+    "howto": "火之神殿 5F 平台边缘，吹歌召出皮埃尔前往隐藏顶室取得 [[GS-068|黄金蜘蛛]] / [[GS-069|外墙蜘蛛]]",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "[[GS-068|隐藏顶室蜘蛛]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 4
+  },
+  {
+    "id": "SC-005",
+    "cat": "scarecrow",
+    "map": "ForestTemple",
+    "area": "2F",
+    "x": 83.41,
+    "y": 27.65,
+    "world": [
+      41.28,
+      113.26,
+      -38.02
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "森之神殿 · 稻草人召唤点",
+    "en": "ForestTemple Scarecrow Spot",
+    "loc": "森之神殿 (2F)",
+    "howto": "森之神殿中庭北侧高台，召唤皮埃尔捷径上楼",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 5
+  },
+  {
+    "id": "SC-006",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "GerudoFortress",
+    "x": 40.41,
+    "y": 24.5,
+    "world": [
+      56.02,
+      131.47,
+      -80.01
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "格鲁德要塞 · 稻草人召唤点",
+    "en": "GerudoFortress Scarecrow Spot",
+    "loc": "格鲁德要塞",
+    "howto": "格鲁德要塞北侧屋顶高台，召唤皮埃尔直达屋顶 [[CH-043|宝箱]] 区域",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 6
+  },
+  {
+    "id": "SC-007",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "GerudoFortress",
+    "x": 16.5,
+    "y": 62.5,
+    "world": [
+      1.5,
+      105.97,
+      -63.14
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "格鲁德修练场 · 稻草人召唤点",
+    "en": "GerudoFortress Scarecrow Spot",
+    "loc": "格鲁德修练场（入口锚定）",
+    "howto": "格鲁德修练场北侧机关房，召唤皮埃尔抄近道",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 7
+  },
+  {
+    "id": "SC-008",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "x": 75.14,
+    "y": 42.22,
+    "world": [
+      -106.12,
+      131.14,
+      472.4
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "海利亚湖畔 · 稻草人召唤点",
+    "en": "LakeHylia Scarecrow Spot",
+    "loc": "海利亚湖畔",
+    "howto": "海利亚湖南岸（波努鲁南侧草坪），成年重奏稻草人之歌验证旋律",
+    "req": "稻草人之歌",
+    "reward": "[[song-scarecrow|稻草人之歌]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 8
+  },
+  {
+    "id": "SC-009",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "x": 43.31,
+    "y": 64.09,
+    "world": [
+      -211.75,
+      131.29,
+      529.59
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "海利亚湖畔 · 稻草人召唤点",
+    "en": "LakeHylia Scarecrow Spot",
+    "loc": "海利亚湖畔",
+    "howto": "海利亚湖西南小岛附近高地，可召唤皮埃尔欣赏风景与练习钩索",
+    "req": "稻草人之歌",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 9
+  },
+  {
+    "id": "SC-010",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "LakeHylia",
+    "x": 54.3,
+    "y": 21.24,
+    "world": [
+      -175.3,
+      146.66,
+      417.53
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "海利亚湖畔 · 稻草人召唤点",
+    "en": "LakeHylia Scarecrow Spot",
+    "loc": "海利亚湖畔",
+    "howto": "海利亚湖实验室屋顶边缘，召唤皮埃尔可直上屋顶取 [[HP-023|实验室屋顶心之碎片]]",
+    "req": "稻草人之歌",
+    "reward": "[[HP-023|实验室屋顶心碎]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "hostPinId": "HP-021",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 10
+  },
+  {
+    "id": "SC-011",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "SacredForestMeadow",
+    "x": 41.06,
+    "y": 80.74,
+    "world": [
+      -11.12,
+      104.59,
+      48.08
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "森之圣域 · 稻草人召唤点",
+    "en": "SacredForestMeadow Scarecrow Spot",
+    "loc": "森之圣域",
+    "howto": "森之圣域迷宫走廊外侧高墙，召唤皮埃尔可从上方快速通行",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 11
+  },
+  {
+    "id": "SC-012",
+    "cat": "scarecrow",
+    "map": "ShadowTemple",
+    "area": "B3",
+    "x": 78.68,
+    "y": 39.03,
+    "world": [
+      106.26,
+      51.05,
+      -45.91
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "暗之神殿 · 稻草人召唤点",
+    "en": "ShadowTemple Scarecrow Spot",
+    "loc": "暗之神殿 (B3)",
+    "howto": "暗之神殿东侧大厅深坑边缘，召唤皮埃尔越过陷阱",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 12
+  },
+  {
+    "id": "SC-013",
+    "cat": "scarecrow",
+    "map": "ShadowTemple",
+    "area": "B3",
+    "x": 20.07,
+    "y": 44.78,
+    "world": [
+      -157.28,
+      52.55,
+      -29.78
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "暗之神殿 · 稻草人召唤点",
+    "en": "ShadowTemple Scarecrow Spot",
+    "loc": "暗之神殿 (B3)",
+    "howto": "暗之神殿幽灵船/西侧深渊边缘，召唤皮埃尔辅助定位",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 13
+  },
+  {
+    "id": "SC-014",
+    "cat": "scarecrow",
+    "map": "SpiritTemple",
+    "area": "2F",
+    "x": 41.56,
+    "y": 21.37,
+    "world": [
+      -17.76,
+      129.14,
+      -67.37
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "魂之神殿 · 稻草人召唤点",
+    "en": "SpiritTemple Scarecrow Spot",
+    "loc": "魂之神殿 (2F)",
+    "howto": "魂之神殿 3F 巨像大厅边缘，召唤皮埃尔钩索前往高台 [[GS-094|黄金蜘蛛]]",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "[[GS-094|巨像大厅蜘蛛]]",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 14
+  },
+  {
+    "id": "SC-015",
+    "cat": "scarecrow",
+    "map": "WaterTemple",
+    "area": "3F",
+    "x": 61.88,
+    "y": 78.53,
+    "world": [
+      -19.0,
+      124.42,
+      11.27
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "水之神殿 · 稻草人召唤点",
+    "en": "WaterTemple Scarecrow Spot",
+    "loc": "水之神殿 (3F)",
+    "howto": "水之神殿上层大厅高台，召唤皮埃尔可跳过部分调水位步骤",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 15
+  },
+  {
+    "id": "SC-016",
+    "cat": "scarecrow",
+    "map": "hyrule",
+    "area": "ZoraFountain",
+    "x": 46.58,
+    "y": 56.54,
+    "world": [
+      28.8,
+      108.5,
+      -0.46
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "卓拉喷泉 · 稻草人召唤点",
+    "en": "ZoraFountain Scarecrow Spot",
+    "loc": "卓拉喷泉",
+    "howto": "卓拉喷泉东侧冰面高台，召唤皮埃尔辅助移动",
+    "req": "稻草人之歌、钩索或长钩索",
+    "reward": "捷径 / 高台通行",
+    "note": "吹奏 [[song-scarecrow|稻草人之歌]] 即可召出皮埃尔；存档支持自动同步。",
+    "tpl": "landmark",
+    "shortZh": "稻草人召唤点",
+    "seq": 16
+  },
+  {
+    "id": "CW-001",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "LonLonRanch",
+    "x": 51.64,
+    "y": 28.59,
+    "world": [
+      -85.27,
+      150.69,
+      204.99
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "荣蓉牧场牛棚（2 头）",
+    "en": "LonLonRanch Cow",
+    "loc": "荣蓉牧场",
+    "howto": "牧场牛棚内有 2 头奶牛，对牛吹奏伊波娜之歌即可免费装满荣蓉牛奶。",
+    "req": "伊波娜之歌、空瓶",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "tpl": "facility",
+    "shortZh": "荣蓉牧场牛棚（2 头）",
+    "seq": 1
+  },
+  {
+    "id": "CW-002",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 16.29,
+    "y": 34.34,
+    "world": [
+      -257.56,
+      120.29,
+      129.35
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "海拉鲁平原西北蛛网洞奶牛",
+    "en": "HyruleField Cow",
+    "loc": "海拉鲁平原",
+    "howto": "位于海拉鲁平原西北角蛛网洞（[[GR-015|奶牛洞]]）内，炸开洞口进入后吹奏伊波娜之歌取奶。",
+    "req": "伊波娜之歌、空瓶",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "hostPinId": "GR-015",
+    "tpl": "facility",
+    "shortZh": "海拉鲁平原西北蛛网洞奶牛",
+    "seq": 2
+  },
+  {
+    "id": "CW-003",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "KakarikoVillage",
+    "x": 53.73,
+    "y": 89.45,
+    "world": [
+      -46.74,
+      104.61,
+      114.64
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "卡卡利科村英帕家奶牛",
+    "en": "KakarikoVillage Cow",
+    "loc": "卡卡利科村",
+    "howto": "位于英帕家后方二层栅栏内，需从墓地/屋顶路线或跳跃进入，对牛吹奏伊波娜之歌取奶。",
+    "req": "伊波娜之歌、空瓶",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "tpl": "facility",
+    "shortZh": "卡卡利科村英帕家奶牛",
+    "seq": 3
+  },
+  {
+    "id": "CW-004",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "DeathMountainTrail",
+    "x": 53.61,
+    "y": 59.72,
+    "world": [
+      -25.31,
+      63.71,
+      -13.92
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "死亡之山登山道奶牛洞",
+    "en": "DeathMountainTrail Cow",
+    "loc": "死亡之山登山道",
+    "howto": "位于登山道秘密洞穴（[[GR-003|奶牛洞]]）内，炸开洞口进入后吹奏伊波娜之歌取奶。",
+    "req": "伊波娜之歌、空瓶",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "hostPinId": "GR-003",
+    "tpl": "facility",
+    "shortZh": "死亡之山登山道奶牛洞",
+    "seq": 4
+  },
+  {
+    "id": "CW-005",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "GerudoValley",
+    "x": 41.32,
+    "y": 48.67,
+    "world": [
+      -7.85,
+      47.2,
+      -15.23
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "格鲁德之谷瀑布下牛洞",
+    "en": "GerudoValley Cow",
+    "loc": "格鲁德之谷",
+    "howto": "幼年跳下格鲁德之谷瀑布旁的凸台即可见到奶牛，吹奏伊波娜之歌取奶。",
+    "req": "伊波娜之歌、空瓶",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "tpl": "facility",
+    "shortZh": "格鲁德之谷瀑布下牛洞",
+    "seq": 5
+  },
+  {
+    "id": "CW-006",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "GerudoFortress",
+    "x": 41.15,
+    "y": 79.96,
+    "world": [
+      58.2,
+      115.0,
+      56.27
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "格鲁德要塞屋顶高台奶牛",
+    "en": "GerudoFortress Cow",
+    "loc": "格鲁德要塞",
+    "howto": "成年在格鲁德要塞屋顶区域可找到奶牛，吹奏伊波娜之歌取奶。",
+    "req": "伊波娜之歌、空瓶",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "tpl": "facility",
+    "shortZh": "格鲁德要塞屋顶高台奶牛",
+    "seq": 6
+  },
+  {
+    "id": "CW-007",
+    "cat": "cow",
+    "map": "hyrule",
+    "area": "KokiriForest",
+    "x": 34.92,
+    "y": 63.94,
+    "world": [
+      -44.55,
+      118.4,
+      16.64
+    ],
+    "era": "Adult",
+    "time": "Any",
+    "zh": "林克家奖品牛（赛马破纪录）",
+    "en": "KokiriForest Cow",
+    "loc": "科奇里森林",
+    "howto": "成年在荣蓉牧场环形赛道（[[MG-008|牧场赛马]]）突破 50 秒纪录后，玛蓉会将这头牛送到林克家中！",
+    "req": "伊波娜之歌、空瓶、伊波娜",
+    "reward": "荣蓉牛奶（满瓶）",
+    "note": "Switch 2 重制版新增：戴不同面具靠近奶牛有专属趣味台词（详见攻略库专题 Tab）。",
+    "hostPinId": "dream-pandemonium",
+    "tpl": "facility",
+    "shortZh": "林克家奖品牛（赛马破纪录）",
+    "seq": 7
+  },
+  {
+    "id": "MS-001",
+    "cat": "merchant",
+    "map": "BottomOfTheWell",
+    "area": "B1",
+    "x": 57.8,
+    "y": 68.76,
+    "world": [
+      -32.6,
+      101.0,
+      0.52
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "井底 · 小贩果（★ 售卖小贩果坚果）",
+    "en": "BottomOfTheWell Business Scrub",
+    "loc": "井底 (B1)",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：绿药水、魔力瓶（小）、小贩果坚果。",
+    "req": "德库盾或海利亚盾",
+    "reward": "绿药水、魔力瓶（小）、小贩果坚果",
+    "note": "★ 售卖「小贩果坚果」后可随时在野外呼唤流浪小贩果！",
+    "tpl": "landmark",
+    "shortZh": "小贩果（★ 售卖小贩果坚果）",
+    "seq": 1
+  },
+  {
+    "id": "MS-002",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "DeathMountainCrater",
+    "x": 40.63,
+    "y": 68.09,
+    "world": [
+      -23.0,
+      119.14,
+      33.0
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "死亡之山火山口 · 小贩果（心之碎片）",
+    "en": "DeathMountainCrater Business Scrub",
+    "loc": "死亡之山火山口",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：心之碎片。",
+    "req": "",
+    "reward": "心之碎片",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "hostPinId": "HP-001",
+    "tpl": "landmark",
+    "shortZh": "小贩果（心之碎片）",
+    "seq": 2
+  },
+  {
+    "id": "MS-003",
+    "cat": "merchant",
+    "map": "DodongoCavern",
+    "area": "1F",
+    "x": 69.41,
+    "y": 18.01,
+    "world": [
+      62.75,
+      100.4,
+      -94.0
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "多东哥洞窟 · 小贩果",
+    "en": "DodongoCavern Business Scrub",
+    "loc": "多东哥洞窟 (1F)",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：常见补给 / 交易。",
+    "req": "",
+    "reward": "常见补给 / 交易",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果",
+    "seq": 3
+  },
+  {
+    "id": "MS-004",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "HyruleField",
+    "x": 61.52,
+    "y": 12.79,
+    "world": [
+      25.05,
+      129.88,
+      22.06
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 小贩果（心之碎片 · 暗号）",
+    "en": "HyruleField Business Scrub",
+    "loc": "海拉鲁平原",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：心之碎片。",
+    "req": "",
+    "reward": "心之碎片",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果（心之碎片 · 暗号）",
+    "seq": 4
+  },
+  {
+    "id": "MS-005",
+    "cat": "merchant",
+    "map": "InsideJabuJabuBelly",
+    "area": "B1",
+    "x": 61.37,
+    "y": 75.49,
+    "world": [
+      -27.67,
+      74.11,
+      -42.52
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "加卜加卜大人腹中 · 小贩果",
+    "en": "InsideJabuJabuBelly Business Scrub",
+    "loc": "加卜加卜大人腹中 (B1)",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：常见补给 / 交易。",
+    "req": "",
+    "reward": "常见补给 / 交易",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果",
+    "seq": 5
+  },
+  {
+    "id": "MS-006",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "KokiriForest",
+    "x": 6.84,
+    "y": 43.69,
+    "world": [
+      -128.02,
+      114.59,
+      -15.31
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "科奇里森林 · 小贩果（木棒袋升级）",
+    "en": "KokiriForest Business Scrub",
+    "loc": "科奇里森林",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：德库木棒袋（20）。",
+    "req": "",
+    "reward": "德库木棒袋（20）",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果（木棒袋升级）",
+    "seq": 6
+  },
+  {
+    "id": "MS-007",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LonLonRanch",
+    "x": 71.18,
+    "y": 87.84,
+    "world": [
+      -50.93,
+      132.66,
+      299.1
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 小贩果",
+    "en": "LonLonRanch Business Scrub",
+    "loc": "海拉鲁平原",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：炸弹 ×20、炸弹 ×10、炸弹鼠 ×10。",
+    "req": "",
+    "reward": "炸弹 ×20、炸弹 ×10、炸弹鼠 ×10",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果",
+    "seq": 7
+  },
+  {
+    "id": "MS-008",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LonLonRanch",
+    "x": 75.22,
+    "y": 92.09,
+    "world": [
+      -43.83,
+      132.66,
+      305.86
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 小贩果（★ 售卖小贩果坚果）",
+    "en": "LonLonRanch Business Scrub",
+    "loc": "海拉鲁平原",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：德库坚果 ×5、虫子、小贩果坚果。",
+    "req": "德库盾或海利亚盾",
+    "reward": "德库坚果 ×5、虫子、小贩果坚果",
+    "note": "★ 售卖「小贩果坚果」后可随时在野外呼唤流浪小贩果！",
+    "tpl": "landmark",
+    "shortZh": "小贩果（★ 售卖小贩果坚果）",
+    "seq": 8
+  },
+  {
+    "id": "MS-009",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LonLonRanch",
+    "x": 72.63,
+    "y": 90.66,
+    "world": [
+      -48.38,
+      132.66,
+      303.58
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "海拉鲁平原 · 小贩果",
+    "en": "LonLonRanch Business Scrub",
+    "loc": "海拉鲁平原",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：德库种子 ×10、德库种子 ×30、魔力瓶（小）。",
+    "req": "",
+    "reward": "德库种子 ×10、德库种子 ×30、魔力瓶（小）",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果",
+    "seq": 9
+  },
+  {
+    "id": "MS-010",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LostWood",
+    "x": 51.13,
+    "y": 15.79,
+    "world": [
+      8.79,
+      82.89,
+      -89.41
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "迷途森林 · 小贩果",
+    "en": "LostWood Business Scrub",
+    "loc": "迷途森林",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：箭 ×30、箭 ×10、魔力瓶（小）、德库种子 ×10、德库种子 ×30。",
+    "req": "",
+    "reward": "箭 ×30、箭 ×10、魔力瓶（小）、德库种子 ×10、德库种子 ×30",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果",
+    "seq": 10
+  },
+  {
+    "id": "MS-011",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LostWood",
+    "x": 50.55,
+    "y": 17.27,
+    "world": [
+      7.3,
+      82.89,
+      -85.59
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "迷途森林 · 小贩果（坚果袋升级）",
+    "en": "LostWood Business Scrub",
+    "loc": "迷途森林",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：德库坚果袋（30）。",
+    "req": "",
+    "reward": "德库坚果袋（30）",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "hostPinId": "upg-nut-30",
+    "tpl": "landmark",
+    "shortZh": "小贩果（坚果袋升级）",
+    "seq": 11
+  },
+  {
+    "id": "MS-012",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LostWood",
+    "x": 30.2,
+    "y": 78.55,
+    "world": [
+      -45.24,
+      95.23,
+      72.55
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "迷途森林 · 小贩果（木棒袋升级）",
+    "en": "LostWood Business Scrub",
+    "loc": "迷途森林",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：德库木棒袋（20）。",
+    "req": "",
+    "reward": "德库木棒袋（20）",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "hostPinId": "upg-stick-20",
+    "tpl": "landmark",
+    "shortZh": "小贩果（木棒袋升级）",
+    "seq": 12
+  },
+  {
+    "id": "MS-013",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LostWood",
+    "x": 52.45,
+    "y": 34.47,
+    "world": [
+      12.2,
+      100.0,
+      -41.2
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "迷途森林 · 小贩果（收购虫子）",
+    "en": "LostWood Business Scrub",
+    "loc": "迷途森林",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：常见补给 / 交易。",
+    "req": "",
+    "reward": "常见补给 / 交易",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果（收购虫子）",
+    "seq": 13
+  },
+  {
+    "id": "MS-014",
+    "cat": "merchant",
+    "map": "hyrule",
+    "area": "LostWood",
+    "x": 55.18,
+    "y": 30.59,
+    "world": [
+      19.23,
+      99.92,
+      -51.21
+    ],
+    "era": "Child",
+    "time": "Any",
+    "zh": "迷途森林 · 小贩果",
+    "en": "LostWood Business Scrub",
+    "loc": "迷途森林",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：红药水、绿药水、回复心 ×3、回复心、魔力瓶（小）。",
+    "req": "",
+    "reward": "红药水、绿药水、回复心 ×3、回复心、魔力瓶（小）",
+    "note": "部分洞穴内商业德库见对应秘密洞穴说明。",
+    "tpl": "landmark",
+    "shortZh": "小贩果",
+    "seq": 14
+  },
+  {
+    "id": "MS-015",
+    "cat": "merchant",
+    "map": "ShadowTemple",
+    "area": "B2",
+    "x": 81.52,
+    "y": 85.93,
+    "world": [
+      119.01,
+      61.4,
+      85.64
+    ],
+    "era": "Both",
+    "time": "Any",
+    "zh": "暗之神殿 · 小贩果（★ 售卖小贩果坚果）",
+    "en": "ShadowTemple Business Scrub",
+    "loc": "暗之神殿 (B2)",
+    "howto": "用盾牌弹回它吐出的树果即可停战交易。商品：绿药水、魔力瓶（小）、小贩果坚果。",
+    "req": "德库盾或海利亚盾",
+    "reward": "绿药水、魔力瓶（小）、小贩果坚果",
+    "note": "★ 售卖「小贩果坚果」后可随时在野外呼唤流浪小贩果！",
+    "tpl": "landmark",
+    "shortZh": "小贩果（★ 售卖小贩果坚果）",
+    "seq": 15
   },
   {
     "id": "HC-001",

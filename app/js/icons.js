@@ -190,6 +190,28 @@
       svg: '<path fill="#fff" d="M12 3l6 5-6 5-6-5z"/>' +
            '<path fill="#fef9c3" d="M12 11l6 5-6 5-6-5z" opacity="0.9"/>' +
            '<path fill="#fff" d="M4 18.5h16v2.5H4z" opacity="0.7"/>'
+    },
+    fairynote: {
+      color: "#38bdf8",
+      bg: "linear-gradient(135deg, #38bdf8, #0284c7)",
+      border: "#bae6fd",
+      svg: '<circle cx="12" cy="12" r="3.4" fill="#fff"/>' +
+           '<path fill="#e0f2fe" d="M12 4l1.6 4.8L18.4 10.4l-4.8 1.6L12 16.8l-1.6-4.8-4.8-1.6 4.8-1.6z"/>'
+    },
+    scarecrow: {
+      color: "#a3e635",
+      bg: "linear-gradient(135deg, #a3e635, #4d7c0f)",
+      border: "#ecfccb",
+      svg: '<path fill="#fff" d="M11 4h2v16h-2zM5 9h14v2H5z"/>' +
+           '<circle cx="12" cy="6" r="2.6" fill="#fef08a"/>'
+    },
+    cow: {
+      color: "#fde68a",
+      bg: "linear-gradient(135deg, #fde68a, #ca8a04)",
+      border: "#fef9c3",
+      svg: '<path fill="#fff" d="M6 9a6 6 0 0 1 12 0v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9z"/>' +
+           '<circle cx="9.5" cy="12" r="1.2" fill="#451a03"/>' +
+           '<circle cx="14.5" cy="12" r="1.2" fill="#451a03"/>'
     }
   };
 
@@ -222,7 +244,10 @@
     warp: ["MapIconAi_warp.png"],
     item: ["MapIconAi_item.png"],
     npc: ["MapIconAi_npc.png"],
-    merchant: ["MapIconAi_merchant.png"]
+    merchant: ["MapIconAi_merchant.png"],
+    fairynote: ["MapIconRemake_fairynote.png"],
+    scarecrow: ["MapIconRemake_scarecrow.png"],
+    cow: ["MapIconRemake_cow.png"]
   };
 
   /* 点位级官方专属图标映射（基于 RomFS 48 张 MapIcon 原图） */
@@ -265,7 +290,11 @@
     "npc-poe-collector": "MapIconGhostShop_00.png",
     "npc-bombchu-merchant": "MapIconShopBombchu_00.png",
     "npc-carpenter-boss": "MapIconCarpenter_00.png",
-    "npc-kaepora": "MapIconAi_owl.png"
+    "npc-kaepora": "MapIconAi_owl.png",
+    "dream-pandemonium": "MapIconBoss_01.png",
+    "npc-bonooru": "MapIconRemake_scarecrow.png",
+    "npc-pierre": "MapIconRemake_scarecrow.png",
+    "npc-bean-seller": "MapIconMagicBean_00.png"
   };
 
   /**

@@ -1,13 +1,12 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T20:25:31+0800",
+  "generated": "2026-12-19T21:14:38+0800",
   "filesUrl": "https://oot.yalin.site/update/files/",
   "nav": {
     "version": "v1.2.1",
     "build": "fc83e7e3",
     "notes": [
-      "存档同步接口升级，支持同步心数、卢比与魔力值摘要。",
-      "适配地图 V1.2.0 背包与能力雷达自动同步。"
+      "存档自动同步完整联动背包与能力雷达，实时返回生命、卢比与魔力摘要。"
     ],
     "urlMode": "hash",
     "filesUrl": "https://oot.yalin.site/update/files/",
@@ -27,13 +26,14 @@
     "bytes": 13004726
   },
   "map": {
-    "version": "V1.2.0",
-    "build": "100e0a6a",
+    "version": "V1.3.0",
+    "build": "b5c476c7",
     "notes": [
-      "新增「🎒 背包与雷达」面板：收录 59 项官方道具与曲谱图标。",
-      "地图支持「只看当前可拿」，点开详情还能直接跳去获取缺少的道具。",
-      "存档模式下支持「假设推演」，临时勾选道具即可预览会解锁哪些收集点。",
-      "存档同步新增迷宫宝箱、魔豆软土、猫头鹰像与任务进度，并实时显示当前心数、卢比与魔力值。"
+      "新增 23 处「妖精的思绪」、16 处稻草人召唤点、7 处挤奶奶牛与 15 处商业德库 / 小贩果商贩。",
+      "攻略库新增「万魔殿」「妖精的思绪全集」「钓鱼全指南」「小贩果·奶牛·稻草人速查」，支持地图定位。",
+      "导入存档可自动同步妖精的思绪、稻草人、万魔殿再战/连战及钓鱼成就。",
+      "背包雷达新增「小贩果坚果」，共 60 项官方道具。",
+      "任务 NPC 定位更完整：补全波努鲁、音乐叔叔、中鼓隆、咕咕鸡姐姐等 10 名关键任务 NPC 位置。"
     ],
     "urlMode": "path",
     "filesUrl": "https://oot.yalin.site/",
@@ -1334,14 +1334,314 @@
         "s": 86768
       },
       {
+        "p": "assets/ui/items/Armor_Adult_Gauntlet_Gold.webp",
+        "h": "4f90407ab10714698fc856195a4ff9bbf848a0be186775c600b4dfbe36bb0394",
+        "s": 3258
+      },
+      {
+        "p": "assets/ui/items/Armor_Adult_Gauntlet_Silver.webp",
+        "h": "f98428abd054f9a94d47e7a44989f1e6004bff86584f60081fb730367e4da9a9",
+        "s": 3040
+      },
+      {
+        "p": "assets/ui/items/Armor_Adult_Goron.webp",
+        "h": "2ab4870bc0b414a0ac6c924c53d2c779a16a95c86aecef9f0a2d7b6b3fd020b9",
+        "s": 4178
+      },
+      {
+        "p": "assets/ui/items/Armor_Adult_HeavyBoot.webp",
+        "h": "9e2e34ed573878acbfe06f69651cb8669ecf75d2dd764bb56e7ffb769df6a7a3",
+        "s": 2754
+      },
+      {
+        "p": "assets/ui/items/Armor_Adult_HoverBoot.webp",
+        "h": "3cf7aa5418683e1cce38e3dab6b13ef1ac4ed7c592901bc1784ae624742bc495",
+        "s": 3044
+      },
+      {
+        "p": "assets/ui/items/Armor_Adult_Zora.webp",
+        "h": "1688f6685a31d5f2815f147e72a56caad049860c3a7c346c70ad41f480f3ec5b",
+        "s": 3990
+      },
+      {
+        "p": "assets/ui/items/Armor_Child_Gauntlet_Goron.webp",
+        "h": "bc7f9aeaa162919365b6738bd78365407b6b53b0f7c43e4a70153ce83357a7a9",
+        "s": 3104
+      },
+      {
+        "p": "assets/ui/items/Armor_Child_Mask_Bunny.webp",
+        "h": "cbbe309cd23e59800266f33d74dd010a7c7bc8079acdaa62949ddf2f6bc776af",
+        "s": 2746
+      },
+      {
+        "p": "assets/ui/items/Armor_Child_Mask_Keaton.webp",
+        "h": "c1c1896d5ea891b5c876381a089b812f8a97aefab9870880450e707375ae38ef",
+        "s": 1920
+      },
+      {
+        "p": "assets/ui/items/Armor_Child_Mask_Skull.webp",
+        "h": "85e68511132ed327dd68196da7035dd4be67b57004a2bf34ab895ab2d353be12",
+        "s": 2294
+      },
+      {
+        "p": "assets/ui/items/Armor_Child_Mask_Spooky.webp",
+        "h": "14c00455f69c25e2161f593eb9592dc73f748b8289fc74f02eec21af534431c8",
+        "s": 1458
+      },
+      {
+        "p": "assets/ui/items/Armor_Child_Mask_Truth.webp",
+        "h": "d496ea94bb340bf9319dd38fa1a7f258a64abf548d93c338c29c83d5b574e0d3",
+        "s": 2216
+      },
+      {
+        "p": "assets/ui/items/Armor_GlassTruth.webp",
+        "h": "22cd9cf7c9e7a86f623530a3a1462c2892f732fba49a90532c5b29f901eb8af7",
+        "s": 1878
+      },
+      {
+        "p": "assets/ui/items/Item_Arrow_Fire.webp",
+        "h": "0bde6d288dc69d26e7337e382b682246e8e0a5cc4b3e39ac48180beaa0934271",
+        "s": 3286
+      },
+      {
+        "p": "assets/ui/items/Item_Arrow_Ice.webp",
+        "h": "505060564352edd05d22fc1b05b59f2da8f2a1226714490e4de3c29564c743e1",
+        "s": 3384
+      },
+      {
+        "p": "assets/ui/items/Item_Arrow_Light.webp",
+        "h": "970189d390b691f1afb16f20571839c1b7c4c860f95e6acc001a84ede4785c90",
+        "s": 4078
+      },
+      {
+        "p": "assets/ui/items/Item_BombBag_Small.webp",
+        "h": "8375512c91a884c7f05d81e9f004c2117d84a8bcfe2f26db2a1c323f46152eb7",
+        "s": 2684
+      },
+      {
+        "p": "assets/ui/items/Item_Bombchu.webp",
+        "h": "c8d4096e9237c3462ce1630697714ee1d41b0626bfecc5a26b7e09e6da8b326c",
+        "s": 3188
+      },
+      {
+        "p": "assets/ui/items/Item_Boomerang.webp",
+        "h": "49bee1f9f608e30eafb8809236732b537975ee11b4aee06dee0bcc8eab65711f",
+        "s": 2090
+      },
+      {
+        "p": "assets/ui/items/Item_Bottle.webp",
+        "h": "81437164bf043350b4222c2a7287bdf9d6ad44e3b141b1d212f0b114db810cbf",
+        "s": 3000
+      },
+      {
+        "p": "assets/ui/items/Item_DekuNut.webp",
+        "h": "711e2aa4ba750d6117895c44e65a756e6fa8465abfafd2c4967546fc82b27c02",
+        "s": 2786
+      },
+      {
+        "p": "assets/ui/items/Item_DekuStick.webp",
+        "h": "e951a307984f01116e0d9a7120cdff90cd77a9f6116eab7cd6e1ca2f6636b326",
+        "s": 1834
+      },
+      {
+        "p": "assets/ui/items/Item_DinFire.webp",
+        "h": "c379837a50b1e5878e922a2451e441950ae1541e44f8fff89ac774ed13ca6370",
+        "s": 4358
+      },
+      {
+        "p": "assets/ui/items/Item_FairyBless_MP.webp",
+        "h": "ebc57b51d73dd0f8f5ecf906b5db683eb17947adab8ec6259b1f3769b15ea450",
+        "s": 3892
+      },
+      {
+        "p": "assets/ui/items/Item_FaroreWind.webp",
+        "h": "e0c756d13b57aaa25a157ebe0c45ad62bf7a40b7e3bf453e8f61cf8b44be944a",
+        "s": 4280
+      },
+      {
+        "p": "assets/ui/items/Item_Hammer.webp",
+        "h": "273dff65bb6abdbae09e052277e843c2a86cd16e0a9f6bb0ed0a7cd20f3f2beb",
+        "s": 2604
+      },
+      {
+        "p": "assets/ui/items/Item_Hookshot.webp",
+        "h": "7f76cd6e156571a0e7c85ceeaffc5fac33a872ab7c347df5f533cdd25632bcf0",
+        "s": 3700
+      },
+      {
+        "p": "assets/ui/items/Item_Longshot.webp",
+        "h": "c69c4563dffdb5dbd77218278f64a492b1295cc451dfdfa6520012ab44e752fa",
+        "s": 4042
+      },
+      {
+        "p": "assets/ui/items/Item_MagicBean.webp",
+        "h": "ce76553a42a176bd64f474949412f9b6afaa7533acde3d496b79e642b17310b9",
+        "s": 2676
+      },
+      {
+        "p": "assets/ui/items/Item_NayruLove.webp",
+        "h": "bbba509858fc9610b39fe2542ff3a78fcc13bc68b244b7f617f0b4eeeda4a23c",
+        "s": 4586
+      },
+      {
+        "p": "assets/ui/items/Item_Ocarina_Fairy.webp",
+        "h": "b4f016fbe96f1efd751448d30c44fe88817801232b4c44f2efe782664eb1a0e1",
+        "s": 2632
+      },
+      {
+        "p": "assets/ui/items/Item_Ocarina_Time.webp",
+        "h": "c7edca5bbe72a5e73613624ef42b76a634b900c16923fa13f9d6bdf5d2df3df9",
+        "s": 2414
+      },
+      {
+        "p": "assets/ui/items/Item_Scale_Gold.webp",
+        "h": "690925a836fddf3296f7659b9c7d029a8d42a11ad5662a26299068ec639fbc95",
+        "s": 3602
+      },
+      {
+        "p": "assets/ui/items/Item_Scale_Silver.webp",
+        "h": "79d6f0c0ba0af90252fbaef281baee9f24d86118b3fc66341a5231f3d064262a",
+        "s": 3014
+      },
+      {
+        "p": "assets/ui/items/Item_Token_Gerudo.webp",
+        "h": "a823d2efe44d136d78ac74128aff45839c4e4dfcea4eefa9ee8f54c9a3968bb2",
+        "s": 2238
+      },
+      {
+        "p": "assets/ui/items/Item_Wallet_Large.webp",
+        "h": "1548ec190d7595568c7cbcaca14cf9d27691a24767fbeb188ca9e25959faa013",
+        "s": 3650
+      },
+      {
+        "p": "assets/ui/items/Item_Wallet_Medium.webp",
+        "h": "a5a4cd8759a40c521585e70062297d8f6020589c7140da0fe5d4932e376e17c2",
+        "s": 3200
+      },
+      {
+        "p": "assets/ui/items/MapIconMiniGameEpona_00.webp",
+        "h": "3406bdb0830f710e8f837b9aa9f2f520ce0361bbc41909c75ac62acf7161384f",
+        "s": 3050
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_00.webp",
+        "h": "65630dee3bc90bc0b691e3823827ca08f7e2f820c4ca6dab1f12956e55f7835f",
+        "s": 2396
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_01.webp",
+        "h": "e0adad885a10a34a2aa8f86a6780806949cc1dc3974327edf9e0b5ee9ed6ae39",
+        "s": 3832
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_02.webp",
+        "h": "9e6bfbf7186f228264943a4b2c4c32c76dd39c3eff90b2be681f04515dbb3335",
+        "s": 4030
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_03.webp",
+        "h": "c236297da3a3e7413694b5a0af8bb855ead2c724c6bd804ed7cf8645146b52bf",
+        "s": 4520
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_04.webp",
+        "h": "f359f738fcc224c2466f7b597550e2df927ffc5a8d1b9f6634442a708ac11f68",
+        "s": 4604
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_05.webp",
+        "h": "677c5ba82074f1e4fd074300d131e4acf4cd4974667fc2df6971399ae568b254",
+        "s": 4172
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_06.webp",
+        "h": "e3c9272bfa3d1e25bf7a67a39f82783ceac41769f4391832c166669b8ea0f73b",
+        "s": 3322
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_07.webp",
+        "h": "8188fbaa6bd0cbf10259d43adc5201b43d47080616453a506873d28562f09e3f",
+        "s": 3744
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_08.webp",
+        "h": "15c38a4322fd343b75438efc11071b9859b6b2202224f6c74ea5580013859ad2",
+        "s": 3586
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_09.webp",
+        "h": "7e8bf059b93e68ab09b77a406d019eafb7ee7b46faf26bbd21bfcd79593bfa35",
+        "s": 4142
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_10.webp",
+        "h": "da57b72051fb6bb0c4e6fe2b895108430c14bb67ae1fd129bf59fe7d0d7f2535",
+        "s": 3860
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_11.webp",
+        "h": "8ad30ca707d45d7ee9d441ff51d14b648e00992e0959fb20451d3c804a364b4b",
+        "s": 2922
+      },
+      {
+        "p": "assets/ui/items/OcarinaMelodyIcon_12.webp",
+        "h": "8edc47a65fe43fdb7f8873ae2ada4345f8358b763c49df6b0e1220145007e8a8",
+        "s": 3830
+      },
+      {
+        "p": "assets/ui/items/Weapon_Range_Bow.webp",
+        "h": "aecfc51b6e7cbc30a83848b3ca541873ed516b6f6d79ea124cfd09ee2d2a70c6",
+        "s": 3026
+      },
+      {
+        "p": "assets/ui/items/Weapon_Range_SlingShot.webp",
+        "h": "e3f130e541910b662ebc966b54a85b46e2d3511ccc9f3ee841e6f707c8d18d3a",
+        "s": 4232
+      },
+      {
+        "p": "assets/ui/items/Weapon_Shield_Deku.webp",
+        "h": "e29e8a184d47f173af9a5e58426316feaae4553258f8e503a92b25c9508f77fd",
+        "s": 3314
+      },
+      {
+        "p": "assets/ui/items/Weapon_Shield_Hylian.webp",
+        "h": "21b51574506489eb213c4615c080099b36ec82dcfb395148a4a15ba5883eb6a7",
+        "s": 3668
+      },
+      {
+        "p": "assets/ui/items/Weapon_Shield_Mirror.webp",
+        "h": "3d8c08e2a9b3a27533268fe6285cd0fb491db6765c5d29f031b1995c343f8fe8",
+        "s": 3570
+      },
+      {
+        "p": "assets/ui/items/Weapon_Sword_Biggoron.webp",
+        "h": "4fcecdca3a4bf582ec80fea6a66615f59c259f5ccc7c8b43d83ada359815cf7d",
+        "s": 1678
+      },
+      {
+        "p": "assets/ui/items/Weapon_Sword_Kokiri.webp",
+        "h": "adfe58ca0244850dd1f4b10cd0c91d1739e1d92e9f65c6799af9e23409322838",
+        "s": 1998
+      },
+      {
+        "p": "assets/ui/items/Weapon_Sword_Master.webp",
+        "h": "914b59e8dba7c42e3685921fec835a7e28a1852633375b685605c03515837821",
+        "s": 1570
+      },
+      {
         "p": "css/style.css",
         "h": "5bc0ce1c2a6586a8bc8a58d2eac1e1d534ea4d0d46e59ab57f439fd2d1396264",
         "s": 89789
       },
       {
+        "p": "data/capabilities_data.js",
+        "h": "bec105a4755c3b78ca6ff21f7c55a6c734d91ba9c76f301dfa70f42bf9435314",
+        "s": 47553
+      },
+      {
         "p": "data/changelog.js",
-        "h": "e484b27451fadd9bd38ee1026848ecd9add0097fde0343ec2f5ab12340431cf8",
-        "s": 5310
+        "h": "7338954717dbae78bc054e8d15ff99c07803befc2f18f95322a8a6058c7d30a6",
+        "s": 6699
       },
       {
         "p": "data/maps_config.js",
@@ -1350,8 +1650,8 @@
       },
       {
         "p": "data/pins_data.js",
-        "h": "30abaa38440d866e81c6e059ec2061bc200fdf39d1d86d95af228854a68b0ed0",
-        "s": 398264
+        "h": "01fb93609a5f0a92718ef99d2b7bc05f433061d1bb80764051cb1b1ded92db91",
+        "s": 455785
       },
       {
         "p": "data/projections.js",
@@ -1360,8 +1660,8 @@
       },
       {
         "p": "data/quests_data.js",
-        "h": "0c358a486a6a851b3dc2930a8f4471726141bd5fb6ed36378ef7816aa92d1199",
-        "s": 130277
+        "h": "f21815ca60080e2e3c26422a12b7d61157033b39b59e9e678a9c67ce919b3bcc",
+        "s": 131119
       },
       {
         "p": "data/regions.js",
@@ -1370,8 +1670,8 @@
       },
       {
         "p": "data/save_flags.js",
-        "h": "3426099c576d556979d7110e4c3b801da313e17d689586ba37443442649061c6",
-        "s": 13048
+        "h": "aacfe0548c07bd28820e961ff3b20feabbc05adf6e361c2f80d3699af330bca2",
+        "s": 15765
       },
       {
         "p": "data/topology_data.js",
@@ -1385,28 +1685,28 @@
       },
       {
         "p": "guide.html",
-        "h": "0d914f18cc077acc7481e29d0d6215b76c842a2e361f2bdbf47dae8a6e29b4cc",
-        "s": 151400
+        "h": "aaecf3f205035dcf2887f07a34c7c814dd8c0f6dd73e86dc7bda349e1bae8992",
+        "s": 221059
       },
       {
         "p": "index.html",
-        "h": "d3f04663a51a8330ad6081bbd5c30d8562181ae678b50f00337e9b44fb648515",
+        "h": "40cc4237fd1ade75fbb6ace10550ec8e610bdcbb0b8fecccd370e1e2fb92593e",
         "s": 31514
       },
       {
         "p": "js/app.js",
-        "h": "7e4a14fc0b57031c8d23f3be95c37e18397ad6f4c4a055210872ad1e70fbef3f",
-        "s": 157372
+        "h": "657cc25f1cecf76e238d0a99fd2f70222017733335e2266c14b9947c28c494f4",
+        "s": 158853
       },
       {
         "p": "js/cat_tree.js",
-        "h": "3bc78b320fb55c1b63ef22a7218b76fad4765031d2bf2e76ed8e086d993856c8",
-        "s": 5428
+        "h": "220aa455e638cfb3583dbe7d1ba4c41c91e977bf824d4abe2f99db70eb45f6ec",
+        "s": 5877
       },
       {
         "p": "js/icons.js",
-        "h": "e2e449d241cf6f0821ba9c616dcdbe2b3cf00f445fd54ccf56a5e45cd5907aae",
-        "s": 14158
+        "h": "3a026722951e7d4ec4056fd1ff945fb37914120ee0c148b48f6908a2f63e34d8",
+        "s": 15383
       },
       {
         "p": "js/navi.js",
@@ -1424,12 +1724,17 @@
         "s": 29174
       },
       {
+        "p": "js/radar.js",
+        "h": "d0f46b326156bb36f32fed28cb5a363dcfce4003488e85cdf88890dd0408b00e",
+        "s": 22503
+      },
+      {
         "p": "js/save_sync.js",
-        "h": "34887c12f647318498ed5e7b4da021a6644a54a9ab468fdc13daaad71711c57e",
-        "s": 26378
+        "h": "90e40a0d5b6bcdbd9485b5923744251c8552afddca87ae0fa3a254184f4ce8be",
+        "s": 27668
       }
     ],
-    "count": 278,
-    "bytes": 32010474
+    "count": 339,
+    "bytes": 32405267
   }
 }

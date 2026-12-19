@@ -1104,7 +1104,8 @@
       {
         "no": 2,
         "text": "用炸弹停住小鼓隆问路",
-        "area": "GoronCity"
+        "area": "GoronCity",
+        "pinId": "npc-darunia-jr"
       },
       {
         "no": 3,
@@ -1126,6 +1127,7 @@
     ],
     "pinIds": [
       "SH-001",
+      "npc-darunia-jr",
       "KI-004",
       "BS-002"
     ],
@@ -1425,34 +1427,38 @@
         "no": 1,
         "text": "在海利亚湖畔找到波努鲁",
         "area": "LakeHylia",
-        "pinId": "song-scarecrow"
+        "pinId": "npc-pierre"
       },
       {
         "no": 2,
         "text": "吹奏自编的八音符旋律",
         "area": "LakeHylia",
-        "pinId": "song-scarecrow"
+        "pinId": "npc-bonooru"
       },
       {
         "no": 3,
         "text": "待波努鲁完全记住旋律",
-        "area": "LakeHylia"
+        "area": "LakeHylia",
+        "pinId": "song-scarecrow"
       },
       {
         "no": 4,
         "text": "成年后回湖畔重奏同曲",
         "area": "LakeHylia",
-        "pinId": "song-scarecrow"
+        "pinId": "npc-bonooru"
       },
       {
         "no": 5,
         "text": "习得稻草人之歌",
         "area": "LakeHylia",
-        "pinId": "song-scarecrow"
+        "pinId": "SC-008"
       }
     ],
     "pinIds": [
-      "song-scarecrow"
+      "npc-pierre",
+      "npc-bonooru",
+      "song-scarecrow",
+      "SC-008"
     ],
     "note": "可选；旋律由玩家自定。Zelda Wiki 将发起人标为皮埃尔，中文攻略作波努鲁。 | 稻草人之歌亦可配合长钩索使用。",
     "officialTip": "游戏内指引：为皮埃尔之外的稻草人也吹奏一曲"
@@ -1512,7 +1518,8 @@
       {
         "no": 1,
         "text": "音乐叔叔抱怨风车失控、井被封",
-        "area": "KakarikoVillage"
+        "area": "KakarikoVillage",
+        "pinId": "npc-windmill-man"
       },
       {
         "no": 2,
@@ -1529,7 +1536,7 @@
         "no": 4,
         "text": "对叔叔吹暴风雨之歌，井水抽干",
         "area": "KakarikoVillage",
-        "pinId": "song-storms"
+        "pinId": "npc-windmill-man"
       },
       {
         "no": 5,
@@ -1544,6 +1551,7 @@
       }
     ],
     "pinIds": [
+      "npc-windmill-man",
       "song-storms",
       "KI-001"
     ],
@@ -1610,12 +1618,13 @@
         "no": 1,
         "text": "用太阳之歌孵出口袋小鸡",
         "area": "KakarikoVillage",
-        "pinId": "npc-talon"
+        "pinId": "npc-cucco-lady"
       },
       {
         "no": 2,
         "text": "叫醒村中熟睡的塔隆",
-        "area": "LostWood"
+        "area": "LostWood",
+        "pinId": "npc-carpenter-son"
       },
       {
         "no": 3,
@@ -1643,7 +1652,8 @@
       }
     ],
     "pinIds": [
-      "npc-talon",
+      "npc-cucco-lady",
+      "npc-carpenter-son",
       "npc-carpenter-boss",
       "SH-004",
       "npc-kingzora",
@@ -1790,12 +1800,13 @@
         "no": 1,
         "text": "口袋蛋晒太阳孵成袖珍库克鸡",
         "area": "KakarikoVillage",
-        "pinId": "bottle-cucco"
+        "pinId": "npc-cucco-lady"
       },
       {
         "no": 2,
         "text": "叫醒塔隆，换科吉罗交工匠之子",
-        "area": "LostWood"
+        "area": "LostWood",
+        "pinId": "npc-carpenter-son"
       },
       {
         "no": 3,
@@ -1823,7 +1834,8 @@
       }
     ],
     "pinIds": [
-      "bottle-cucco",
+      "npc-cucco-lady",
+      "npc-carpenter-son",
       "SH-004",
       "npc-carpenter-boss",
       "npc-kingzora",
@@ -1885,17 +1897,20 @@
       {
         "no": 2,
         "text": "穿链桥与洞穴进入鼓隆城",
-        "area": "GoronCity"
+        "area": "GoronCity",
+        "pinId": "npc-medigoron"
       },
       {
         "no": 3,
         "text": "找到角落里的梅迪鼓隆",
-        "area": "GoronCity"
+        "area": "GoronCity",
+        "pinId": "npc-medigoron"
       },
       {
         "no": 4,
         "text": "花200卢比买下巨人之刃",
-        "area": "GoronCity"
+        "area": "GoronCity",
+        "pinId": "npc-medigoron"
       },
       {
         "no": 5,
@@ -1906,6 +1921,7 @@
     ],
     "pinIds": [
       "song-bolero",
+      "npc-medigoron",
       "npc-biggoron"
     ],
     "note": "双手武器，装备时无法举盾；换取大鼓隆之剑时被大鼓隆取走。",
@@ -2443,7 +2459,8 @@
       }
     ],
     "areas": [
-      "LonLonRanch"
+      "LonLonRanch",
+      "KokiriForest"
     ],
     "flow": [
       {
@@ -2461,22 +2478,27 @@
       {
         "no": 3,
         "text": "骑伊波娜跑两圈越障碍",
-        "area": "LonLonRanch"
+        "area": "LonLonRanch",
+        "pinId": "MG-008"
       },
       {
         "no": 4,
         "text": "约33秒完成即破纪录",
-        "area": "LonLonRanch"
+        "area": "LonLonRanch",
+        "pinId": "MG-008"
       },
       {
         "no": 5,
         "text": "奖品牛被送到林克家",
-        "area": "LonLonRanch"
+        "area": "KokiriForest",
+        "pinId": "CW-007"
       }
     ],
     "pinIds": [
       "song-epona",
-      "HP-024"
+      "HP-024",
+      "MG-008",
+      "CW-007"
     ],
     "note": "计时目标0:40.00；牛送到科奇里森林林克家。"
   },
@@ -3468,7 +3490,7 @@
         "no": 1,
         "text": "卓拉河买魔豆，首颗10卢比递增",
         "area": "ZoraRiver",
-        "pinId": "SH-012"
+        "pinId": "npc-bean-seller"
       },
       {
         "no": 2,
@@ -3496,7 +3518,7 @@
       }
     ],
     "pinIds": [
-      "SH-012",
+      "npc-bean-seller",
       "soil-zora-river",
       "soil-kokiri-shop",
       "soil-crater-warp",
@@ -3733,12 +3755,14 @@
       {
         "no": 5,
         "text": "银鳞开启更深潜水",
-        "area": "LakeHylia"
+        "area": "LakeHylia",
+        "pinId": "npc-lakeside-prof"
       }
     ],
     "pinIds": [
       "MG-014",
-      "upg-scale-silver"
+      "upg-scale-silver",
+      "npc-lakeside-prof"
     ],
     "note": "免费；超时未完成可重试。"
   },
@@ -3841,7 +3865,7 @@
         "no": 1,
         "text": "主动提出帮忙找回七只鸡",
         "area": "KakarikoVillage",
-        "pinId": "bottle-cucco"
+        "pinId": "npc-cucco-lady"
       },
       {
         "no": 2,
@@ -3869,6 +3893,7 @@
       }
     ],
     "pinIds": [
+      "npc-cucco-lady",
       "bottle-cucco"
     ],
     "note": "抱鸡缓降可抵达村屋顶的心之碎片。"
@@ -3961,7 +3986,7 @@
     "seq": 28,
     "category": "Chain",
     "era": "Both",
-    "zh": "堕落敌人殿堂",
+    "zh": "万魔殿",
     "en": "Hall of Fallen Foes",
     "npcZh": "卡波拉·盖波拉",
     "regionText": "卡卡利科村／海利亚湖畔废墟",
@@ -3991,23 +4016,23 @@
       }
     ],
     "areas": [
-      "KakarikoVillage",
-      "LakeHylia",
+      "KokiriForest",
       "InsideTheDekuTree",
       "ForestTemple",
-      "SpiritTemple",
-      "GanonCastle"
+      "SpiritTemple"
     ],
     "flow": [
       {
         "no": 1,
         "text": "找到发绿光的床并躺下进入梦境大厅",
-        "area": "KakarikoVillage"
+        "area": "KokiriForest",
+        "pinId": "dream-pandemonium"
       },
       {
         "no": 2,
         "text": "查看怪物雕像获取栖息地与弱点信息",
-        "area": "LakeHylia"
+        "area": "KokiriForest",
+        "pinId": "dream-pandemonium"
       },
       {
         "no": 3,
@@ -4030,13 +4055,16 @@
       {
         "no": 6,
         "text": "获得石像／银像／金像奖杯",
-        "area": "GanonCastle"
+        "area": "KokiriForest",
+        "pinId": "owl-gold"
       }
     ],
     "pinIds": [
+      "dream-pandemonium",
       "BS-005",
       "BS-003",
-      "BS-007"
+      "BS-007",
+      "owl-gold"
     ],
     "note": "重制版新增；大厅内受伤不影响现实，战斗间休息站可用卢比补给；三场试炼依次奖励石像/银像/金像。"
   },

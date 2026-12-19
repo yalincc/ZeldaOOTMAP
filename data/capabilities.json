@@ -617,6 +617,16 @@
       "obtainPinId": "MG-008",
       "saveCap": "epona",
       "showInPanel": true
+    },
+    {
+      "id": "scrub_seed",
+      "zh": "小贩果坚果",
+      "en": "Business Scrub Seed",
+      "group": "item",
+      "icon": "ui/items/Item_ScrubBusinessSeed.webp",
+      "obtainPinId": "GR-002",
+      "saveCap": "scrub_seed",
+      "showInPanel": true
     }
   ],
   "reqMap": {
@@ -653,6 +663,112 @@
       "softReq": [
         "成年"
       ]
+    },
+    "10 / 30 卢比（普通假饵）": {
+      "hardReq": null,
+      "softReq": [
+        "10 / 30 卢比",
+        "使用普通假饵"
+      ]
+    },
+    "伊波娜之歌、空瓶": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "伊波娜之歌、空瓶、伊波娜": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle",
+          "epona"
+        ]
+      },
+      "softReq": []
+    },
+    "太阳之歌": {
+      "hardReq": "song_sun",
+      "softReq": []
+    },
+    "妖精之笛或时之笛": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "德库盾或海利亚盾": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield"
+        ]
+      },
+      "softReq": []
+    },
+    "怪药水（Odd Potion）": {
+      "hardReq": null,
+      "softReq": [
+        "需完成大鼓隆之剑交易链至怪药水"
+      ]
+    },
+    "时之笛": {
+      "hardReq": "ocarina_time",
+      "softReq": []
+    },
+    "暴风雨之歌": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "炸弹袋": {
+      "hardReq": "bomb_bag",
+      "softReq": []
+    },
+    "眼球蛙（交易链）": {
+      "hardReq": null,
+      "softReq": [
+        "需完成大鼓隆之剑交易链至眼球蛙"
+      ]
+    },
+    "科吉罗（蓝鸡）": {
+      "hardReq": null,
+      "softReq": [
+        "需完成大鼓隆之剑交易链至科吉罗"
+      ]
+    },
+    "稻草人之歌": {
+      "hardReq": "song_scarecrow",
+      "softReq": []
+    },
+    "稻草人之歌、钩索或长钩索": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "解锁万魔殿": {
+      "hardReq": null,
+      "softReq": [
+        "主线推进后在任意床铺入梦"
+      ]
+    },
+    "迪荧之火": {
+      "hardReq": "dins_fire",
+      "softReq": []
     },
     "成年林克": {
       "hardReq": null,
@@ -3572,7 +3688,8 @@
     "MG-006": {
       "hardReq": null,
       "softReq": [
-        "20 卢比"
+        "10 / 30 卢比",
+        "使用普通假饵"
       ]
     },
     "MG-007": {
@@ -5565,6 +5682,495 @@
         "成年",
         "六贤者全部觉醒"
       ]
+    },
+    "dream-pandemonium": {
+      "hardReq": null,
+      "softReq": [
+        "主线推进后在任意床铺入梦"
+      ]
+    },
+    "npc-bonooru": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "npc-pierre": {
+      "hardReq": {
+        "any": [
+          "ocarina_fairy",
+          "ocarina_time"
+        ]
+      },
+      "softReq": []
+    },
+    "npc-windmill-man": {
+      "hardReq": "ocarina_time",
+      "softReq": []
+    },
+    "npc-darunia-jr": {
+      "hardReq": "bomb_bag",
+      "softReq": []
+    },
+    "npc-medigoron": {
+      "hardReq": "bomb_bag",
+      "softReq": []
+    },
+    "npc-carpenter-son": {
+      "hardReq": null,
+      "softReq": [
+        "需完成大鼓隆之剑交易链至科吉罗"
+      ]
+    },
+    "npc-fado": {
+      "hardReq": null,
+      "softReq": [
+        "需完成大鼓隆之剑交易链至怪药水"
+      ]
+    },
+    "npc-cucco-lady": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "npc-bean-seller": {
+      "hardReq": null,
+      "softReq": [
+        "需要卢比"
+      ]
+    },
+    "npc-lakeside-prof": {
+      "hardReq": null,
+      "softReq": [
+        "需完成大鼓隆之剑交易链至眼球蛙"
+      ]
+    },
+    "FN-001": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-003": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-004": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-005": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-006": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-007": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-008": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-009": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-010": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-011": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-012": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-013": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-014": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-015": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "FN-016": {
+      "hardReq": "dins_fire",
+      "softReq": []
+    },
+    "FN-017": {
+      "hardReq": "dins_fire",
+      "softReq": []
+    },
+    "FN-018": {
+      "hardReq": "dins_fire",
+      "softReq": []
+    },
+    "FN-019": {
+      "hardReq": "dins_fire",
+      "softReq": []
+    },
+    "FN-020": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "FN-021": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "FN-022": {
+      "hardReq": "song_storms",
+      "softReq": []
+    },
+    "FN-023": {
+      "hardReq": "song_sun",
+      "softReq": []
+    },
+    "SC-001": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-002": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-003": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-004": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-005": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-006": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-007": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-008": {
+      "hardReq": "song_scarecrow",
+      "softReq": []
+    },
+    "SC-009": {
+      "hardReq": "song_scarecrow",
+      "softReq": []
+    },
+    "SC-010": {
+      "hardReq": "song_scarecrow",
+      "softReq": []
+    },
+    "SC-011": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-012": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-013": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-014": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-015": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "SC-016": {
+      "hardReq": {
+        "all": [
+          "song_scarecrow",
+          {
+            "any": [
+              "hookshot",
+              "longshot"
+            ]
+          }
+        ]
+      },
+      "softReq": []
+    },
+    "CW-001": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "CW-002": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "CW-003": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "CW-004": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "CW-005": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "CW-006": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle"
+        ]
+      },
+      "softReq": []
+    },
+    "CW-007": {
+      "hardReq": {
+        "all": [
+          "song_epona",
+          "bottle",
+          "epona"
+        ]
+      },
+      "softReq": []
+    },
+    "MS-001": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield"
+        ]
+      },
+      "softReq": []
+    },
+    "MS-002": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-003": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-004": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-005": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-006": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-007": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-008": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield"
+        ]
+      },
+      "softReq": []
+    },
+    "MS-009": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-010": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-011": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-012": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-013": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-014": {
+      "hardReq": null,
+      "softReq": []
+    },
+    "MS-015": {
+      "hardReq": {
+        "any": [
+          "deku_shield",
+          "hylian_shield"
+        ]
+      },
+      "softReq": []
     },
     "HC-001": {
       "hardReq": null,

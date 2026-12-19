@@ -2008,6 +2008,204 @@
       "req": "成年 + 六贤者",
       "reward": "可举黑柱",
       "note": "落点在加侬之城内部，与骷髅点错开。"
+    },
+    {
+      "id": "dream-pandemonium",
+      "cat": "dungeon",
+      "zh": "万魔殿（入口 · 林克家床铺）",
+      "en": "Pandemonium (Dream World Entrance)",
+      "area": "KokiriForest",
+      "world": [
+        -48.1,
+        118.6,
+        15.1
+      ],
+      "era": "Both",
+      "time": "Any",
+      "howto": "解锁后在林克家（或卡卡利科村大宅等全图 11 处床铺）选择「去万魔殿」即可进入。含 172 种怪物雕像、24 场强敌单挑再战与 3 档连战试炼（3/5/10 连战）。",
+      "req": "解锁万魔殿",
+      "reward": "石像／银像／金像 3 座奖杯",
+      "note": "★ Switch 2 重制版独家要素！完成后林克家会出现对应奖杯；详细列表见攻略库「万魔殿」Tab。"
+    },
+    {
+      "id": "npc-bonooru",
+      "cat": "npc",
+      "zh": "波努鲁（稻草人）",
+      "en": "Bonooru (Scarecrow)",
+      "area": "LakeHylia",
+      "world": [
+        -108.8,
+        132.4,
+        439.2
+      ],
+      "era": "Both",
+      "time": "Any",
+      "howto": "幼年在海利亚湖畔对波努鲁吹奏自定义 8 音符旋律，成年后再次吹奏同一旋律即可学会稻草人之歌并解锁全图 16 处召唤点。",
+      "req": "妖精之笛或时之笛",
+      "reward": "稻草人之歌",
+      "note": "与皮埃尔同在海利亚湖畔东岸；详表见攻略库「小贩果·奶牛·稻草人」Tab。"
+    },
+    {
+      "id": "npc-pierre",
+      "cat": "npc",
+      "zh": "皮埃尔（流浪稻草人）",
+      "en": "Pierre (Wandering Scarecrow)",
+      "area": "LakeHylia",
+      "world": [
+        -96.7,
+        133.5,
+        434.2
+      ],
+      "era": "Child",
+      "time": "Any",
+      "howto": "幼年在海利亚湖畔与皮埃尔对话并吹奏陶笛，他会请你也为波努鲁演奏。学会稻草人之歌后，在全图 16 处可召唤他并用钩索飞跃。",
+      "req": "妖精之笛或时之笛",
+      "reward": "解锁召唤机制",
+      "note": "成年后会在各处稻草人召唤点现身。"
+    },
+    {
+      "id": "npc-windmill-man",
+      "cat": "npc",
+      "zh": "音乐叔叔（风车屋）",
+      "en": "Guru-Guru (Windmill Man)",
+      "area": "KakarikoVillage",
+      "world": [
+        1.2,
+        105.1,
+        51.3
+      ],
+      "era": "Both",
+      "time": "Any",
+      "howto": "成年在卡卡利科村风车屋内拿出时之笛，音乐叔叔会教你暴风雨之歌；随后回到幼年吹奏暴风雨之歌即可抽干枯井。",
+      "req": "时之笛",
+      "reward": "[[song-storms|暴风雨之歌]]",
+      "note": "与风车屋暴风雨之歌同址，方便任务直跳定位。"
+    },
+    {
+      "id": "npc-darunia-jr",
+      "cat": "npc",
+      "zh": "小鼓隆（达鲁尼亚之子）",
+      "en": "Link the Goron (Darunia's Son)",
+      "area": "GoronCity",
+      "world": [
+        5.8,
+        109.9,
+        -12.1
+      ],
+      "era": "Adult",
+      "time": "Any",
+      "howto": "成年鼓隆城内用炸弹炸停不断滚动的小鼓隆，对话获得耐火服并得知火之神殿与族长去向。",
+      "req": "炸弹袋",
+      "reward": "耐火服（Goron Tunic）",
+      "note": "主线「鼓隆城的灾难」关键 NPC。"
+    },
+    {
+      "id": "npc-medigoron",
+      "cat": "npc",
+      "zh": "中鼓隆（梅迪鼓隆）",
+      "en": "Medigoron",
+      "area": "GoronCity",
+      "world": [
+        36.2,
+        115.7,
+        6.7
+      ],
+      "era": "Adult",
+      "time": "Any",
+      "howto": "成年在鼓隆城 2F 东北角炸开墙壁见到中鼓隆，花 200 卢比可购买巨人之刃（容易断刃，非大鼓隆之剑）。",
+      "req": "炸弹袋",
+      "reward": "巨人之刃（Giant's Knife）",
+      "note": "支线「巨人之刃」关键 NPC。"
+    },
+    {
+      "id": "npc-carpenter-son",
+      "cat": "npc",
+      "zh": "木匠儿子",
+      "en": "Carpenter's Son",
+      "area": "LostWood",
+      "world": [
+        -32.8,
+        100.5,
+        -3.8
+      ],
+      "era": "Adult",
+      "time": "Any",
+      "howto": "成年在迷途森林从科奇里森林入口左转第一房间找到木匠儿子。将科吉罗交给他换取怪蘑菇；后续大鼓隆之剑交易中还会返回此地。",
+      "req": "科吉罗（蓝鸡）",
+      "reward": "怪蘑菇（Odd Mushroom）",
+      "note": "支线「大鼓隆之剑交易链」关键 NPC。"
+    },
+    {
+      "id": "npc-fado",
+      "cat": "npc",
+      "zh": "法德（科奇里少女）",
+      "en": "Fado",
+      "area": "KokiriForest",
+      "world": [
+        -23.6,
+        116.2,
+        -9.6
+      ],
+      "era": "Both",
+      "time": "Any",
+      "howto": "幼年在科奇里森林中。成年在大鼓隆之剑交易链中，她会出现在迷途森林原木匠儿子位置，交出偷猎者之锯。",
+      "req": "怪药水（Odd Potion）",
+      "reward": "偷猎者之锯（Poacher's Saw）",
+      "note": "主线「从口袋蛋中孵化」与大鼓隆之剑交易链相关 NPC。"
+    },
+    {
+      "id": "npc-cucco-lady",
+      "cat": "npc",
+      "zh": "咕咕鸡姐姐（母鸡夫人）",
+      "en": "Cucco Lady (Anju)",
+      "area": "KakarikoVillage",
+      "world": [
+        -72.1,
+        99.3,
+        73.1
+      ],
+      "era": "Both",
+      "time": "Any",
+      "howto": "幼年帮忙把 7 只咕咕鸡全部放回栅栏可获空瓶；成年则可从她这里拿到口袋蛋开启大鼓隆之剑交易链。",
+      "req": "",
+      "reward": "空瓶 / 口袋蛋",
+      "note": "支线「库克夫人的库克鸡」与「大鼓隆之剑交易链」起点 NPC。"
+    },
+    {
+      "id": "npc-bean-seller",
+      "cat": "npc",
+      "zh": "魔豆商人",
+      "en": "Magic Bean Seller",
+      "area": "ZoraRiver",
+      "world": [
+        -53.0,
+        100.8,
+        -12.2
+      ],
+      "era": "Child",
+      "time": "Any",
+      "howto": "幼年在卓拉河入口左侧即可遇见魔豆商人，总共可购买 10 颗魔豆（价格每次递增 10 卢比，共 550 卢比）。",
+      "req": "卢比",
+      "reward": "魔豆（×10）",
+      "note": "支线「魔豆与软土」关键 NPC。"
+    },
+    {
+      "id": "npc-lakeside-prof",
+      "cat": "npc",
+      "zh": "湖畔博士",
+      "en": "Lakeside Professor",
+      "area": "LakeHylia",
+      "world": [
+        -174.5,
+        137.8,
+        422.3
+      ],
+      "era": "Both",
+      "time": "Any",
+      "howto": "在海利亚湖实验室中。大鼓隆之剑交易链里可将眼球蛙交给他调制眼药水；室内水池潜水达标还能获得心之碎片。",
+      "req": "眼球蛙（交易链）",
+      "reward": "眼药水 / 心之碎片",
+      "note": "支线「大鼓隆之剑交易链」关键 NPC。"
     }
   ]
 }

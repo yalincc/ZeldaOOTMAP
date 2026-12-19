@@ -23,8 +23,89 @@ MD = ROOT / "data" / "时之笛重制版-100全收集攻略.md"
 OUT = ROOT / "app" / "guide.html"
 PINS_JS = ROOT / "app" / "data" / "pins_data.js"
 REGIONS_JS = ROOT / "app" / "data" / "regions.js"
+REMAKE_L1_JSON = ROOT / "data" / "romfs_raw" / "remake_l1_data.json"
 sys.path.insert(0, str(ROOT / "tools"))
 from guide_pin_map import PIN_MAP  # 人工核对的清单条目↔点位配对表
+
+
+def _resolve_pin_geo(p: dict, area_by_id: dict, dungeon_by_id: dict) -> dict | None:
+    """Resolve a pin dict to {x,y,img,area,pinId} using regions.js."""
+    file = None
+    area_name = ""
+    if p.get("map") == "hyrule":
+        area = area_by_id.get(p["area"])
+        if not area:
+            return None
+        area_name = area.get("zh", p["area"])
+        maps = area.get("maps", {})
+        era = "Adult" if p.get("era") == "Adult" else "Child"
+        if era in maps and maps[era]:
+            file = maps[era][0]["file"]
+        else:
+            for lst in maps.values():
+                if lst:
+                    file = lst[0]["file"]
+                    break
+    else:
+        dungeon = dungeon_by_id.get(p.get("map"))
+        if not dungeon:
+            return None
+        area_name = dungeon.get("zh", p.get("map"))
+        floors = dungeon.get("floors", [])
+        fl_key = "1F" if p.get("area") == "0F" else p.get("area")
+        fl = next((f for f in floors if f["id"] == fl_key), None) or next(
+            (f for f in floors if f["id"] == "All"), None)
+        if fl:
+            file = fl["file"]
+            if fl["id"] not in ("All", ""):
+                area_name = f"{area_name} ({fl['id']})"
+    if not file:
+        return None
+    img_rel = "assets/" + file.replace("assets/", "", 1)
+    if not (ROOT / "app" / img_rel).exists() and p.get("map") != "hyrule":
+        dungeon = dungeon_by_id.get(p.get("map"), {})
+        overview = next((f for f in dungeon.get("floors", []) if f["id"] == "All"), None)
+        if overview:
+            img_rel = "assets/" + overview["file"].replace("assets/", "", 1)
+    return {
+        "x": p["x"], "y": p["y"],
+        "img": img_rel,
+        "area": area_name,
+        "pinId": p["id"],
+    }
+
+
+def build_remake_bundle():
+    """Load data/romfs_raw/remake_l1_data.json and attach regions.js geo previews."""
+    if not REMAKE_L1_JSON.exists():
+        return {}
+    rd = json.loads(REMAKE_L1_JSON.read_text(encoding="utf-8"))
+    pins_txt = PINS_JS.read_text(encoding="utf-8")
+    pins = json.loads(re.search(r"window\.OOT_PINS_DATA\s*=\s*(\[.*?\]);", pins_txt, re.S).group(1))
+    pin_by_id = {p["id"]: p for p in pins}
+
+    reg_txt = REGIONS_JS.read_text(encoding="utf-8")
+    regions = json.loads(re.search(r"window\.OOT_REGIONS\s*=\s*(\{.*\})\s*;", reg_txt, re.S).group(1))
+    area_by_id = {a["id"]: a for a in regions["areas"]}
+    dungeon_by_id = {}
+    for a in regions["areas"]:
+        if a.get("kind") == "dungeon":
+            floors = [{"id": f.get("label"), "file": f.get("file")} for f in (a.get("floors") or [])]
+            dungeon_by_id[a["id"]] = {"zh": a.get("zh", a["id"]), "floors": floors}
+
+    geos = {}
+    for sec in ("fairyNotes", "scarecrows", "cows", "businessScrubs"):
+        for item in rd.get(sec, []):
+            pid = item.get("id")
+            p = pin_by_id.get(pid)
+            if p:
+                g = _resolve_pin_geo(p, area_by_id, dungeon_by_id)
+                if g:
+                    geos[pid] = g
+
+    rd["geos"] = geos
+    rd["fishing"]["mapImg"] = "assets/maps/field/LakeHylia_Child_00.webp"
+    return rd
 
 
 def build_pin_images():
@@ -676,13 +757,60 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   details[open] summary::before{content:"▾ "}
   details .info{margin-top:9px}
   .empty{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+  /* —— Switch 2 重制版独家专题 Tabs —— */
+  .viewtabs button.rm-tab{border-color:#6b5222;background:linear-gradient(180deg,#2d2210,#21180b)}
+  .viewtabs button.rm-tab.on{background:linear-gradient(180deg,#4a3615,#2f220e);border-color:var(--gold2);color:#fff2c6}
+  .rm-sec{margin-top:14px}
+  .rm-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(42,33,19,.8));border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;margin-bottom:14px}
+  .rm-banner h2{font-size:15.5px;color:var(--gold2);margin:0}
+  .rm-banner p{font-size:12px;color:var(--muted);margin:3px 0 0;line-height:1.55}
+  .rm-banner-acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .rm-prog{min-width:160px;font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .rm-prog b{color:var(--gold2)}
+  .rm-h3{font-size:14px;color:var(--gold2);margin:18px 0 9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rm-h3 small{font-size:11.5px;color:var(--muted);font-weight:400}
+  .rm-pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .rm-pill{font-size:11.5px;color:var(--text);background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
+  .rm-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .rm-subnav a{font-size:12px;color:var(--gold2);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;text-decoration:none}
+  .rm-subnav a:hover{border-color:var(--gold);background:var(--card2)}
+  .rm-tbl-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:var(--radius);background:var(--card)}
+  .rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .rm-tbl th,.rm-tbl td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;color:var(--muted)}
+  .rm-tbl th{color:var(--gold2);background:rgba(212,175,55,.07);white-space:nowrap}
+  .rm-tbl tr:last-child td{border-bottom:0}
+  .rm-tbl td b{color:var(--text)}
+  .rm-tbl tr.done td{opacity:.55}
+  .rm-tbl tr.done td b{text-decoration:line-through;color:var(--muted)}
+  .rm-badge-save{display:inline-block;font-size:10px;color:#8fd08a;border:1px solid #3c6b3a;background:rgba(143,208,138,.1);border-radius:5px;padding:1px 6px;margin-left:5px}
+  .rm-badge-seed{display:inline-block;font-size:10px;color:#fde68a;border:1px solid #a16207;background:rgba(234,179,8,.14);border-radius:5px;padding:1px 6px;margin-left:5px}
+  .rm-quote{margin-top:6px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(13,10,5,.5);border-radius:0 8px 8px 0;font-size:12px;color:#f5eedb;white-space:pre-line;line-height:1.6}
+  .rm-fish-wrap{display:grid;grid-template-columns:minmax(280px,1.25fr) 1fr;gap:14px;align-items:start}
+  .rm-fish-map{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0d0a05;line-height:0}
+  .rm-fish-map img{width:100%;height:auto;display:block}
+  .rm-fish-dot{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.7);line-height:1;pointer-events:none}
+  .rm-fish-dot.lure{background:#ef4444}
+  .rm-fish-dot.loach{background:#06b6d4;width:24px;height:24px}
+  .rm-fish-dot.pond{background:#eab308;color:#171208;width:20px;height:20px;font-size:10px}
+  .rm-geo-toggle{font-size:11px;color:var(--gold2);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit;margin-top:6px}
+  .rm-geo-toggle:hover{border-color:var(--gold)}
+  .rm-rush-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;display:flex;gap:11px;transition:border-color .15s,opacity .15s}
+  .rm-rush-card.done{opacity:.6;border-color:#3c6b3a}
+  .rm-rush-card.done .name{text-decoration:line-through;color:var(--muted)}
   footer{margin-top:42px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line2);padding-top:15px;line-height:1.7}
+  @media(max-width:760px){
+    .rm-fish-wrap{grid-template-columns:1fr}
+  }
   @media(max-width:640px){
     .grid{grid-template-columns:1fr}
     .title-row h1{font-size:15px}
     input[type=search]{min-width:100%}
     .timeline{padding-left:28px}
     .phase::before{left:-21px}
+    .viewtabs button{padding:7px 11px;font-size:12.5px}
+    .viewtabs button small{font-size:10px}
+    .rm-banner-acts{margin-left:0;width:100%}
+    .rm-prog{text-align:left}
   }
 </style>
 </head>
@@ -713,6 +841,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button data-view="timeline">🕰️ 剧情时间线<small>什么时候做什么、收什么</small></button>
     <button data-view="track">🧭 任务线<small>按目标归类，逐条查漏</small></button>
     <button data-view="list">📋 全部分类<small>原 14 类 243 项</small></button>
+    <button data-view="pandemonium" class="rm-tab">⚔ 万魔殿<small>重制版 · 24 再战 / 3 连战</small></button>
+    <button data-view="fairynote" class="rm-tab">✨ 妖精的思绪<small>重制版 · 23 处官方全集</small></button>
+    <button data-view="fishing" class="rm-tab">🎣 钓鱼全指南<small>重制版 · 5 沉水假饵 / 泥鳅</small></button>
+    <button data-view="remake-misc" class="rm-tab">🌰 小贩果·奶牛·稻草人<small>重制版 · 坚果 / 彩蛋 / 召唤</small></button>
   </div>
 
   <div class="notice" id="notice">
@@ -782,13 +914,40 @@ const PHASE_LOCS=__PHASE_LOCS__;
 const PIN_IMAGES=__PIN_IMAGES__;
 const PIN_MAP=__PIN_MAP__;
 const ITEMS=__ITEMS__;
+const REMAKE_DATA=__REMAKE_DATA__;
 
 const STORE_KEY='oot-100-guide-v1';
 const MAP_STORE_KEY='oot_map_done_pins_v3';
+const REMAKE_SAVE_KEY='oot_map_remake_save_v1';
+const REMAKE_MANUAL_KEY='oot_guide_remake_manual_v1';
+const REMAKE_VIEWS=['pandemonium','fairynote','fishing','remake-misc'];
+const VALID_VIEWS=['map','timeline','track','list',...REMAKE_VIEWS];
 const REV_PIN_MAP={};
 Object.entries(PIN_MAP).forEach(([iid,pid])=>{if(!REV_PIN_MAP[pid])REV_PIN_MAP[pid]=[];REV_PIN_MAP[pid].push(iid)});
 
 function readJsonStore(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}}
+function loadMapDone(){return readJsonStore(MAP_STORE_KEY)}
+function saveMapDone(m){try{localStorage.setItem(MAP_STORE_KEY,JSON.stringify(m))}catch(e){}}
+function loadRemakeSave(){
+  const raw=readJsonStore(REMAKE_SAVE_KEY);
+  return (raw&&raw.remake)||{};
+}
+function loadRemakeManual(){return readJsonStore(REMAKE_MANUAL_KEY)}
+function saveRemakeManual(m){try{localStorage.setItem(REMAKE_MANUAL_KEY,JSON.stringify(m))}catch(e){}}
+function readInitialView(){
+  const h=(location.hash||'').replace(/^#/,'');
+  const hm=h.match(/(?:^|&)tab=([a-z-]+)/i);
+  if(hm&&VALID_VIEWS.includes(hm[1]))return hm[1];
+  const sp=new URLSearchParams(location.search);
+  const t=sp.get('tab');
+  if(t&&VALID_VIEWS.includes(t))return t;
+  return 'map';
+}
+function syncTabButtons(v){
+  const vt=document.getElementById('viewtabs');
+  if(!vt)return;
+  [...vt.children].forEach(x=>x.classList.toggle('on',x.dataset.view===v));
+}
 function loadMergedChecked(){
   const g=readJsonStore(STORE_KEY);
   const m=readJsonStore(MAP_STORE_KEY);
@@ -802,8 +961,9 @@ function loadMergedChecked(){
   return g;
 }
 
-const state={view:'map',mapPhase:0,openLocs:{},search:'',region:'',age:'',time:'',catFocus:[],
-  checked:loadMergedChecked()};
+const state={view:readInitialView(),mapPhase:0,openLocs:{},openRmGeo:{},fnRegion:'',search:'',region:'',age:'',time:'',catFocus:[],
+  checked:loadMergedChecked(),mapDone:loadMapDone(),rmSave:loadRemakeSave(),rmManual:loadRemakeManual()};
+syncTabButtons(state.view);
 const catMap=Object.fromEntries(CATEGORIES.map(c=>[c.id,c]));
 const itemById=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const regions=[...new Set(ITEMS.map(i=>i.region))].filter(Boolean).sort();
@@ -814,7 +974,26 @@ function save(){
     if(state.checked[iid])m[pid]=true;
     else delete m[pid];
   });
-  try{localStorage.setItem(MAP_STORE_KEY,JSON.stringify(m))}catch(e){}
+  state.mapDone=m;
+  saveMapDone(m);
+}
+function togglePinDone(pinId){
+  const m=readJsonStore(MAP_STORE_KEY);
+  if(m[pinId])delete m[pinId];else m[pinId]=true;
+  state.mapDone=m;
+  saveMapDone(m);
+  if(REV_PIN_MAP[pinId]){
+    REV_PIN_MAP[pinId].forEach(iid=>{if(m[pinId])state.checked[iid]=true;else delete state.checked[iid]});
+    try{localStorage.setItem(STORE_KEY,JSON.stringify(state.checked))}catch(e){}
+  }
+}
+function isRmDone(sec,key){
+  return !!((state.rmSave[sec]&&state.rmSave[sec][key])||state.rmManual[sec+':'+key]);
+}
+function toggleRmManual(sec,key){
+  const k=sec+':'+key;
+  if(state.rmManual[k])delete state.rmManual[k];else state.rmManual[k]=true;
+  saveRemakeManual(state.rmManual);
 }
 window.addEventListener('storage',e=>{
   if(e.key===MAP_STORE_KEY||e.key===STORE_KEY){
@@ -825,9 +1004,18 @@ window.addEventListener('storage',e=>{
       else delete g[iid];
     });
     state.checked=g;
+    state.mapDone=m;
     try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(err){}
     render();
+  }else if(e.key===REMAKE_SAVE_KEY||e.key===REMAKE_MANUAL_KEY){
+    state.rmSave=loadRemakeSave();
+    state.rmManual=loadRemakeManual();
+    render();
   }
+});
+window.addEventListener('hashchange',()=>{
+  const nv=readInitialView();
+  if(nv!==state.view){state.view=nv;syncTabButtons(nv);render();}
 });
 function ageLabel(a){return a==='child'?'幼年':a==='adult'?'成年':'均可'}
 function eraLabel(e){return e==='child'?'童年':e==='adult'?'成年':'跨时代'}
@@ -855,11 +1043,235 @@ function render(){
   document.getElementById('pctText').textContent=pct+'%';
   document.getElementById('totalBar').style.width=pct+'%';
   // 搜索/地区提示
+  const isRm=REMAKE_VIEWS.includes(state.view);
+  const nb=document.getElementById('notice');
+  const tb=document.getElementById('toolbar');
+  if(nb)nb.style.display=isRm?'none':'';
+  if(tb)tb.style.display=isRm?'none':'';
   const main=document.getElementById('list');
   if(state.view==='map'){main.innerHTML=renderMap();drawMapLines()}
   else if(state.view==='timeline'){main.innerHTML=renderTimeline()}
   else if(state.view==='track'){main.innerHTML=renderTracks()}
+  else if(state.view==='pandemonium'){main.innerHTML=renderPandemonium()}
+  else if(state.view==='fairynote'){main.innerHTML=renderFairyNotes()}
+  else if(state.view==='fishing'){main.innerHTML=renderFishing()}
+  else if(state.view==='remake-misc'){main.innerHTML=renderRemakeMisc()}
   else{main.innerHTML=renderList()}
+}
+
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function stripWikiLinks(s){return String(s||'').replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g,'$1')}
+function renderGeoMini(pid){
+  const geo=(REMAKE_DATA.geos||{})[pid];
+  if(!geo)return '';
+  const open=!!state.openRmGeo[pid];
+  const btn=`<button type="button" class="rm-geo-toggle" data-rmgeo="${pid}">${open?'收起位置图':'📍 查看位置图'}</button>`;
+  if(!open)return btn;
+  return btn+`<div class="mg-locimg" style="margin-top:8px"><img src="${geo.img}" alt="${escHtml(geo.area)}" loading="lazy" onerror="this.classList.add('broken')"><span class="pin" style="left:${geo.x}%;top:${geo.y}%"></span><span class="lbl">📍 ${escHtml(geo.area)}</span><a class="mapjump" href="index.html?pin=${encodeURIComponent(pid)}" target="_blank" rel="noopener">🗺️ 在地图中查看 →</a></div>`;
+}
+
+function renderPandemonium(){
+  const pm=REMAKE_DATA.pandemonium||{};
+  const rushes=pm.bossRush||[];
+  const rems=pm.rematches||[];
+  const shops=pm.dreamShopItems||[];
+  const beds=pm.beds||[];
+  const rushDone=rushes.filter(r=>isRmDone('bossRush',r.id)).length;
+  const remDone=rems.filter(r=>isRmDone('rematches',r.id)).length;
+  const rushCards=rushes.map(r=>{
+    const fromSave=!!(state.rmSave.bossRush&&state.rmSave.bossRush[r.id]);
+    const done=isRmDone('bossRush',r.id);
+    return `<div class="rm-rush-card ${done?'done':''}" data-rmsec="bossRush" data-rmkey="${r.id}">
+      <div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div>
+      <div class="card-body">
+        <div class="card-top"><span class="name">${escHtml(r.title)}</span>${fromSave?'<span class="rm-badge-save">存档已达成</span>':''}</div>
+        <div class="desc" style="margin-top:4px">奖励：<b>${escHtml(r.trophy)}</b></div>
+        <div class="rm-pill-row">${r.bosses.map((b,i)=>`<span class="rm-pill">${i+1}. ${escHtml(b)}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  }).join('');
+  const remCards=rems.map(r=>{
+    const fromSave=!!(state.rmSave.rematches&&state.rmSave.rematches[r.id]);
+    const done=isRmDone('rematches',r.id);
+    return `<div class="card ${done?'done':''}" data-rmsec="rematches" data-rmkey="${r.id}">
+      <div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div>
+      <div class="card-body">
+        <div class="card-top"><span class="name">${escHtml(r.zh)}</span>${fromSave?'<span class="rm-badge-save">存档</span>':''}</div>
+        <div class="tags"><span class="tag group">${escHtml(r.group)}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+  const shopRows=shops.map(s=>`<tr><td><b>${escHtml(s.name)}</b></td><td>${s.count} 处售卖</td></tr>`).join('');
+  const bedPills=beds.map(b=>`<span class="rm-pill">🛏 ${escHtml(b.areaZh)}</span>`).join('');
+  return `<section class="rm-sec">
+    <div class="rm-banner">
+      <div><h2>⚔ 万魔殿（Switch 2 重制版独家 · 梦境世界）</h2>
+        <p>推进主线解锁万魔殿后，在林克家或海拉鲁各地床铺选择「去万魔殿」即可进入。含 <b>${pm.museumStatueCount||172} 座</b>怪物雕像、<b>${rems.length} 场</b>强敌单挑再战与 <b>3 档</b>连战试炼（首胜奖励送至林克家）。</p>
+      </div>
+      <div class="rm-banner-acts">
+        <div class="rm-prog">连战 <b>${rushDone}/${rushes.length}</b> · 再战 <b>${remDone}/${rems.length}</b></div>
+        <a class="btn primary" href="index.html?pin=dream-pandemonium" target="_blank" rel="noopener">🗺️ 定位林克家入口</a>
+      </div>
+    </div>
+    <h3 class="rm-h3">🏆 3 档连战试炼 <small>点击卡片可手动打卡，导入 progress.sav 后自动同步</small></h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">${rushCards}</div>
+    <h3 class="rm-h3">⚔ ${rems.length} 场强敌单挑再战</h3>
+    <div class="grid">${remCards}</div>
+    <h3 class="rm-h3">🌰 梦境中转房 · 小贩果商品总览 <small>共 30 个梦境小贩果售卖点</small></h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>商品</th><th>台位数量</th></tr></thead><tbody>${shopRows}</tbody></table></div>
+    <h3 class="rm-h3">🛏 可入梦床铺分布 <small>共 ${beds.length} 处</small></h3>
+    <div class="rm-pill-row">${bedPills}</div>
+  </section>`;
+}
+
+function renderFairyNotes(){
+  const list=REMAKE_DATA.fairyNotes||[];
+  const regList=[...new Set(list.map(x=>x.areaZh))].sort();
+  const doneCnt=list.filter(x=>state.mapDone[x.id]).length;
+  const shown=state.fnRegion?list.filter(x=>x.areaZh===state.fnRegion):list;
+  const filterBtns=`<div class="chips" style="margin-bottom:12px"><button class="chip ${!state.fnRegion?'on':''}" data-fnreg="">全部地区 (${list.length})</button>`+
+    regList.map(r=>`<button class="chip ${state.fnRegion===r?'on':''}" data-fnreg="${escHtml(r)}">${escHtml(r)}</button>`).join('')+`</div>`;
+  const cards=shown.map(n=>{
+    const done=!!state.mapDone[n.id];
+    const fromSave=!!(state.rmSave.fairyNotes&&state.rmSave.fairyNotes[n.id]);
+    const eraCls=n.era==='Child'?'child':(n.era==='Adult'?'adult':'either');
+    const eraTxt=n.era==='Child'?'幼年':(n.era==='Adult'?'成年':'跨时代');
+    const egg=(n.num==='07'||n.num==='11')?'<span class="rm-badge-seed">暗号小贩果彩蛋</span>':'';
+    const noteLoc=n.id==='FN-023'?'（王家之墓内，地图锚定入口）':'';
+    return `<div class="card ${done?'done':''}" data-pincheck="${n.id}">
+      <div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div>
+      <div class="card-body">
+        <div class="card-top"><span class="no">#${n.num}</span><span class="name">${escHtml(n.areaZh)}${noteLoc}</span>${egg}${fromSave?'<span class="rm-badge-save">存档已读</span>':''}</div>
+        <div class="tags"><span class="tag age-${eraCls}">${eraTxt}</span><a class="card-mapjump" href="index.html?pin=${encodeURIComponent(n.id)}" target="_blank" rel="noopener">🗺️ 地图定位</a></div>
+        <div class="rm-quote">${escHtml(n.rumor||n.text)}</div>
+        ${renderGeoMini(n.id)}
+      </div>
+    </div>`;
+  }).join('');
+  return `<section class="rm-sec">
+    <div class="rm-banner">
+      <div><h2>✨ 妖精的思绪全集（23 处 · 官方简体中文）</h2>
+        <p>Switch 2 重制版新增探索收集要素；勾选态与互动地图 <code>oot_map_done_pins_v3</code> 及 <code>progress.sav</code> 实时双向同步。</p>
+      </div>
+      <div class="rm-banner-acts"><div class="rm-prog">已读 <b>${doneCnt}</b> / ${list.length}</div></div>
+    </div>
+    ${filterBtns}
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(360px,1fr))">${cards}</div>
+  </section>`;
+}
+
+function renderFishing(){
+  const f=REMAKE_DATA.fishing||{};
+  const lures=f.sinkingLures||[];
+  const loach=f.loach;
+  const goals=[
+    {key:'heartPiece',title:'幼年 50cm+ → 心之碎片（HP-022）',desc:'使用普通假饵钓起 50cm 以上大鱼。'},
+    {key:'goldScale',title:'成年 60cm+ → 金色鳞片（upg-scale-gold）',desc:'使用普通假饵钓起 60cm 以上大鱼，潜水深度提升至 9m。'},
+    {key:'sinkingLure',title:'捡到「沉水假饵」',desc:'海利亚湖池边/水下 5 处刷新点之一可捡到（见左侧红点）。'},
+    {key:'caughtLoach',title:'钓起稀罕「海拉鲁泥鳅」',desc:'沉水假饵更易吸引泥鳅（见左侧青点）。'},
+    {key:'tookHat',title:'彩蛋：钓走钓鱼池老板的帽子',desc:'朝老板方向甩竿可勾掉帽子并触发专属吐槽对话。'}
+  ];
+  const gCards=goals.map(g=>{
+    const fromSave=!!(state.rmSave.fishing&&state.rmSave.fishing[g.key]);
+    const done=isRmDone('fishing',g.key);
+    return `<div class="card ${done?'done':''}" data-rmsec="fishing" data-rmkey="${g.key}">
+      <div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div>
+      <div class="card-body">
+        <div class="card-top"><span class="name">${escHtml(g.title)}</span>${fromSave?'<span class="rm-badge-save">存档</span>':''}</div>
+        <div class="desc">${escHtml(g.desc)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  const dots=lures.map((l,i)=>`<span class="rm-fish-dot lure" style="left:${l.x}%;top:${l.y}%" title="沉水假饵 #${i+1}">${i+1}</span>`).join('')+
+    (loach?`<span class="rm-fish-dot loach" style="left:${loach.x}%;top:${loach.y}%" title="海拉鲁泥鳅">鳅</span>`:'')+
+    `<span class="rm-fish-dot pond" style="left:77.61%;top:49.82%" title="钓鱼池入口 MG-006">钓</span>`;
+  const tips=(f.tips||[]).map(t=>`<li>${escHtml(t)}</li>`).join('');
+  const coordRows=lures.map((l,i)=>`<tr><td><span style="color:#ef4444;font-weight:800">● #${i+1}</span> 沉水假饵</td><td>X ${l.world[0]} · Z ${l.world[2]}</td><td>${l.x}%, ${l.y}%</td></tr>`).join('')+
+    (loach?`<tr><td><span style="color:#06b6d4;font-weight:800">● 泥鳅</span> 海拉鲁泥鳅</td><td>X ${loach.world[0]} · Z ${loach.world[2]}</td><td>${loach.x}%, ${loach.y}%</td></tr>`:'');
+  return `<section class="rm-sec">
+    <div class="rm-banner">
+      <div><h2>🎣 海利亚湖钓鱼全指南</h2>
+        <p>含幼年/成年奖励条件、<b>5 处沉水假饵</b>精确刷新位置、稀罕<b>海拉鲁泥鳅</b>与老板帽子彩蛋。</p>
+      </div>
+      <div class="rm-banner-acts"><a class="btn primary" href="index.html?pin=MG-006" target="_blank" rel="noopener">🗺️ 定位钓鱼场</a></div>
+    </div>
+    <div class="rm-fish-wrap">
+      <div class="rm-fish-map">
+        <img src="${f.mapImg||'assets/maps/field/LakeHylia_Child_00.webp'}" alt="海利亚湖底图">
+        ${dots}
+      </div>
+      <div>
+        <h3 class="rm-h3" style="margin-top:0">🎯 钓鱼成就 &amp; 彩蛋</h3>
+        <div class="grid" style="grid-template-columns:1fr">${gCards}</div>
+      </div>
+    </div>
+    <h3 class="rm-h3">📍 沉水假饵 &amp; 海拉鲁泥鳅坐标表</h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>目标</th><th>游戏坐标</th><th>底图 UV</th></tr></thead><tbody>${coordRows}</tbody></table></div>
+    <div class="info" style="margin-top:14px"><h2>💡 官方规律与避坑提醒</h2><ul>${tips}</ul></div>
+  </section>`;
+}
+
+function renderRemakeMisc(){
+  const scrubs=REMAKE_DATA.businessScrubs||[];
+  const chests=REMAKE_DATA.scrubSeedChests||[];
+  const cows=REMAKE_DATA.cows||[];
+  const masks=REMAKE_DATA.cowMaskReactions||[];
+  const scs=REMAKE_DATA.scarecrows||[];
+  const seedScrubs=scrubs.filter(s=>s.sellsSeed);
+  const hasSeed=!!(state.rmSave.scrubSeed&&state.rmSave.scrubSeed.hasSeed);
+  const scrubRows=scrubs.map(s=>{
+    const done=!!state.mapDone[s.id];
+    const items=(s.itemsZh||[]).join('、')||'常见补给 / 交易';
+    return `<tr class="${done?'done':''}" data-pincheck="${s.id}">
+      <td><div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div></td>
+      <td><b>${escHtml(s.areaZh)}</b>${s.sellsSeed?'<span class="rm-badge-seed">★ 售卖坚果</span>':''}</td>
+      <td>${escHtml(items)}</td>
+      <td><a class="card-mapjump" href="index.html?pin=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">🗺️ 定位</a></td>
+    </tr>`;
+  }).join('');
+  const chestRows=chests.map((c,i)=>`<tr><td>#${i+1}</td><td><b>${escHtml(c.areaZh)}</b></td><td>X ${c.world[0]} · Z ${c.world[2]}</td><td>${c.era==='Child'?'幼年':(c.era==='Adult'?'成年':'均可')}</td></tr>`).join('');
+  const cowRows=cows.map(c=>{
+    const done=!!state.mapDone[c.id];
+    return `<tr class="${done?'done':''}" data-pincheck="${c.id}">
+      <td><div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div></td>
+      <td><b>${escHtml(c.title)}</b></td>
+      <td>${escHtml(stripWikiLinks(c.desc))}</td>
+      <td><a class="card-mapjump" href="index.html?pin=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">🗺️ 定位</a></td>
+    </tr>`;
+  }).join('');
+  const maskRows=masks.map(m=>`<tr><td><b>${escHtml(m.mask)}</b></td><td>${escHtml(m.text)}</td></tr>`).join('');
+  const scRows=scs.map((s,i)=>{
+    const done=!!state.mapDone[s.id];
+    const fromSave=!!(state.rmSave.scarecrows&&state.rmSave.scarecrows[s.id]);
+    return `<tr class="${done?'done':''}" data-pincheck="${s.id}">
+      <td><div class="check" role="checkbox" aria-checked="${done}">${done?'✔':''}</div></td>
+      <td>#${i+1} <b>${escHtml(s.areaZh)}</b>${fromSave?'<span class="rm-badge-save">存档</span>':''}</td>
+      <td>${escHtml(stripWikiLinks(s.desc))}</td>
+      <td><a class="card-mapjump" href="index.html?pin=${encodeURIComponent(s.id)}" target="_blank" rel="noopener">🗺️ 定位</a></td>
+    </tr>`;
+  }).join('');
+  return `<section class="rm-sec">
+    <div class="rm-banner">
+      <div><h2>🌰 小贩果坚果 · 奶牛 · 稻草人速查</h2>
+        <p>集中收录「<b>小贩果坚果</b>」（${chests.length} 宝箱 + ${seedScrubs.length} 商贩${hasSeed?' · <span style="color:#8fd08a">存档已获得</span>':''}）、<b>${cows.length} 处奶牛</b>与面具彩蛋、<b>${scs.length} 处稻草人</b>召唤收益。</p>
+      </div>
+    </div>
+    <div class="rm-subnav">
+      <a href="#rm-scrub">🌰 商业德库与坚果 (${scrubs.length} 商贩 / ${chests.length} 宝箱)</a>
+      <a href="#rm-cow">🐄 奶牛与面具彩蛋 (${cows.length})</a>
+      <a href="#rm-scarecrow">🎶 稻草人召唤点 (${scs.length})</a>
+    </div>
+    <h3 class="rm-h3" id="rm-scrub">🌰 商业德库 / 小贩果商贩 (${scrubs.length})</h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>勾</th><th>位置</th><th>售卖商品</th><th>地图</th></tr></thead><tbody>${scrubRows}</tbody></table></div>
+    <h3 class="rm-h3">📦 小贩果坚果宝箱获取点 (${chests.length}) <small>Switch 2 独家，可随时呼唤流浪小贩果</small></h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>#</th><th>区域</th><th>游戏坐标</th><th>时代</th></tr></thead><tbody>${chestRows}</tbody></table></div>
+    <h3 class="rm-h3" id="rm-cow">🐄 海拉鲁奶牛分布 (${cows.length} 处 / 8 头) <small>吹伊波娜之歌免费装荣蓉牛奶</small></h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>勾</th><th>地点</th><th>说明</th><th>地图</th></tr></thead><tbody>${cowRows}</tbody></table></div>
+    <h3 class="rm-h3">🎭 奶牛面具彩蛋台词（官方 CNzh）</h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>佩戴面具</th><th>奶牛台词</th></tr></thead><tbody>${maskRows}</tbody></table></div>
+    <h3 class="rm-h3" id="rm-scarecrow">🎶 稻草人召唤点 (${scs.length}) <small>需先习得 <a href="index.html?pin=song-scarecrow" target="_blank" rel="noopener">稻草人之歌</a></small></h3>
+    <div class="rm-tbl-wrap"><table class="rm-tbl"><thead><tr><th>勾</th><th>区域</th><th>收益与说明</th><th>地图</th></tr></thead><tbody>${scRows}</tbody></table></div>
+  </section>`;
 }
 
 const KINDNAME={main:'主线',boss:'Boss',col:'收集',side:'支线'};
@@ -1026,9 +1438,28 @@ function cardHtml(it){
 document.getElementById('viewtabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   state.view=b.dataset.view;state.catFocus=[];
-  [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));render();
+  syncTabButtons(state.view);
+  try{history.replaceState(null,'','#tab='+state.view)}catch(err){}
+  render();
 });
 document.getElementById('list').addEventListener('click',e=>{
+  const fnReg=e.target.closest('[data-fnreg]');
+  if(fnReg){state.fnRegion=fnReg.dataset.fnreg;render();return;}
+  const rmGeo=e.target.closest('[data-rmgeo]');
+  if(rmGeo){
+    const pid=rmGeo.dataset.rmgeo;state.openRmGeo[pid]=!state.openRmGeo[pid];render();return;
+  }
+  const subAnc=e.target.closest('.rm-subnav a');
+  if(subAnc){return;}
+  if(e.target.closest('a.card-mapjump, a.mapjump, a.btn, td a, h3 a'))return;
+  const rmCard=e.target.closest('[data-rmsec]');
+  if(rmCard){
+    toggleRmManual(rmCard.dataset.rmsec,rmCard.dataset.rmkey);render();return;
+  }
+  const pinChk=e.target.closest('[data-pincheck]');
+  if(pinChk&&(e.target.closest('.check')||pinChk.classList.contains('card'))){
+    togglePinDone(pinChk.dataset.pincheck);render();return;
+  }
   const node=e.target.closest('[data-phase]');
   if(node){
     state.mapPhase=+node.dataset.phase;render();
@@ -1123,7 +1554,10 @@ def main():
     html = html.replace("__PIN_IMAGES__", json.dumps(pin_images, ensure_ascii=False))
     html = html.replace("__PIN_MAP__", json.dumps(PIN_MAP, ensure_ascii=False))
     html = html.replace("__ITEMS__", json.dumps(items, ensure_ascii=False))
+    remake_bundle = build_remake_bundle()
+    html = html.replace("__REMAKE_DATA__", json.dumps(remake_bundle, ensure_ascii=False))
     print(f"  位置图配对: {len(pin_images)} 条")
+    print(f"  重制版专题: 思绪 {len(remake_bundle.get('fairyNotes', []))} / 稻草人 {len(remake_bundle.get('scarecrows', []))} / 奶牛 {len(remake_bundle.get('cows', []))} / 商贩 {len(remake_bundle.get('businessScrubs', []))}")
     html = html.replace("__MAP_LINK__", "index.html")
     OUT.write_text(html, encoding="utf-8")
     print(f"\n生成完成: {OUT}  ({OUT.stat().st_size} bytes)")

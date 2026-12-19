@@ -48,8 +48,8 @@ def check_data() -> None:
     cats_used = {p["cat"] for p in pins}
     areas = {p["area"] for p in pins}
 
-    check("点位数 ≥ 400", len(pins) >= 400, f"实际 {len(pins)}")
-    check("分类 = 27", len(cats) == 27, f"实际 {len(cats)}")
+    check("点位数 ≥ 500", len(pins) >= 500, f"实际 {len(pins)}")
+    check("分类 = 30", len(cats) == 30, f"实际 {len(cats)}")
     check("所有点位分类都已声明", cats_used <= cats_declared, f"未声明 {cats_used - cats_declared}")
     check("地区数 ≥ 28", len(areas) >= 28, f"实际 {len(areas)}")
     check("每个点位都有 id/地图/坐标", all(p.get("id") and p.get("map") and "x" in p for p in pins))
@@ -60,7 +60,8 @@ def check_data() -> None:
     for p in pins:
         by_cat[p["cat"]] = by_cat.get(p["cat"], 0) + 1
     expect = {"song": 13, "medal": 9, "bottle": 5, "mask": 5, "owl": 3, "soil": 10,
-              "boss": 8, "keyitem": 24, "npc": 22, "upgrade": 16, "heartc": 8}
+              "boss": 8, "keyitem": 24, "npc": 32, "upgrade": 16, "heartc": 8,
+              "fairynote": 23, "scarecrow": 16, "cow": 7, "merchant": 15}
     short = {k: (by_cat.get(k, 0), v) for k, v in expect.items() if by_cat.get(k, 0) < v}
     check("P2 分类数量达标", not short, f"不足 {short}")
     curated = [p for p in pins if p["cat"] in expect]
@@ -177,6 +178,15 @@ def check_phase1_guides(pins: list[dict]) -> None:
     stones_no_rumor = [p["id"] for p in stones if not p.get("rumor")]
     check("全部 37 块八卦石含官方中文传闻", not stones_no_rumor, f"缺失 {stones_no_rumor[:6]}")
 
+    fnotes = [p for p in pins if p["cat"] == "fairynote"]
+    fnotes_no_rumor = [p["id"] for p in fnotes if not p.get("rumor")]
+    check("全部 23 条妖精的思绪含官方中文正文", len(fnotes) == 23 and not fnotes_no_rumor, f"实际 {len(fnotes)}, 缺失 {fnotes_no_rumor[:6]}")
+
+    remake_json = ROOT / "data" / "romfs_raw" / "remake_l1_data.json"
+    check("重制版 L1 底表 remake_l1_data.json 存在", remake_json.exists())
+    for icon_name in ("MapIconRemake_fairynote.png", "MapIconRemake_scarecrow.png", "MapIconRemake_cow.png"):
+        check(f"重制版图标存在 {icon_name}", (APP / "assets" / "ui" / icon_name).exists())
+
     pin_by_id = {p["id"]: p for p in pins}
     bad_group = []
     for p in pins:
@@ -228,6 +238,12 @@ def check_save_flags(pins: list[dict]) -> None:
         check("存档映射任务数 ≥ 30", len(sf["quests"]) >= 30, f"实际 {len(sf['quests'])}")
         check("存档映射能力码 ≥ 50", len(sf["capabilities"]) >= 50, f"实际 {len(sf['capabilities'])}")
         check("存档映射 stats 字段完整", all(k in sf["stats"] for k in ("life", "maxLife", "rupees", "mp", "mpMax")))
+        rm = sf.get("remake", {})
+        check("存档映射 remake 区块完整",
+              all(k in rm for k in ("bossRush", "rematches", "dreamWorld", "fishing", "scrubSeed", "fairyNotes", "scarecrows"))
+              and len(rm.get("fairyNotes", {})) == 23
+              and len(rm.get("bossRush", {})) == 3
+              and len(rm.get("rematches", {})) >= 24)
 
         # P2: capabilities.json & app/data/capabilities_data.js checks
         cap_json_path = ROOT / "data" / "capabilities.json"
@@ -424,6 +440,10 @@ def check_pages() -> None:
         check("攻略页内部图片无断链", not gmissing, f"缺失 {len(gmissing)}：{gmissing[:3]}")
         check("攻略页无越界引用（../）", "../" not in gtxt)
         check("攻略页地图回跳 index.html", 'href="index.html"' in gtxt)
+        check("攻略页包含 4 个重制版专题 Tab",
+              all(f'data-view="{t}"' in gtxt for t in ("pandemonium", "fairynote", "fishing", "remake-misc")))
+        check("攻略页接入重制版存档同步键", "oot_map_remake_save_v1" in gtxt)
+        check("攻略页单文件体积 ≤ 500KB", gp.stat().st_size <= 500_000, f"{gp.stat().st_size} bytes")
     check("版本徽章存在", 'id="verBadge"' in html)
     app_js = (APP / "js" / "app.js").read_text(encoding="utf-8")
     check("APP_VERSION 单一真源", 'APP_VERSION = "' in app_js)

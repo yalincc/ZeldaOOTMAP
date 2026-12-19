@@ -1,0 +1,1979 @@
+{
+  "fairyNotes": [
+    {
+      "id": "FN-001",
+      "num": "00",
+      "gyaml": "HrlField_Note_00",
+      "saveFlag": "HaveReadHrlField_Note00",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Child",
+      "world": [
+        152.24,
+        155.13,
+        27.44
+      ],
+      "x": 81.88,
+      "y": 13.87,
+      "text": "“这里乍看都是杂草，对吧？其实呀，这里住着好多好多 那些孩子呢！”",
+      "rumor": "“这里乍看都是杂草，对吧？其实呀，这里住着好多好多 那些孩子呢！”"
+    },
+    {
+      "id": "FN-002",
+      "num": "01",
+      "gyaml": "HrlField_Note_01",
+      "saveFlag": "HaveReadHrlField_Note01",
+      "area": "LonLonRanch",
+      "areaZh": "荣蓉牧场",
+      "map": "hyrule",
+      "pinArea": "LonLonRanch",
+      "era": "Child",
+      "world": [
+        -89.25,
+        151.19,
+        207.02
+      ],
+      "x": 49.38,
+      "y": 29.87,
+      "text": "“那孩子的歌听着好治愈～ 牛牛也说自己非常喜欢！”",
+      "rumor": "“那孩子的歌听着好治愈～ 牛牛也说自己非常喜欢！”"
+    },
+    {
+      "id": "FN-003",
+      "num": "02",
+      "gyaml": "HrlField_Note_02",
+      "saveFlag": "HaveReadHrlField_Note02",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Child",
+      "world": [
+        -51.96,
+        146.21,
+        17.12
+      ],
+      "x": 49.2,
+      "y": 11.8,
+      "text": "“我可能是天才！肯定谁都想不到 我的所有财产都藏在这个木箱里！”",
+      "rumor": "“我可能是天才！肯定谁都想不到 我的所有财产都藏在这个木箱里！”"
+    },
+    {
+      "id": "FN-004",
+      "num": "04",
+      "gyaml": "HrlField_Note_04",
+      "saveFlag": "HaveReadHrlField_Note04",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Child",
+      "world": [
+        85.41,
+        153.47,
+        44.5
+      ],
+      "x": 71.18,
+      "y": 17.3,
+      "text": "“摇一摇树，会有东西掉下来，对吧？ 可别以为那是巧合哦……因为那些东西 就是我放上去的！”",
+      "rumor": "“摇一摇树，会有东西掉下来，对吧？ 可别以为那是巧合哦……因为那些东西 就是我放上去的！”"
+    },
+    {
+      "id": "FN-005",
+      "num": "06",
+      "gyaml": "HrlField_Note_06",
+      "saveFlag": "HaveReadHrlField_Note06",
+      "area": "LakeHylia",
+      "areaZh": "海利亚湖畔",
+      "map": "hyrule",
+      "pinArea": "LakeHylia",
+      "era": "Child",
+      "world": [
+        -295.72,
+        132.21,
+        560.61
+      ],
+      "x": 18.01,
+      "y": 75.95,
+      "text": "“这里最适合捉迷藏！至少别的妖精 都没法扔呀砸呀！”",
+      "rumor": "“这里最适合捉迷藏！至少别的妖精 都没法扔呀砸呀！”"
+    },
+    {
+      "id": "FN-006",
+      "num": "07",
+      "gyaml": "HrlField_Note_07",
+      "saveFlag": "HaveReadHrlField_Note07",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Adult",
+      "world": [
+        50.36,
+        149.38,
+        18.26
+      ],
+      "x": 65.58,
+      "y": 12.03,
+      "text": "“终于买到了！ 暗号是‘卖点东西呗’！‘最近发财没’和‘凑合着过咧’ 居然都是错的……”",
+      "rumor": "“终于买到了！ 暗号是‘卖点东西呗’！‘最近发财没’和‘凑合着过咧’ 居然都是错的……”"
+    },
+    {
+      "id": "FN-007",
+      "num": "08",
+      "gyaml": "HrlField_Note_08",
+      "saveFlag": "HaveReadHrlField_Note08",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Child",
+      "world": [
+        -6.04,
+        147.11,
+        405.59
+      ],
+      "x": 56.55,
+      "y": 89.83,
+      "text": "“绝对绝对不可以 用木棒打蝴蝶！也绝对绝对不可以 拿木棒对着蝴蝶静止不动！”",
+      "rumor": "“绝对绝对不可以 用木棒打蝴蝶！也绝对绝对不可以 拿木棒对着蝴蝶静止不动！”"
+    },
+    {
+      "id": "FN-008",
+      "num": "09",
+      "gyaml": "HrlField_Note_09",
+      "saveFlag": "HaveReadHrlField_Note09",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Child",
+      "world": [
+        187.15,
+        158.09,
+        186.17
+      ],
+      "x": 87.47,
+      "y": 45.76,
+      "text": "“把漂亮的卢比摆起来！ 水塘里、洞穴底……因为用不到， 被拿也不慌！”",
+      "rumor": "“把漂亮的卢比摆起来！ 水塘里、洞穴底……因为用不到， 被拿也不慌！”"
+    },
+    {
+      "id": "FN-009",
+      "num": "10",
+      "gyaml": "HrlField_Note_10",
+      "saveFlag": "HaveReadHrlField_Note10",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Child",
+      "world": [
+        -141.71,
+        147.83,
+        29.69
+      ],
+      "x": 34.84,
+      "y": 14.32,
+      "text": "“盘踞在海拉鲁平原上的匹哈特太嚣张！ 想靠近它们非常难……但它们是植物，所以据说很怕火～ 知道了有用的情报呢！”",
+      "rumor": "“盘踞在海拉鲁平原上的匹哈特太嚣张！ 想靠近它们非常难……但它们是植物，所以据说很怕火～ 知道了有用的情报呢！”"
+    },
+    {
+      "id": "FN-010",
+      "num": "11",
+      "gyaml": "HrlField_Note_11",
+      "saveFlag": "HaveReadHrlField_Note11",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Adult",
+      "world": [
+        -211.51,
+        135.01,
+        138.6
+      ],
+      "x": 23.66,
+      "y": 36.2,
+      "text": "“戴着尖帽子的你！ 趁别人还没来，快把宝箱里的东西拿走吧！锁我已经打开了！ 希望你能收到这颗闪闪发亮的心心！”",
+      "rumor": "“戴着尖帽子的你！ 趁别人还没来，快把宝箱里的东西拿走吧！锁我已经打开了！ 希望你能收到这颗闪闪发亮的心心！”"
+    },
+    {
+      "id": "FN-011",
+      "num": "12",
+      "gyaml": "HrlField_Note_12",
+      "saveFlag": "HaveReadHrlField_Note12",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Both",
+      "world": [
+        49.96,
+        126.6,
+        346.22
+      ],
+      "x": 65.51,
+      "y": 77.9,
+      "text": "“我在这里发现了金闪闪的生物！ 本来想去抓的……可是墙上那家伙好吓人，害我抓不着…… 谁能把那家伙弄走呀……”",
+      "rumor": "“我在这里发现了金闪闪的生物！ 本来想去抓的……可是墙上那家伙好吓人，害我抓不着…… 谁能把那家伙弄走呀……”\n阶段2（错过）：“我在这里发现了金闪闪的生物， 可却没抓住……墙上那家伙太吓人了，我不敢靠近…… 那个时候如果能想办法赶走那家伙……”\n阶段3（赶走怪物后）：“呀——！抓住金闪闪的生物啦！得亏墙上那家伙不在了！ 虽然不知道是谁，谢谢赶走那家伙的人！”"
+    },
+    {
+      "id": "FN-012",
+      "num": "13",
+      "gyaml": "HrlField_Note_13",
+      "saveFlag": "HaveReadHrlField_Note13",
+      "area": "ZoraRiver",
+      "areaZh": "卓拉河",
+      "map": "hyrule",
+      "pinArea": "ZoraRiver",
+      "era": "Child",
+      "world": [
+        -27.17,
+        105.17,
+        -30.93
+      ],
+      "x": 32.1,
+      "y": 34.86,
+      "text": "“在松软土洞里的孩子， 和石头底下的孩子能成为好朋友吗？”",
+      "rumor": "“在松软土洞里的孩子， 和石头底下的孩子能成为好朋友吗？”"
+    },
+    {
+      "id": "FN-013",
+      "num": "14",
+      "gyaml": "HrlField_Note_14",
+      "saveFlag": "HaveReadHrlField_Note14",
+      "area": "DeathMountainTrail",
+      "areaZh": "死亡之山登山道",
+      "map": "hyrule",
+      "pinArea": "DeathMountainTrail",
+      "era": "Child",
+      "world": [
+        -9.96,
+        121.22,
+        -20.0
+      ],
+      "x": 66.08,
+      "y": 57.5,
+      "text": "“在地面慢慢转的叶片， 到了暴风雨的日子会转得特别快！感觉就像要飞起来了似的， 看着特别有意思！”",
+      "rumor": "“在地面慢慢转的叶片， 到了暴风雨的日子会转得特别快！感觉就像要飞起来了似的， 看着特别有意思！”"
+    },
+    {
+      "id": "FN-014",
+      "num": "15",
+      "gyaml": "HrlField_Note_15",
+      "saveFlag": "HaveReadHrlField_Note15",
+      "area": "LonLonRanch",
+      "areaZh": "荣蓉牧场",
+      "map": "hyrule",
+      "pinArea": "LonLonRanch",
+      "era": "Both",
+      "world": [
+        -152.82,
+        151.22,
+        259.12
+      ],
+      "x": 13.2,
+      "y": 62.67,
+      "text": "“我喜欢从这里眺望海拉鲁平原！ 无论白天还是晚上，景色都好美。要是能反复欣赏就好啦～”",
+      "rumor": "“我喜欢从这里眺望海拉鲁平原！ 无论白天还是晚上，景色都好美。要是能反复欣赏就好啦～”"
+    },
+    {
+      "id": "FN-015",
+      "num": "16",
+      "gyaml": "HrlField_Note_16",
+      "saveFlag": "HaveReadHrlField_Note16",
+      "area": "Graveyard",
+      "areaZh": "墓地",
+      "map": "hyrule",
+      "pinArea": "Graveyard",
+      "era": "Both",
+      "world": [
+        50.83,
+        107.44,
+        2.64
+      ],
+      "x": 69.64,
+      "y": 47.82,
+      "text": "“掉到坟墓底下，遇见了可怕的怪物！不过我拼命唱歌，怪物就不追我了。 我唱的是什么歌来着～？”",
+      "rumor": "“掉到坟墓底下，遇见了可怕的怪物！不过我拼命唱歌，怪物就不追我了。 我唱的是什么歌来着～？”"
+    },
+    {
+      "id": "FN-016",
+      "num": "19",
+      "gyaml": "HrlField_Note_19",
+      "saveFlag": "HaveReadHrlField_Note19",
+      "area": "ForestTemple",
+      "areaZh": "森之神殿",
+      "map": "ForestTemple",
+      "pinArea": "3F",
+      "era": "Both",
+      "world": [
+        55.01,
+        119.9,
+        -53.86
+      ],
+      "x": 90.07,
+      "y": 18.5,
+      "text": "“这个房间安静舒适， 可惜有点潮潮的……能不能来点柔和的光照， 把房间里晒得干燥一些呀～”",
+      "rumor": "“这个房间安静舒适， 可惜有点潮潮的……能不能来点柔和的光照， 把房间里晒得干燥一些呀～”"
+    },
+    {
+      "id": "FN-017",
+      "num": "20",
+      "gyaml": "HrlField_Note_20",
+      "saveFlag": "HaveReadHrlField_Note20",
+      "area": "FireTemple",
+      "areaZh": "火之神殿",
+      "map": "FireTemple",
+      "pinArea": "4F",
+      "era": "Both",
+      "world": [
+        -63.75,
+        194.3,
+        10.79
+      ],
+      "x": 15.13,
+      "y": 65.4,
+      "text": "“我最喜欢明亮的地方！因为有熔岩，这里也算明亮。 要是能再亮一点就更好啦～”",
+      "rumor": "“我最喜欢明亮的地方！因为有熔岩，这里也算明亮。 要是能再亮一点就更好啦～”"
+    },
+    {
+      "id": "FN-018",
+      "num": "21",
+      "gyaml": "HrlField_Note_21",
+      "saveFlag": "HaveReadHrlField_Note21",
+      "area": "IceCavern",
+      "areaZh": "冰之洞窟",
+      "map": "IceCavern",
+      "pinArea": "0F",
+      "era": "Both",
+      "world": [
+        79.08,
+        104.18,
+        -3.6
+      ],
+      "x": 90.4,
+      "y": 44.05,
+      "text": "“我虽然喜欢冰雪， 可实在有点太冷了。要是有暖暖的光照下来， 我都不知道会有多开心～”",
+      "rumor": "“我虽然喜欢冰雪， 可实在有点太冷了。要是有暖暖的光照下来， 我都不知道会有多开心～”"
+    },
+    {
+      "id": "FN-019",
+      "num": "22",
+      "gyaml": "HrlField_Note_22",
+      "saveFlag": "HaveReadHrlField_Note22",
+      "area": "WaterTemple",
+      "areaZh": "水之神殿",
+      "map": "WaterTemple",
+      "pinArea": "2F",
+      "era": "Both",
+      "world": [
+        -54.09,
+        105.67,
+        -11.5
+      ],
+      "x": 46.59,
+      "y": 66.98,
+      "text": "“玩水虽然开心， 可这里湿气太重了。我开始有点怀念 爽朗明亮的阳光啦。”",
+      "rumor": "“玩水虽然开心， 可这里湿气太重了。我开始有点怀念 爽朗明亮的阳光啦。”"
+    },
+    {
+      "id": "FN-020",
+      "num": "23",
+      "gyaml": "HrlField_Note_23",
+      "saveFlag": "HaveReadHrlField_Note23",
+      "area": "BottomOfTheWell",
+      "areaZh": "井底",
+      "map": "BottomOfTheWell",
+      "pinArea": "B1",
+      "era": "Both",
+      "world": [
+        -54.27,
+        101.0,
+        -24.66
+      ],
+      "x": 45.68,
+      "y": 54.54,
+      "text": "“那个转啊转大叔哼的歌， 我又想听了呢。可是去那边的路好远， 我现在就想听呀～”",
+      "rumor": "“那个转啊转大叔哼的歌， 我又想听了呢。可是去那边的路好远， 我现在就想听呀～”"
+    },
+    {
+      "id": "FN-021",
+      "num": "24",
+      "gyaml": "HrlField_Note_24",
+      "saveFlag": "HaveReadHrlField_Note24",
+      "area": "ShadowTemple",
+      "areaZh": "暗之神殿",
+      "map": "ShadowTemple",
+      "pinArea": "B3",
+      "era": "Both",
+      "world": [
+        16.91,
+        57.37,
+        86.55
+      ],
+      "x": 58.81,
+      "y": 86.25,
+      "text": "“其他地方都有风， 吹着可舒服了。真希望在这里 也能刮一场大风呀～”",
+      "rumor": "“其他地方都有风， 吹着可舒服了。真希望在这里 也能刮一场大风呀～”"
+    },
+    {
+      "id": "FN-022",
+      "num": "25",
+      "gyaml": "HrlField_Note_25",
+      "saveFlag": "HaveReadHrlField_Note25",
+      "area": "DesertColossus",
+      "areaZh": "沙漠巨像",
+      "map": "hyrule",
+      "pinArea": "DesertColossus",
+      "era": "Both",
+      "world": [
+        -159.19,
+        110.86,
+        10.3
+      ],
+      "x": 23.85,
+      "y": 48.32,
+      "text": "“我喜欢这里的景色， 可惜就是太干燥了。能不能下场雨呀～”",
+      "rumor": "“我喜欢这里的景色， 可惜就是太干燥了。能不能下场雨呀～”"
+    },
+    {
+      "id": "FN-023",
+      "num": "26",
+      "gyaml": "HrlField_Note_26",
+      "saveFlag": "HaveReadHrlField_Note26",
+      "area": "Graveyard",
+      "areaZh": "墓地",
+      "map": "hyrule",
+      "pinArea": "Graveyard",
+      "era": "Both",
+      "world": [
+        142.35,
+        98.31,
+        5.52
+      ],
+      "x": 132.71,
+      "y": 52.61,
+      "text": "“那块石碑上刻的曲子 是怎么样的来着？有没有人能让我再听一次呢～”",
+      "rumor": "“那块石碑上刻的曲子 是怎么样的来着？有没有人能让我再听一次呢～”"
+    }
+  ],
+  "scarecrows": [
+    {
+      "id": "SC-001",
+      "area": "DeathMountainCrater",
+      "areaZh": "死亡之山火山口",
+      "map": "hyrule",
+      "pinArea": "DeathMountainCrater",
+      "era": "Adult",
+      "world": [
+        29.22,
+        110.75,
+        -5.78
+      ],
+      "x": 81.49,
+      "y": 39.15,
+      "saveFlag": "HavePlayedEvent.AppearPierre_DeathMountainCrater_01",
+      "desc": "成年火山口西侧断崖（通往火山口高台心之碎片附近）",
+      "link": "[[HP-003|火山口心之碎片]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-002",
+      "area": "DeathMountainCrater",
+      "areaZh": "死亡之山火山口",
+      "map": "hyrule",
+      "pinArea": "DeathMountainCrater",
+      "era": "Adult",
+      "world": [
+        20.69,
+        115.78,
+        12.73
+      ],
+      "x": 74.82,
+      "y": 52.96,
+      "saveFlag": "HavePlayedEvent.AppearPierre_DeathMountainCrater_02",
+      "desc": "成年火山口东侧壁崖（通往 [[GS-004|黄金蜘蛛]] 或高台）",
+      "link": "[[GS-004|火山口蜘蛛]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-003",
+      "area": "DodongoCavern",
+      "areaZh": "多东哥洞窟",
+      "map": "DodongoCavern",
+      "pinArea": "1F",
+      "era": "Adult",
+      "world": [
+        55.61,
+        103.47,
+        -14.93
+      ],
+      "x": 66.41,
+      "y": 62.52,
+      "saveFlag": "HavePlayedEvent.AppearPierre_DodongoCavern_01",
+      "desc": "多东哥洞窟 1F 大厅东侧高台，召唤皮埃尔钩索飞上取得 [[GS-062|黄金蜘蛛]]",
+      "link": "[[GS-062|稻草人高台蜘蛛]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-004",
+      "area": "FireTemple",
+      "areaZh": "火之神殿",
+      "map": "FireTemple",
+      "pinArea": "3F",
+      "era": "Adult",
+      "world": [
+        41.87,
+        157.0,
+        -10.51
+      ],
+      "x": 62.37,
+      "y": 50.93,
+      "saveFlag": "HavePlayedEvent.AppearPierre_FireTemple_01",
+      "desc": "火之神殿 5F 平台边缘，吹歌召出皮埃尔前往隐藏顶室取得 [[GS-068|黄金蜘蛛]] / [[GS-069|外墙蜘蛛]]",
+      "link": "[[GS-068|隐藏顶室蜘蛛]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-005",
+      "area": "ForestTemple",
+      "areaZh": "森之神殿",
+      "map": "ForestTemple",
+      "pinArea": "2F",
+      "era": "Adult",
+      "world": [
+        41.28,
+        113.26,
+        -38.02
+      ],
+      "x": 83.41,
+      "y": 27.65,
+      "saveFlag": "HavePlayedEvent.AppearPierre_ForestTemple_01",
+      "desc": "森之神殿中庭北侧高台，召唤皮埃尔捷径上楼",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-006",
+      "area": "GerudoFortress",
+      "areaZh": "格鲁德要塞",
+      "map": "hyrule",
+      "pinArea": "GerudoFortress",
+      "era": "Adult",
+      "world": [
+        56.02,
+        131.47,
+        -80.01
+      ],
+      "x": 40.41,
+      "y": 24.5,
+      "saveFlag": "HavePlayedEvent.AppearPierre_GerudoFortress_01",
+      "desc": "格鲁德要塞北侧屋顶高台，召唤皮埃尔直达屋顶 [[CH-043|宝箱]] 区域",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-007",
+      "area": "GerudoFortress",
+      "areaZh": "格鲁德修练场",
+      "map": "hyrule",
+      "pinArea": "GerudoFortress",
+      "era": "Adult",
+      "world": [
+        1.5,
+        105.97,
+        -63.14
+      ],
+      "x": 16.5,
+      "y": 62.5,
+      "saveFlag": "HavePlayedEvent.AppearPierre_GerudoTrainingGround_01",
+      "desc": "格鲁德修练场北侧机关房，召唤皮埃尔抄近道",
+      "link": "",
+      "inSubArea": "GerudoTrainingGround"
+    },
+    {
+      "id": "SC-008",
+      "area": "LakeHylia",
+      "areaZh": "海利亚湖畔",
+      "map": "hyrule",
+      "pinArea": "LakeHylia",
+      "era": "Adult",
+      "world": [
+        -106.12,
+        131.14,
+        472.4
+      ],
+      "x": 75.14,
+      "y": 42.22,
+      "saveFlag": "HavePlayedEvent.AppearPierre_LakeHylia_02",
+      "desc": "海利亚湖南岸（波努鲁南侧草坪），成年重奏稻草人之歌验证旋律",
+      "link": "[[song-scarecrow|稻草人之歌]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-009",
+      "area": "LakeHylia",
+      "areaZh": "海利亚湖畔",
+      "map": "hyrule",
+      "pinArea": "LakeHylia",
+      "era": "Adult",
+      "world": [
+        -211.75,
+        131.29,
+        529.59
+      ],
+      "x": 43.31,
+      "y": 64.09,
+      "saveFlag": "HavePlayedEvent.AppearPierre_LakeHylia_03",
+      "desc": "海利亚湖西南小岛附近高地，可召唤皮埃尔欣赏风景与练习钩索",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-010",
+      "area": "LakeHylia",
+      "areaZh": "海利亚湖畔",
+      "map": "hyrule",
+      "pinArea": "LakeHylia",
+      "era": "Adult",
+      "world": [
+        -175.3,
+        146.66,
+        417.53
+      ],
+      "x": 54.3,
+      "y": 21.24,
+      "saveFlag": "",
+      "desc": "海利亚湖实验室屋顶边缘，召唤皮埃尔可直上屋顶取 [[HP-023|实验室屋顶心之碎片]]",
+      "link": "[[HP-023|实验室屋顶心碎]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-011",
+      "area": "SacredForestMeadow",
+      "areaZh": "森之圣域",
+      "map": "hyrule",
+      "pinArea": "SacredForestMeadow",
+      "era": "Adult",
+      "world": [
+        -11.12,
+        104.59,
+        48.08
+      ],
+      "x": 41.06,
+      "y": 80.74,
+      "saveFlag": "HavePlayedEvent.AppearPierre_SacredForestMeadow_01",
+      "desc": "森之圣域迷宫走廊外侧高墙，召唤皮埃尔可从上方快速通行",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-012",
+      "area": "ShadowTemple",
+      "areaZh": "暗之神殿",
+      "map": "ShadowTemple",
+      "pinArea": "B3",
+      "era": "Adult",
+      "world": [
+        106.26,
+        51.05,
+        -45.91
+      ],
+      "x": 78.68,
+      "y": 39.03,
+      "saveFlag": "HavePlayedEvent.AppearPierre_ShadowTemple_01",
+      "desc": "暗之神殿东侧大厅深坑边缘，召唤皮埃尔越过陷阱",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-013",
+      "area": "ShadowTemple",
+      "areaZh": "暗之神殿",
+      "map": "ShadowTemple",
+      "pinArea": "B3",
+      "era": "Adult",
+      "world": [
+        -157.28,
+        52.55,
+        -29.78
+      ],
+      "x": 20.07,
+      "y": 44.78,
+      "saveFlag": "HavePlayedEvent.AppearPierre_ShadowTemple_02",
+      "desc": "暗之神殿幽灵船/西侧深渊边缘，召唤皮埃尔辅助定位",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-014",
+      "area": "SpiritTemple",
+      "areaZh": "魂之神殿",
+      "map": "SpiritTemple",
+      "pinArea": "2F",
+      "era": "Adult",
+      "world": [
+        -17.76,
+        129.14,
+        -67.37
+      ],
+      "x": 41.56,
+      "y": 21.37,
+      "saveFlag": "HavePlayedEvent.AppearPierre_SpiritTemple_01",
+      "desc": "魂之神殿 3F 巨像大厅边缘，召唤皮埃尔钩索前往高台 [[GS-094|黄金蜘蛛]]",
+      "link": "[[GS-094|巨像大厅蜘蛛]]",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-015",
+      "area": "WaterTemple",
+      "areaZh": "水之神殿",
+      "map": "WaterTemple",
+      "pinArea": "3F",
+      "era": "Adult",
+      "world": [
+        -19.0,
+        124.42,
+        11.27
+      ],
+      "x": 61.88,
+      "y": 78.53,
+      "saveFlag": "HavePlayedEvent.AppearPierre_WaterTemple_01",
+      "desc": "水之神殿上层大厅高台，召唤皮埃尔可跳过部分调水位步骤",
+      "link": "",
+      "inSubArea": ""
+    },
+    {
+      "id": "SC-016",
+      "area": "ZoraFountain",
+      "areaZh": "卓拉喷泉",
+      "map": "hyrule",
+      "pinArea": "ZoraFountain",
+      "era": "Adult",
+      "world": [
+        28.8,
+        108.5,
+        -0.46
+      ],
+      "x": 46.58,
+      "y": 56.54,
+      "saveFlag": "HavePlayedEvent.AppearPierre_ZoraFountain_01",
+      "desc": "卓拉喷泉东侧冰面高台，召唤皮埃尔辅助移动",
+      "link": "",
+      "inSubArea": ""
+    }
+  ],
+  "cows": [
+    {
+      "id": "CW-001",
+      "area": "LonLonRanch",
+      "areaZh": "荣蓉牧场",
+      "era": "Both",
+      "world": [
+        -85.27,
+        150.69,
+        204.99
+      ],
+      "x": 51.64,
+      "y": 28.59,
+      "count": 2,
+      "title": "荣蓉牧场牛棚（2 头）",
+      "desc": "牧场牛棚内有 2 头奶牛，对牛吹奏伊波娜之歌即可免费装满荣蓉牛奶。"
+    },
+    {
+      "id": "CW-002",
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "era": "Both",
+      "world": [
+        -257.56,
+        120.29,
+        129.35
+      ],
+      "x": 16.29,
+      "y": 34.34,
+      "count": 1,
+      "title": "海拉鲁平原西北蛛网洞奶牛",
+      "desc": "位于海拉鲁平原西北角蛛网洞（[[GR-015|奶牛洞]]）内，炸开洞口进入后吹奏伊波娜之歌取奶。"
+    },
+    {
+      "id": "CW-003",
+      "area": "KakarikoVillage",
+      "areaZh": "卡卡利科村",
+      "era": "Both",
+      "world": [
+        -46.74,
+        104.61,
+        114.64
+      ],
+      "x": 53.73,
+      "y": 89.45,
+      "count": 1,
+      "title": "卡卡利科村英帕家奶牛",
+      "desc": "位于英帕家后方二层栅栏内，需从墓地/屋顶路线或跳跃进入，对牛吹奏伊波娜之歌取奶。"
+    },
+    {
+      "id": "CW-004",
+      "area": "DeathMountainTrail",
+      "areaZh": "死亡之山登山道",
+      "era": "Both",
+      "world": [
+        -25.31,
+        63.71,
+        -13.92
+      ],
+      "x": 53.61,
+      "y": 59.72,
+      "count": 1,
+      "title": "死亡之山登山道奶牛洞",
+      "desc": "位于登山道秘密洞穴（[[GR-003|奶牛洞]]）内，炸开洞口进入后吹奏伊波娜之歌取奶。"
+    },
+    {
+      "id": "CW-005",
+      "area": "GerudoValley",
+      "areaZh": "格鲁德之谷",
+      "era": "Child",
+      "world": [
+        -7.85,
+        47.2,
+        -15.23
+      ],
+      "x": 41.32,
+      "y": 48.67,
+      "count": 1,
+      "title": "格鲁德之谷瀑布下牛洞",
+      "desc": "幼年跳下格鲁德之谷瀑布旁的凸台即可见到奶牛，吹奏伊波娜之歌取奶。"
+    },
+    {
+      "id": "CW-006",
+      "area": "GerudoFortress",
+      "areaZh": "格鲁德要塞",
+      "era": "Adult",
+      "world": [
+        58.2,
+        115.0,
+        56.27
+      ],
+      "x": 41.15,
+      "y": 79.96,
+      "count": 1,
+      "title": "格鲁德要塞屋顶高台奶牛",
+      "desc": "成年在格鲁德要塞屋顶区域可找到奶牛，吹奏伊波娜之歌取奶。"
+    },
+    {
+      "id": "CW-007",
+      "area": "KokiriForest",
+      "areaZh": "科奇里森林",
+      "era": "Adult",
+      "world": [
+        -44.55,
+        118.4,
+        16.64
+      ],
+      "x": 34.92,
+      "y": 63.94,
+      "count": 1,
+      "title": "林克家奖品牛（赛马破纪录）",
+      "desc": "成年在荣蓉牧场环形赛道（[[MG-008|牧场赛马]]）突破 50 秒纪录后，玛蓉会将这头牛送到林克家中！"
+    }
+  ],
+  "cowMaskReactions": [
+    {
+      "mask": "奇坦面具",
+      "text": "再加上那个奇坦面具， 我的心情更雀跃了～"
+    },
+    {
+      "mask": "骷髅面具",
+      "text": "再加上那个骷髅面具， 我的骨头都要酥了～"
+    },
+    {
+      "mask": "恐怖面具",
+      "text": "就算摆出吓人的表情， 也藏不住你炙热的气息……"
+    },
+    {
+      "mask": "兔子头箍",
+      "text": "我比往常更兴奋， 是因为你那个可爱的头箍吗？"
+    },
+    {
+      "mask": "真实面具",
+      "text": "什～么嘛……看他似乎带着笛子， 我还有点期待……好失望～不要以为真正的淑女 会那么轻易被吸引哦。"
+    }
+  ],
+  "businessScrubs": [
+    {
+      "area": "BottomOfTheWell",
+      "areaZh": "井底",
+      "map": "BottomOfTheWell",
+      "pinArea": "B1",
+      "era": "Both",
+      "world": [
+        -32.6,
+        101.0,
+        0.52
+      ],
+      "x": 57.8,
+      "y": 68.76,
+      "talk": "Enemy_Scrub_Business_GreenPotion_01",
+      "items": [
+        "Item_Bottle_GreenPotion",
+        "Obj_MagicJar_Small",
+        "Item_ScrubBusinessSeed"
+      ],
+      "id": "MS-001",
+      "itemsZh": [
+        "绿药水",
+        "魔力瓶（小）",
+        "小贩果坚果"
+      ],
+      "sellsSeed": true
+    },
+    {
+      "area": "DeathMountainCrater",
+      "areaZh": "死亡之山火山口",
+      "map": "hyrule",
+      "pinArea": "DeathMountainCrater",
+      "era": "Child",
+      "world": [
+        -23.0,
+        119.14,
+        33.0
+      ],
+      "x": 40.63,
+      "y": 68.09,
+      "talk": "Enemy_Scrub_Business_Heart_02",
+      "items": [
+        "Obj_Heart_Piece"
+      ],
+      "id": "MS-002",
+      "itemsZh": [
+        "心之碎片"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "DodongoCavern",
+      "areaZh": "多东哥洞窟",
+      "map": "DodongoCavern",
+      "pinArea": "1F",
+      "era": "Both",
+      "world": [
+        62.75,
+        100.4,
+        -94.0
+      ],
+      "x": 69.41,
+      "y": 18.01,
+      "talk": "Enemy_Scrub_Business_Item",
+      "items": [],
+      "id": "MS-003",
+      "itemsZh": [],
+      "sellsSeed": false
+    },
+    {
+      "area": "HyruleField",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "HyruleField",
+      "era": "Both",
+      "world": [
+        25.05,
+        129.88,
+        22.06
+      ],
+      "x": 61.52,
+      "y": 12.79,
+      "talk": "Enemy_Scrub_Business_Heart_01",
+      "items": [
+        "Obj_Heart_Piece"
+      ],
+      "id": "MS-004",
+      "itemsZh": [
+        "心之碎片"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "InsideJabuJabuBelly",
+      "areaZh": "加卜加卜大人腹中",
+      "map": "InsideJabuJabuBelly",
+      "pinArea": "B1",
+      "era": "Both",
+      "world": [
+        -27.67,
+        74.11,
+        -42.52
+      ],
+      "x": 61.37,
+      "y": 75.49,
+      "talk": "Enemy_Scrub_Business_Item",
+      "items": [],
+      "id": "MS-005",
+      "itemsZh": [],
+      "sellsSeed": false
+    },
+    {
+      "area": "KokiriForest",
+      "areaZh": "科奇里森林",
+      "map": "hyrule",
+      "pinArea": "KokiriForest",
+      "era": "Both",
+      "world": [
+        -128.02,
+        114.59,
+        -15.31
+      ],
+      "x": 6.84,
+      "y": 43.69,
+      "talk": "Enemy_Scrub_Business_DekuStickPouch_01",
+      "items": [
+        "Item_StickBag_Medium"
+      ],
+      "id": "MS-006",
+      "itemsZh": [
+        "德库木棒袋（20）"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "LonLonRanch",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "LonLonRanch",
+      "era": "Child",
+      "world": [
+        -50.93,
+        132.66,
+        299.1
+      ],
+      "x": 71.18,
+      "y": 87.84,
+      "talk": "Enemy_Scrub_Business_Bomb_01",
+      "items": [
+        "Shop_BombBundle_01",
+        "Shop_BombBundle_02",
+        "Shop_BombchuBundle_01"
+      ],
+      "id": "MS-007",
+      "itemsZh": [
+        "炸弹 ×20",
+        "炸弹 ×10",
+        "炸弹鼠 ×10"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "LonLonRanch",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "LonLonRanch",
+      "era": "Child",
+      "world": [
+        -43.83,
+        132.66,
+        305.86
+      ],
+      "x": 75.22,
+      "y": 92.09,
+      "talk": "Enemy_Scrub_Business_DekuNuts_01",
+      "items": [
+        "Shop_DekuNutBundle_01",
+        "Item_Bottle_Bug",
+        "Item_ScrubBusinessSeed"
+      ],
+      "id": "MS-008",
+      "itemsZh": [
+        "德库坚果 ×5",
+        "虫子",
+        "小贩果坚果"
+      ],
+      "sellsSeed": true
+    },
+    {
+      "area": "LonLonRanch",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "LonLonRanch",
+      "era": "Child",
+      "world": [
+        -48.38,
+        132.66,
+        303.58
+      ],
+      "x": 72.63,
+      "y": 90.66,
+      "talk": "Enemy_Scrub_Business_DekuSeed_01",
+      "items": [
+        "Shop_DekuSeedBundle_02",
+        "Shop_DekuSeedBundle_01",
+        "Obj_MagicJar_Small"
+      ],
+      "id": "MS-009",
+      "itemsZh": [
+        "德库种子 ×10",
+        "德库种子 ×30",
+        "魔力瓶（小）"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "LostWood",
+      "areaZh": "迷途森林",
+      "map": "hyrule",
+      "pinArea": "LostWood",
+      "era": "Both",
+      "world": [
+        8.79,
+        82.89,
+        -89.41
+      ],
+      "x": 51.13,
+      "y": 15.79,
+      "talk": "Enemy_Scrub_Business_Arrow_01",
+      "items": [
+        "Shop_ArrowBundle_01",
+        "Shop_ArrowBundle_02",
+        "Obj_MagicJar_Small",
+        "Shop_DekuSeedBundle_02",
+        "Shop_DekuSeedBundle_01"
+      ],
+      "id": "MS-010",
+      "itemsZh": [
+        "箭 ×30",
+        "箭 ×10",
+        "魔力瓶（小）",
+        "德库种子 ×10",
+        "德库种子 ×30"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "LostWood",
+      "areaZh": "迷途森林",
+      "map": "hyrule",
+      "pinArea": "LostWood",
+      "era": "Both",
+      "world": [
+        7.3,
+        82.89,
+        -85.59
+      ],
+      "x": 50.55,
+      "y": 17.27,
+      "talk": "Enemy_Scrub_Business_DekuNutsPouch_01",
+      "items": [
+        "Item_NutBag_Medium"
+      ],
+      "id": "MS-011",
+      "itemsZh": [
+        "德库坚果袋（30）"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "LostWood",
+      "areaZh": "迷途森林",
+      "map": "hyrule",
+      "pinArea": "LostWood",
+      "era": "Both",
+      "world": [
+        -45.24,
+        95.23,
+        72.55
+      ],
+      "x": 30.2,
+      "y": 78.55,
+      "talk": "Enemy_Scrub_Business_DekuStickPouch_01",
+      "items": [
+        "Item_StickBag_Medium"
+      ],
+      "id": "MS-012",
+      "itemsZh": [
+        "德库木棒袋（20）"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "LostWood",
+      "areaZh": "迷途森林",
+      "map": "hyrule",
+      "pinArea": "LostWood",
+      "era": "Child",
+      "world": [
+        12.2,
+        100.0,
+        -41.2
+      ],
+      "x": 52.45,
+      "y": 34.47,
+      "talk": "Enemy_Scrub_Business_Item_SellBug",
+      "items": [],
+      "id": "MS-013",
+      "itemsZh": [],
+      "sellsSeed": false
+    },
+    {
+      "area": "LostWood",
+      "areaZh": "迷途森林",
+      "map": "hyrule",
+      "pinArea": "LostWood",
+      "era": "Child",
+      "world": [
+        19.23,
+        99.92,
+        -51.21
+      ],
+      "x": 55.18,
+      "y": 30.59,
+      "talk": "Enemy_Scrub_Business_Potion",
+      "items": [
+        "Item_Bottle_RedPotion",
+        "Item_Bottle_GreenPotion",
+        "Shop_Heart_Bundle",
+        "Obj_Heart",
+        "Obj_MagicJar_Small"
+      ],
+      "id": "MS-014",
+      "itemsZh": [
+        "红药水",
+        "绿药水",
+        "回复心 ×3",
+        "回复心",
+        "魔力瓶（小）"
+      ],
+      "sellsSeed": false
+    },
+    {
+      "area": "ShadowTemple",
+      "areaZh": "暗之神殿",
+      "map": "ShadowTemple",
+      "pinArea": "B2",
+      "era": "Both",
+      "world": [
+        119.01,
+        61.4,
+        85.64
+      ],
+      "x": 81.52,
+      "y": 85.93,
+      "talk": "Enemy_Scrub_Business_GreenPotion_01",
+      "items": [
+        "Item_Bottle_GreenPotion",
+        "Obj_MagicJar_Small",
+        "Item_ScrubBusinessSeed"
+      ],
+      "id": "MS-015",
+      "itemsZh": [
+        "绿药水",
+        "魔力瓶（小）",
+        "小贩果坚果"
+      ],
+      "sellsSeed": true
+    }
+  ],
+  "scrubSeedChests": [
+    {
+      "id": "SS-01",
+      "area": "BottomOfTheWell",
+      "areaZh": "井底",
+      "map": "BottomOfTheWell",
+      "pinArea": "B1",
+      "era": "Both",
+      "world": [
+        0.01,
+        102.17,
+        -100.47
+      ],
+      "x": 76.04,
+      "y": 11.73,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-02",
+      "area": "DeathMountainCrater",
+      "areaZh": "死亡之山火山口",
+      "map": "hyrule",
+      "pinArea": "DeathMountainCrater",
+      "era": "Both",
+      "world": [
+        -27.03,
+        67.63,
+        65.21
+      ],
+      "x": 37.47,
+      "y": 92.12,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-03",
+      "area": "DeathMountainTrail",
+      "areaZh": "死亡之山登山道",
+      "map": "hyrule",
+      "pinArea": "DeathMountainTrail",
+      "era": "Both",
+      "world": [
+        -29.84,
+        120.25,
+        45.61
+      ],
+      "x": 49.93,
+      "y": 81.43,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-04",
+      "area": "DodongoCavern",
+      "areaZh": "多东哥洞窟",
+      "map": "DodongoCavern",
+      "pinArea": "1F",
+      "era": "Both",
+      "world": [
+        -48.98,
+        116.01,
+        -63.93
+      ],
+      "x": 22.43,
+      "y": 34.94,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-05",
+      "area": "DodongoCavern",
+      "areaZh": "多东哥洞窟",
+      "map": "DodongoCavern",
+      "pinArea": "1F",
+      "era": "Both",
+      "world": [
+        92.5,
+        114.97,
+        -50.25
+      ],
+      "x": 81.92,
+      "y": 42.64,
+      "gyaml": "Obj_TBox_A_01_NoBake",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-06",
+      "area": "GerudoFortress",
+      "areaZh": "格鲁德修练场",
+      "map": "hyrule",
+      "pinArea": "GerudoFortress",
+      "era": "Both",
+      "world": [
+        -53.66,
+        103.52,
+        -131.8
+      ],
+      "x": 16.5,
+      "y": 62.5,
+      "gyaml": "Obj_TBox_A_01_NoBake",
+      "inSubArea": "GerudoTrainingGround"
+    },
+    {
+      "id": "SS-07",
+      "area": "GerudoValley",
+      "areaZh": "格鲁德之谷",
+      "map": "hyrule",
+      "pinArea": "GerudoValley",
+      "era": "Both",
+      "world": [
+        31.19,
+        -22.6,
+        37.02
+      ],
+      "x": 63.39,
+      "y": 77.75,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-08",
+      "area": "HountedWasteland",
+      "areaZh": "幻影沙漠",
+      "map": "hyrule",
+      "pinArea": "HountedWasteland",
+      "era": "Both",
+      "world": [
+        16.01,
+        87.66,
+        -98.35
+      ],
+      "x": 52.46,
+      "y": 38.91,
+      "gyaml": "Obj_TBox_A_01_NoBake",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-09",
+      "area": "LonLonRanch",
+      "areaZh": "海拉鲁平原",
+      "map": "hyrule",
+      "pinArea": "LonLonRanch",
+      "era": "Both",
+      "world": [
+        -151.87,
+        162.03,
+        265.29
+      ],
+      "x": 13.74,
+      "y": 66.55,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": "HyruleField"
+    },
+    {
+      "id": "SS-10",
+      "area": "GanonCastle",
+      "areaZh": "加侬城内部",
+      "map": "hyrule",
+      "pinArea": "GanonCastle",
+      "era": "Both",
+      "world": [
+        -38.03,
+        104.0,
+        13.32
+      ],
+      "x": 50.0,
+      "y": 50.0,
+      "gyaml": "Obj_TBox_A_01_NoBake",
+      "inSubArea": "InsideGanonCastle"
+    },
+    {
+      "id": "SS-11",
+      "area": "SacredForestMeadow",
+      "areaZh": "森之圣域",
+      "map": "hyrule",
+      "pinArea": "SacredForestMeadow",
+      "era": "Both",
+      "world": [
+        12.1,
+        95.98,
+        -73.77
+      ],
+      "x": 75.47,
+      "y": 29.49,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-12",
+      "area": "ShadowTemple",
+      "areaZh": "暗之神殿",
+      "map": "ShadowTemple",
+      "pinArea": "B3",
+      "era": "Both",
+      "world": [
+        128.02,
+        51.98,
+        10.49
+      ],
+      "x": 83.52,
+      "y": 59.13,
+      "gyaml": "Obj_TBox_GlassTruth_A_01",
+      "inSubArea": ""
+    },
+    {
+      "id": "SS-13",
+      "area": "ZoraRiver",
+      "areaZh": "卓拉河",
+      "map": "hyrule",
+      "pinArea": "ZoraRiver",
+      "era": "Both",
+      "world": [
+        -16.72,
+        74.93,
+        29.73
+      ],
+      "x": 35.95,
+      "y": 81.01,
+      "gyaml": "Obj_TBox_A_01",
+      "inSubArea": ""
+    }
+  ],
+  "fishing": {
+    "sinkingLures": [
+      {
+        "world": [
+          -66.84,
+          132.64,
+          487.05
+        ],
+        "x": 86.98,
+        "y": 47.82
+      },
+      {
+        "world": [
+          -79.54,
+          132.44,
+          533.12
+        ],
+        "x": 83.15,
+        "y": 65.44
+      },
+      {
+        "world": [
+          -65.93,
+          130.72,
+          506.73
+        ],
+        "x": 87.25,
+        "y": 55.35
+      },
+      {
+        "world": [
+          -74.33,
+          129.72,
+          501.88
+        ],
+        "x": 84.72,
+        "y": 53.49
+      },
+      {
+        "world": [
+          -74.74,
+          130.44,
+          517.96
+        ],
+        "x": 84.59,
+        "y": 59.64
+      }
+    ],
+    "loach": {
+      "world": [
+        -86.71,
+        135.5,
+        510.53
+      ],
+      "x": 80.99,
+      "y": 56.8
+    },
+    "rewards": [
+      {
+        "era": "幼年",
+        "size": "50cm+",
+        "reward": "心之碎片（HP-022）"
+      },
+      {
+        "era": "成年",
+        "size": "60cm+",
+        "reward": "金色鳞片（upg-scale-gold）"
+      },
+      {
+        "era": "特殊",
+        "size": "海拉鲁泥鳅",
+        "reward": "稀罕收藏鱼种（沉水假饵更易吸引）"
+      },
+      {
+        "era": "彩蛋",
+        "size": "甩竿勾店主帽子",
+        "reward": "可钓下老板帽子并触发特殊对话"
+      }
+    ],
+    "tips": [
+      "早晨和傍晚鱼更容易咬钩；下雨天鱼也更容易上钩（但池水略浑浊）。",
+      "使用沉水假饵在钓鱼池属于违规，钓上 50/60cm 以上鱼也不会发放豪华奖品（但仍可体验钓海拉鲁泥鳅）。",
+      "拿到海利亚湖 50cm 心之碎片和 60cm 金色鳞片时，务必使用普通假饵！"
+    ]
+  },
+  "pandemonium": {
+    "nameZh": "万魔殿",
+    "unlockFlag": "HavePlayedEvent.Dm_HrlField_0080",
+    "enterFirstFlag": "DreamWorld_EnterFirst",
+    "bossRush": [
+      {
+        "id": "rush1",
+        "title": "三块精灵石（3连战）",
+        "count": 3,
+        "flag": "Npc_Dream_BossRush_Cleared",
+        "eventFlag": "HavePlayedEvent.DreamBossStage_BossRush_01",
+        "trophy": "林克家奖杯 #1（石像）",
+        "bosses": [
+          "甲虫女皇 哥马",
+          "多东哥王",
+          "巴里纳德"
+        ]
+      },
+      {
+        "id": "rush2",
+        "title": "五贤者的觉醒（5连战）",
+        "count": 5,
+        "flag": "Npc_Dream_BossRush_Cleared_01",
+        "eventFlag": "HavePlayedEvent.DreamBossStage_BossRush_02",
+        "trophy": "林克家奖杯 #2（银像）",
+        "bosses": [
+          "幻影加侬",
+          "瓦尔巴吉亚",
+          "摩法",
+          "邦戈邦戈",
+          "双子妖婆"
+        ]
+      },
+      {
+        "id": "rush3",
+        "title": "时之勇者的觉醒～决战（10连战）",
+        "count": 10,
+        "flag": "Npc_Dream_BossRush_Cleared_02",
+        "eventFlag": "HavePlayedEvent.DreamBossStage_BossRush_03",
+        "trophy": "林克家奖杯 #3（金像）",
+        "bosses": [
+          "甲虫女皇 哥马",
+          "多东哥王",
+          "巴里纳德",
+          "幻影加侬",
+          "瓦尔巴吉亚",
+          "摩法",
+          "邦戈邦戈",
+          "双子妖婆",
+          "加侬多夫",
+          "魔兽加侬"
+        ]
+      }
+    ],
+    "rematches": [
+      {
+        "id": "Gohma",
+        "zh": "甲虫女皇 哥马",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Gohma",
+        "group": "3连战 #1"
+      },
+      {
+        "id": "Dodongo",
+        "zh": "多东哥王",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Dodongo",
+        "group": "3连战 #2"
+      },
+      {
+        "id": "Barinade",
+        "zh": "巴里纳德",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Barinade",
+        "group": "3连战 #3"
+      },
+      {
+        "id": "PhantomGanon",
+        "zh": "幻影加侬",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_PhantomGanon",
+        "group": "5连战 #1"
+      },
+      {
+        "id": "Volvagia",
+        "zh": "瓦尔巴吉亚",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Volvagia",
+        "group": "5连战 #2"
+      },
+      {
+        "id": "Morpha",
+        "zh": "摩法",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Morpha",
+        "group": "5连战 #3"
+      },
+      {
+        "id": "BongoBongo",
+        "zh": "邦戈邦戈",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_BongoBongo",
+        "group": "5连战 #4"
+      },
+      {
+        "id": "Twinrova",
+        "zh": "双子妖婆",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Twinrova",
+        "group": "5连战 #5"
+      },
+      {
+        "id": "Ganondorf",
+        "zh": "加侬多夫",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Ganondorf",
+        "group": "10连战 #9"
+      },
+      {
+        "id": "Ganon",
+        "zh": "魔兽加侬",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Ganon",
+        "group": "10连战 #10"
+      },
+      {
+        "id": "BigOcto",
+        "zh": "巨型章鱼",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_BigOcto",
+        "group": "单挑再战"
+      },
+      {
+        "id": "DarkLink",
+        "zh": "暗黑林克",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_DarkLink",
+        "group": "单挑再战"
+      },
+      {
+        "id": "DeadHand",
+        "zh": "死亡之手",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_DeadHand",
+        "group": "单挑再战"
+      },
+      {
+        "id": "Dinolfos",
+        "zh": "恐龙战士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Dinolfos",
+        "group": "单挑再战"
+      },
+      {
+        "id": "Lizalfos",
+        "zh": "蜥蜴战士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Lizalfos",
+        "group": "单挑再战"
+      },
+      {
+        "id": "Stalfos",
+        "zh": "骷髅战士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Stalfos",
+        "group": "单挑再战"
+      },
+      {
+        "id": "StalfosWeak",
+        "zh": "骷髅战士（弱）",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_StalfosWeak",
+        "group": "单挑再战"
+      },
+      {
+        "id": "Wolfos",
+        "zh": "狼战士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Wolfos",
+        "group": "单挑再战"
+      },
+      {
+        "id": "WolfosWhite",
+        "zh": "白狼战士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_WolfosWhite",
+        "group": "单挑再战"
+      },
+      {
+        "id": "GerudoThief",
+        "zh": "格鲁德女战士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_GerudoThief",
+        "group": "单挑再战"
+      },
+      {
+        "id": "IronKnuckleBlack",
+        "zh": "黑铁甲武士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_IronKnuckleBlack",
+        "group": "单挑再战"
+      },
+      {
+        "id": "IronKnuckleWhite",
+        "zh": "白铁甲武士",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_IronKnuckleWhite",
+        "group": "单挑再战"
+      },
+      {
+        "id": "Meg",
+        "zh": "梅格（幽灵姐妹）",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Meg",
+        "group": "单挑再战"
+      },
+      {
+        "id": "Naboru",
+        "zh": "被洗脑的娜波露",
+        "saveFlag": "HavePlayedEvent.DreamBossStage_Rematch_Naboru",
+        "group": "单挑再战"
+      }
+    ],
+    "museumStatueCount": 172,
+    "dreamShopItems": [
+      {
+        "name": "心之容器",
+        "count": 10
+      },
+      {
+        "name": "红药水",
+        "count": 10
+      },
+      {
+        "name": "绿药水",
+        "count": 10
+      },
+      {
+        "name": "回复心 ×3",
+        "count": 10
+      },
+      {
+        "name": "Weapon_Sword_Biggoron",
+        "count": 2
+      },
+      {
+        "name": "德库坚果 ×5",
+        "count": 1
+      },
+      {
+        "name": "炸弹 ×20",
+        "count": 1
+      },
+      {
+        "name": "迪荧之火",
+        "count": 1
+      },
+      {
+        "name": "巨人小刀",
+        "count": 1
+      },
+      {
+        "name": "冰箭",
+        "count": 1
+      },
+      {
+        "name": "长钩索",
+        "count": 1
+      },
+      {
+        "name": "重铁靴",
+        "count": 1
+      },
+      {
+        "name": "浮空靴",
+        "count": 1
+      },
+      {
+        "name": "娜如之爱",
+        "count": 1
+      }
+    ],
+    "beds": [
+      {
+        "area": "GerudoValley",
+        "areaZh": "格鲁德之谷",
+        "world": [
+          -40.65,
+          101.23,
+          -25.74
+        ],
+        "x": 22.78,
+        "y": 42.82,
+        "gyaml": "Obj_Common_Bed_A_01"
+      },
+      {
+        "area": "GoronCity",
+        "areaZh": "鼓隆城",
+        "world": [
+          4.16,
+          103.34,
+          25.0
+        ],
+        "x": 57.76,
+        "y": 78.26,
+        "gyaml": "Obj_Common_Bed_A_01"
+      },
+      {
+        "area": "KakarikoVillage",
+        "areaZh": "卡卡利科村",
+        "world": [
+          -49.27,
+          101.57,
+          35.96
+        ],
+        "x": 52.34,
+        "y": 44.95,
+        "gyaml": "Obj_Kakariko_Bed_A_01"
+      },
+      {
+        "area": "KakarikoVillage",
+        "areaZh": "卡卡利科村",
+        "world": [
+          -46.29,
+          108.64,
+          104.46
+        ],
+        "x": 53.98,
+        "y": 83.69,
+        "gyaml": "Obj_Common_Bed_A_01"
+      },
+      {
+        "area": "KakarikoVillage",
+        "areaZh": "卡卡利科村",
+        "world": [
+          -45.1,
+          101.58,
+          36.88
+        ],
+        "x": 54.63,
+        "y": 45.47,
+        "gyaml": "Obj_Kakariko_Bed_A_01"
+      },
+      {
+        "area": "KakarikoVillage",
+        "areaZh": "卡卡利科村",
+        "world": [
+          -44.23,
+          101.3,
+          32.27
+        ],
+        "x": 55.11,
+        "y": 42.87,
+        "gyaml": "Obj_Kakariko_Bed_A_01"
+      },
+      {
+        "area": "KokiriForest",
+        "areaZh": "科奇里森林",
+        "world": [
+          -48.09,
+          118.61,
+          15.1
+        ],
+        "x": 33.73,
+        "y": 62.96,
+        "gyaml": "Obj_Kokiri_Bed_A_01"
+      },
+      {
+        "area": "LakeHylia",
+        "areaZh": "海利亚湖畔",
+        "world": [
+          -172.63,
+          138.02,
+          410.31
+        ],
+        "x": 55.1,
+        "y": 18.48,
+        "gyaml": "Obj_Common_Bed_A_01"
+      },
+      {
+        "area": "LonLonRanch",
+        "areaZh": "荣蓉牧场",
+        "world": [
+          -52.12,
+          151.04,
+          208.72
+        ],
+        "x": 70.51,
+        "y": 30.94,
+        "gyaml": "Obj_Common_Bed_A_01"
+      },
+      {
+        "area": "Market",
+        "areaZh": "海拉鲁城邑",
+        "world": [
+          -44.12,
+          98.83,
+          -18.66
+        ],
+        "x": 26.44,
+        "y": 33.07,
+        "gyaml": "Obj_Common_Bed_A_01"
+      },
+      {
+        "area": "Market",
+        "areaZh": "海拉鲁城邑",
+        "world": [
+          16.43,
+          102.1,
+          55.19
+        ],
+        "x": 60.5,
+        "y": 83.64,
+        "gyaml": "Obj_HrlCity_Shop_Bed_A_01"
+      }
+    ]
+  }
+}

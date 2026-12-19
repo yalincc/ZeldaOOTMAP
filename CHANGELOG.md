@@ -1,7 +1,17 @@
 # CHANGELOG
 
 > 只追加，不散落成新文件。版本号语义见 `开发手册.md` §3.2。
-> 当前状态：**正式版 V1.2.0 & OOTNavi v1.2.1 · 已本地 commit，待推送上线**（`https://oot.yalin.site`）。
+> 当前状态：**正式版 V1.3.0 & OOTNavi v1.2.1**（`https://oot.yalin.site`）。
+
+## [V1.3.0 & OOTNavi v1.2.1] · 2026-12-19 · Switch 2 重制版独家全要素（L1 ROMFS 真源层）+ 任务缺失 NPC 补全
+
+**新增与增强**
+- **重制版 L1 点位与缺失 NPC 补全**（`tools/export_remake_l1_data.py`、`tools/extract_romfs_pins.py`、`data/curated_points.json`）：点位从 `485` 扩至 **`557` 点 / `30` 分类**，新增妖精的思绪（23 条含官方中文正文）、稻草人召唤点（16 处）、奶牛（7 处）、商业德库 / 小贩果（15 处，含 3 处售卖小贩果坚果）、万魔殿入口（折叠收编 3 奖杯 + 林克家奖品牛）及 10 名缺失任务 NPC；修正 `side#28` 官方名「**万魔殿**」，任务点位挂接 **`224 → 238`**。
+- **存档同步与能力雷达扩容**（`tools/build_save_flags.py`、`tools/build_capabilities.py`、`app/js/save_sync.js`）：`save_flags.js`（v3）扩至 **`369` 点 / `60` 能力码**（新增 `scrub_seed`）及 `remake` 区块（思绪 23 / 稻草人 15 / 连战 3 / 单挑再战 24 / 钓鱼 5 / 小贩果坚果 3），经实机 `progress.sav` 校验吻合；`capabilities_data.js` 保持 **557/557 点 100% 显式覆盖**（60 官方图标 `187.3 KB`）。
+- **攻略库新增 4 个重制版专题 Tab**（`tools/build_guide.py`、`app/guide.html`、`app/js/app.js`）：保留原 4 视图（243 项口径不变），新增「万魔殿 / 妖精的思绪 / 钓鱼全指南（含 5 沉水假饵 + 泥鳅底图）/ 小贩果·奶牛·稻草人」4 个 Tab（`221 KB`），支持 `#tab=` 深链、`?pin=` 回跳地图与双向同步；详情卡附直达链接。
+
+**验收**
+- `node --check`、`python tools/verify_all.py` 全 **PASS**；Headless Chrome CDP PC（`1600×950`）与手机（`390×844`）双端实测 0 报错、无溢出。
 
 ## [V1.2.0 & OOTNavi v1.2.1] · 2026-12-19 · 背包与能力雷达 + 全量存档同步扩容（已本地 commit，待推送上线）
 

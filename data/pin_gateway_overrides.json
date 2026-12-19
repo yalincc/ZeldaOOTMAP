@@ -21,7 +21,10 @@
     "ki-light-arrow": [87.0, 23.6],
     "npc-biggoron": [85.15, 13.43],
     "upg-bombbag-40": [40.44, 45.9],
-    "upg-seed-40": [47.34, 34.06]
+    "upg-seed-40": [47.34, 34.06],
+    "FN-023": [74.5, 49.0],
+    "FN-022": [26.8, 49.5],
+    "npc-carpenter-son": [42.0, 22.8]
   },
   "gateway_uv": {
     "hf_to_lake": { "x": 42.6, "y": 92.2, "dir": "down" },
